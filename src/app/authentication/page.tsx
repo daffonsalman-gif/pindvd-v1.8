@@ -59,6 +59,10 @@ export default function AuthenticationPage() {
         
         // If a redirect result exists, it means the user just signed in with Google.
         if (result && result.user) {
+          toast({
+            title: 'Debug Notification',
+            description: 'Redirect from Google successful. Processing user data.',
+          });
           const user = result.user;
           const userDocRef = doc(db, 'users', user.uid);
           const userDoc = await getDoc(userDocRef);
@@ -238,9 +242,9 @@ export default function AuthenticationPage() {
 
   if (isProcessingRedirect) {
     return (
-        <div className="flex items-center justify-center min-h-screen">
-            <p>Processing sign-in...</p>
-        </div>
+      <div className="flex items-center justify-center min-h-screen">
+        <p>Processing sign-in...</p>
+      </div>
     );
   }
 
