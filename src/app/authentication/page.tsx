@@ -46,7 +46,14 @@ export default function AuthenticationPage() {
   });
 
   useEffect(() => {
+    // If a user is already logged in, send them to the dashboard.
+    if (auth.currentUser) {
+      router.push('/dashboard');
+      return; 
+    }
+
     const handleRedirect = async () => {
+      setIsProcessingRedirect(true);
       try {
         const result = await getRedirectResult(auth);
         if (result && result.user) {
@@ -80,18 +87,7 @@ export default function AuthenticationPage() {
       }
     };
     
-    // Only show the processing message if we expect a redirect.
-    // A simple way to check is if the component is mounting for the first time
-    // after a potential redirect. A more robust way might involve session storage
-    // if this proves insufficient.
-    if (auth.currentUser === null) {
-      handleRedirect();
-    } else {
-      setIsProcessingRedirect(false);
-      if (auth.currentUser) {
-        router.push('/dashboard');
-      }
-    }
+    handleRedirect();
   }, [router, toast]);
 
   const { trigger } = methods;
@@ -313,4 +309,4 @@ export default function AuthenticationPage() {
   );
 }
 
-  
+    
