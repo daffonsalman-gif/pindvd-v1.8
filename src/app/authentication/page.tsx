@@ -79,7 +79,19 @@ export default function AuthenticationPage() {
         setIsProcessingRedirect(false);
       }
     };
-    handleRedirect();
+    
+    // Only show the processing message if we expect a redirect.
+    // A simple way to check is if the component is mounting for the first time
+    // after a potential redirect. A more robust way might involve session storage
+    // if this proves insufficient.
+    if (auth.currentUser === null) {
+      handleRedirect();
+    } else {
+      setIsProcessingRedirect(false);
+      if (auth.currentUser) {
+        router.push('/dashboard');
+      }
+    }
   }, [router, toast]);
 
   const { trigger } = methods;
@@ -300,3 +312,5 @@ export default function AuthenticationPage() {
     </div>
   );
 }
+
+  
