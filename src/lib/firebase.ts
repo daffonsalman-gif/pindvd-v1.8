@@ -1,4 +1,5 @@
-// Import the functions you need from the SDKs you need
+
+// Import the functions you need from the SDKs
 import { initializeApp, getApps, getApp } from "firebase/app";
 import { getAnalytics, isSupported } from "firebase/analytics";
 import { getAuth, GoogleAuthProvider } from "firebase/auth";
@@ -7,13 +8,13 @@ import { getFirestore } from "firebase/firestore";
 // Your web app's Firebase configuration
 // For Firebase JS SDK v7.20.0 and later, measurementId is optional
 const firebaseConfig = {
-  apiKey: "AIzaSyDOawKruNpEy4426Z8UTKR8UEDbNngZqlU",
-  authDomain: "gantar-landing.firebaseapp.com",
-  projectId: "gantar-landing",
-  storageBucket: "gantar-landing.firebasestorage.app",
-  messagingSenderId: "117692187512",
-  appId: "1:117692187512:web:cdeea2f2c4d917b8cdbe8d",
-  measurementId: "G-9RL9GYF9G9"
+  apiKey: "AIzaSyCS7l7ZUTUBC4zjChUf4zvxxD60OczNUOU",
+  authDomain: "pindvd.firebaseapp.com",
+  projectId: "pindvd",
+  storageBucket: "pindvd.firebasestorage.app",
+  messagingSenderId: "519052472464",
+  appId: "1:519052472464:web:2b686942a9f35a33e66815",
+  measurementId: "G-N3SKBNET09"
 };
 
 // Initialize Firebase
