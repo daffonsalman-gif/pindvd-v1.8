@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState } from 'react';
@@ -6,7 +5,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { signInWithEmailAndPassword, signInWithRedirect, GoogleAuthProvider } from 'firebase/auth';
+import { signInWithEmailAndPassword, signInWithRedirect, GoogleAuthProvider, getRedirectResult, User } from 'firebase/auth';
 import { z } from 'zod';
 
 import { Button } from '@/components/ui/button';
@@ -22,8 +21,10 @@ import {
   FormMessage,
 } from '@/components/ui/form';
 import { useToast } from '@/hooks/use-toast';
-import { auth } from '@/lib/firebase';
+import { auth, db } from '@/lib/firebase';  // Ensure you import Firebase and Firestore
 import { signInSchema } from '@/lib/validation/auth';
+import { doc, setDoc, serverTimestamp } from "firebase/firestore";  // Firestore functions
+import React from 'react';
 
 interface SignInFormProps {
   onSignUpClick: () => void;
@@ -49,7 +50,7 @@ export function SignInForm({ onSignUpClick }: SignInFormProps) {
     setIsLoading(true);
     try {
       await signInWithEmailAndPassword(auth, data.email, data.password);
-      router.push('/dashboard');
+      router.push('/dashboard');  // Navigate to dashboard after successful sign-in
     } catch (error: any) {
       console.error('Error signing in:', error);
       toast({
@@ -68,7 +69,7 @@ export function SignInForm({ onSignUpClick }: SignInFormProps) {
       const provider = new GoogleAuthProvider();
       provider.addScope('profile');
       provider.addScope('email');
-      await signInWithRedirect(auth, provider);
+      await signInWithRedirect(auth, provider);  // Redirecting for Google sign-in
     } catch (error: any) {
       console.error('Error with Google sign-in:', error);
       toast({
@@ -79,6 +80,47 @@ export function SignInForm({ onSignUpClick }: SignInFormProps) {
       setIsGoogleLoading(false);
     }
   };
+
+  // Handling Google Redirect Result
+  const handleGoogleRedirectResult = async () => {
+    try {
+      const result = await getRedirectResult(auth);
+      if (result && result.user) {
+        const user = result.user;
+        // Optionally, store user data in Firestore
+        await storeUserData(user);
+        router.push('/dashboard');  // Navigate to dashboard after Google Sign-in success
+      }
+    } catch (error: any) {
+      console.error('Error processing Google Sign-in redirect result:', error);
+      toast({
+        title: 'Error',
+        description: 'An error occurred while processing your Google sign-in.',
+        variant: 'destructive',
+      });
+    }
+  };
+
+  const storeUserData = async (user: User) => {
+    try {
+      const userDocRef = doc(db, 'users', user.uid);
+      await setDoc(userDocRef, {
+        email: user.email,
+        username: user.displayName || user.email.split('@')[0],
+        photoURL: user.photoURL,
+        createdAt: serverTimestamp(),
+        lastLogin: serverTimestamp(),
+      });
+      console.log("User data stored in Firestore");
+    } catch (error) {
+      console.error("Error storing user data in Firestore:", error);
+    }
+  };
+
+  // Run Google Redirect Result when component mounts
+  React.useEffect(() => {
+    handleGoogleRedirectResult();
+  }, []);
 
   return (
     <>
@@ -164,6 +206,4 @@ export function SignInForm({ onSignUpClick }: SignInFormProps) {
       </div>
     </>
   );
-}
-
-    
+};

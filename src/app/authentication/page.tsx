@@ -46,20 +46,26 @@ export default function AuthenticationPage() {
   });
 
   useEffect(() => {
+    // If a user is already logged in, redirect them to the dashboard.
     if (auth.currentUser) {
       router.push('/dashboard');
       return; 
     }
 
+    // This effect handles the result of a Google Sign-In redirect.
     const handleRedirect = async () => {
       try {
         const result = await getRedirectResult(auth);
+        
+        // If a redirect result exists, it means the user just signed in with Google.
         if (result && result.user) {
           const user = result.user;
           const userDocRef = doc(db, 'users', user.uid);
           const userDoc = await getDoc(userDocRef);
           
+          // Check if the user document already exists in Firestore.
           if (!userDoc.exists()) {
+            // If it doesn't exist, create a new user document.
             const username = user.email?.split('@')[0] || `user${Date.now()}`;
             await setDoc(userDocRef, {
               email: user.email,
@@ -71,22 +77,26 @@ export default function AuthenticationPage() {
               darkMode: false,
             });
           } else {
+             // If it exists, update the last login time and photo URL.
              await updateDoc(userDocRef, {
                 lastLogin: serverTimestamp(),
                 photoURL: user.photoURL
              });
           }
+          // Redirect to the dashboard after handling the user data.
           router.push('/dashboard');
         } else {
+            // If there's no redirect result, stop the processing indicator.
             setIsProcessingRedirect(false);
         }
       } catch (error: any) {
         console.error("Error processing redirect result: ", error);
         toast({
           title: 'Sign-in failed',
-          description: error.message || 'Could not complete sign-in.',
+          description: error.message || 'Could not complete sign-in with Google.',
           variant: 'destructive',
         });
+        // Stop the processing indicator even if there's an error.
         setIsProcessingRedirect(false);
       }
     };
@@ -313,5 +323,3 @@ export default function AuthenticationPage() {
     </div>
   );
 }
-
-    
