@@ -6,7 +6,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { signInWithEmailAndPassword } from 'firebase/auth';
+import { signInWithEmailAndPassword, signInWithRedirect } from 'firebase/auth';
 import { z } from 'zod';
 
 import { Button } from '@/components/ui/button';
@@ -22,7 +22,7 @@ import {
   FormMessage,
 } from '@/components/ui/form';
 import { useToast } from '@/hooks/use-toast';
-import { auth } from '@/lib/firebase';
+import { auth, GoogleAuthProvider } from '@/lib/firebase';
 import { signInSchema } from '@/lib/validation/auth';
 
 interface SignInFormProps {
@@ -61,6 +61,22 @@ export function SignInForm({ onSignUpClick }: SignInFormProps) {
     }
   };
 
+  const handleGoogleSignIn = async () => {
+    setIsLoading(true);
+    try {
+      const provider = new GoogleAuthProvider();
+      await signInWithRedirect(auth, provider);
+    } catch (error: any) {
+      console.error('Error with Google sign-in:', error);
+      toast({
+        title: 'Google Sign-in failed',
+        description: error.message || 'An unexpected error occurred.',
+        variant: 'destructive',
+      });
+      setIsLoading(false);
+    }
+  };
+
   return (
     <>
       <div className="grid gap-2 text-center">
@@ -78,6 +94,7 @@ export function SignInForm({ onSignUpClick }: SignInFormProps) {
                   <Input
                     placeholder="m@example.com"
                     {...field}
+                    disabled={isLoading}
                   />
                 </FormControl>
                 <FormMessage />
@@ -99,7 +116,7 @@ export function SignInForm({ onSignUpClick }: SignInFormProps) {
                   </Link>
                 </div>
                 <FormControl>
-                  <Input type="password" {...field} />
+                  <Input type="password" {...field} disabled={isLoading} />
                 </FormControl>
                 <FormMessage />
               </FormItem>
@@ -108,7 +125,7 @@ export function SignInForm({ onSignUpClick }: SignInFormProps) {
           <Button type="submit" className="w-full" disabled={isLoading}>
             {isLoading ? 'Signing In...' : 'Sign In'}
           </Button>
-          <Button variant="outline" className="w-full">
+          <Button variant="outline" className="w-full" onClick={handleGoogleSignIn} disabled={isLoading} type="button">
             <svg
               className="mr-2 h-4 w-4"
               aria-hidden="true"

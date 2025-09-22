@@ -1,14 +1,14 @@
 
 "use client";
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 import { ArrowLeft } from 'lucide-react';
 import { useForm, FormProvider } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { createUserWithEmailAndPassword } from 'firebase/auth';
-import { doc, setDoc, serverTimestamp } from 'firebase/firestore';
+import { createUserWithEmailAndPassword, getRedirectResult, GoogleAuthProvider } from 'firebase/auth';
+import { doc, setDoc, getDoc, serverTimestamp } from 'firebase/firestore';
 
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { SignInForm } from '@/components/auth/sign-in-form';
@@ -29,6 +29,7 @@ export default function AuthenticationPage() {
   const [animationClass, setAnimationClass] = useState('animate-in fade-in');
   const router = useRouter();
   const { toast } = useToast();
+  const [isProcessingRedirect, setIsProcessingRedirect] = useState(true);
   
   const methods = useForm<SignUpSchema>({
     resolver: zodResolver(signUpSchema),
@@ -43,6 +44,43 @@ export default function AuthenticationPage() {
     },
     mode: "onChange"
   });
+
+  useEffect(() => {
+    const handleRedirect = async () => {
+      try {
+        const result = await getRedirectResult(auth);
+        if (result && result.user) {
+          const user = result.user;
+          const userDocRef = doc(db, 'users', user.uid);
+          const userDoc = await getDoc(userDocRef);
+          
+          if (!userDoc.exists()) {
+            const username = user.email?.split('@')[0] || `user${Date.now()}`;
+            await setDoc(userDocRef, {
+              email: user.email,
+              username: username,
+              name: user.displayName,
+              phone: user.phoneNumber,
+              createdAt: serverTimestamp(),
+              darkMode: false,
+            });
+          }
+          router.push('/dashboard');
+        } else {
+            setIsProcessingRedirect(false);
+        }
+      } catch (error: any) {
+        console.error("Error processing redirect result: ", error);
+        toast({
+          title: 'Sign-in failed',
+          description: error.message || 'Could not complete sign-in.',
+          variant: 'destructive',
+        });
+        setIsProcessingRedirect(false);
+      }
+    };
+    handleRedirect();
+  }, [router, toast]);
 
   const { trigger } = methods;
 
@@ -173,6 +211,14 @@ export default function AuthenticationPage() {
       );
     }
     return null;
+  }
+
+  if (isProcessingRedirect) {
+    return (
+        <div className="flex items-center justify-center min-h-screen">
+            <p>Processing sign-in...</p>
+        </div>
+    );
   }
 
   return (
