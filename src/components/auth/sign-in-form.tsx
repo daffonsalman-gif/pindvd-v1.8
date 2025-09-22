@@ -6,7 +6,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { signInWithEmailAndPassword, signInWithRedirect } from 'firebase/auth';
+import { signInWithEmailAndPassword, signInWithRedirect, GoogleAuthProvider } from 'firebase/auth';
 import { z } from 'zod';
 
 import { Button } from '@/components/ui/button';
@@ -22,7 +22,7 @@ import {
   FormMessage,
 } from '@/components/ui/form';
 import { useToast } from '@/hooks/use-toast';
-import { auth, GoogleAuthProvider } from '@/lib/firebase';
+import { auth } from '@/lib/firebase';
 import { signInSchema } from '@/lib/validation/auth';
 
 interface SignInFormProps {
@@ -35,6 +35,7 @@ export function SignInForm({ onSignUpClick }: SignInFormProps) {
   const router = useRouter();
   const { toast } = useToast();
   const [isLoading, setIsLoading] = useState(false);
+  const [isGoogleLoading, setIsGoogleLoading] = useState(false);
 
   const form = useForm<SignInFormValues>({
     resolver: zodResolver(signInSchema),
@@ -62,9 +63,11 @@ export function SignInForm({ onSignUpClick }: SignInFormProps) {
   };
 
   const handleGoogleSignIn = async () => {
-    setIsLoading(true);
+    setIsGoogleLoading(true);
     try {
       const provider = new GoogleAuthProvider();
+      provider.addScope('profile');
+      provider.addScope('email');
       await signInWithRedirect(auth, provider);
     } catch (error: any) {
       console.error('Error with Google sign-in:', error);
@@ -73,7 +76,7 @@ export function SignInForm({ onSignUpClick }: SignInFormProps) {
         description: error.message || 'An unexpected error occurred.',
         variant: 'destructive',
       });
-      setIsLoading(false);
+      setIsGoogleLoading(false);
     }
   };
 
@@ -94,7 +97,7 @@ export function SignInForm({ onSignUpClick }: SignInFormProps) {
                   <Input
                     placeholder="m@example.com"
                     {...field}
-                    disabled={isLoading}
+                    disabled={isLoading || isGoogleLoading}
                   />
                 </FormControl>
                 <FormMessage />
@@ -116,35 +119,39 @@ export function SignInForm({ onSignUpClick }: SignInFormProps) {
                   </Link>
                 </div>
                 <FormControl>
-                  <Input type="password" {...field} disabled={isLoading} />
+                  <Input type="password" {...field} disabled={isLoading || isGoogleLoading} />
                 </FormControl>
                 <FormMessage />
               </FormItem>
             )}
           />
-          <Button type="submit" className="w-full" disabled={isLoading}>
+          <Button type="submit" className="w-full" disabled={isLoading || isGoogleLoading}>
             {isLoading ? 'Signing In...' : 'Sign In'}
           </Button>
-          <Button variant="outline" className="w-full" onClick={handleGoogleSignIn} disabled={isLoading} type="button">
-            <svg
-              className="mr-2 h-4 w-4"
-              aria-hidden="true"
-              focusable="false"
-              data-prefix="fab"
-              data-icon="google"
-              role="img"
-              xmlns="http://www.w3.org/2000/svg"
-              viewBox="0 0 488 512"
-            >
-              <path
-                fill="currentColor"
-                d="M488 261.8C488 403.3 391.1 504 248 504 110.8 504 0 393.2 0 256S110.8 8 248 8c66.8 0 126 23.4 172.9 61.9l-72.2 68.7C321.7 99.6 288.7 84 248 84c-84.3 0-152.3 68.1-152.3 152S163.7 388 248 388c97.2 0 130.3-72.9 134.5-109.3H248v-85.3h236.1c2.3 12.7 3.9 26.9 3.9 41.4z"
-              ></path>
-            </svg>
-            Sign in with Google
+          <Button variant="outline" className="w-full" onClick={handleGoogleSignIn} disabled={isLoading || isGoogleLoading} type="button">
+            {isGoogleLoading ? 'Redirecting...' : (
+                <>
+                <svg
+                    className="mr-2 h-4 w-4"
+                    aria-hidden="true"
+                    focusable="false"
+                    data-prefix="fab"
+                    data-icon="google"
+                    role="img"
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 488 512"
+                    >
+                    <path
+                        fill="currentColor"
+                        d="M488 261.8C488 403.3 391.1 504 248 504 110.8 504 0 393.2 0 256S110.8 8 248 8c66.8 0 126 23.4 172.9 61.9l-72.2 68.7C321.7 99.6 288.7 84 248 84c-84.3 0-152.3 68.1-152.3 152S163.7 388 248 388c97.2 0 130.3-72.9 134.5-109.3H248v-85.3h236.1c2.3 12.7 3.9 26.9 3.9 41.4z"
+                    ></path>
+                    </svg>
+                    Sign in with Google
+                </>
+            )}
           </Button>
           <div className="flex items-center space-x-2">
-            <Checkbox id="remember" />
+            <Checkbox id="remember" disabled={isLoading || isGoogleLoading}/>
             <Label htmlFor="remember">Remember this browser for 2 weeks</Label>
           </div>
         </form>
@@ -158,3 +165,5 @@ export function SignInForm({ onSignUpClick }: SignInFormProps) {
     </>
   );
 }
+
+    

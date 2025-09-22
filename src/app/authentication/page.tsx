@@ -8,7 +8,7 @@ import { ArrowLeft } from 'lucide-react';
 import { useForm, FormProvider } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { createUserWithEmailAndPassword, getRedirectResult, GoogleAuthProvider } from 'firebase/auth';
-import { doc, setDoc, getDoc, serverTimestamp } from 'firebase/firestore';
+import { doc, setDoc, getDoc, serverTimestamp, updateDoc } from 'firebase/firestore';
 
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { SignInForm } from '@/components/auth/sign-in-form';
@@ -46,14 +46,12 @@ export default function AuthenticationPage() {
   });
 
   useEffect(() => {
-    // If a user is already logged in, send them to the dashboard.
     if (auth.currentUser) {
       router.push('/dashboard');
       return; 
     }
 
     const handleRedirect = async () => {
-      setIsProcessingRedirect(true);
       try {
         const result = await getRedirectResult(auth);
         if (result && result.user) {
@@ -67,10 +65,16 @@ export default function AuthenticationPage() {
               email: user.email,
               username: username,
               name: user.displayName,
-              phone: user.phoneNumber,
+              photoURL: user.photoURL,
               createdAt: serverTimestamp(),
+              lastLogin: serverTimestamp(),
               darkMode: false,
             });
+          } else {
+             await updateDoc(userDocRef, {
+                lastLogin: serverTimestamp(),
+                photoURL: user.photoURL
+             });
           }
           router.push('/dashboard');
         } else {
@@ -172,6 +176,7 @@ export default function AuthenticationPage() {
         phone: data.phone,
         interest: data.interests,
         createdAt: serverTimestamp(),
+        lastLogin: serverTimestamp(),
         darkMode: false,
       });
       
