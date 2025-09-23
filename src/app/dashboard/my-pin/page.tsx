@@ -38,6 +38,7 @@ import { AddBlockSheet } from '@/components/dashboard/add-block-sheet';
 import { useToast } from '@/hooks/use-toast';
 import * as Subclasses from '@/lib/models/subclass';
 import { Block } from '@/lib/models/block';
+import { cn } from '@/lib/utils';
 
 // Debounce function
 const debounce = <F extends (...args: any[]) => any>(func: F, delay: number) => {
@@ -233,13 +234,14 @@ export default function MyPinPage() {
     }
   };
   
-  const getBlockIcon = (blockType: string) => {
+  const getBlockStyling = (blockType: string) => {
     switch (blockType) {
-        case 'text': return <Type className="h-5 w-5 text-primary" />;
-        case 'link': return <LinkIcon className="h-5 w-5 text-primary" />;
-        case 'socialConnect': return <Heart className="h-5 w-5 text-primary" />;
-        case 'video': return <PlaySquare className="h-5 w-5 text-primary" />;
-        default: return <Type className="h-5 w-5 text-primary" />;
+        case 'text': return { icon: <Type className="h-5 w-5 text-blue-500" />, iconBg: 'bg-blue-100', glow: 'shadow-[0_0_15px_rgba(59,130,246,0.3)]' };
+        case 'link': return { icon: <LinkIcon className="h-5 w-5 text-green-500" />, iconBg: 'bg-green-100', glow: 'shadow-[0_0_15px_rgba(34,197,94,0.3)]' };
+        case 'socialConnect': return { icon: <Heart className="h-5 w-5 text-pink-500" />, iconBg: 'bg-pink-100', glow: 'shadow-[0_0_15px_rgba(236,72,153,0.3)]' };
+        case 'video': return { icon: <PlaySquare className="h-5 w-5 text-red-500" />, iconBg: 'bg-red-100', glow: 'shadow-[0_0_15px_rgba(239,68,68,0.3)]' };
+        case 'image': return { icon: <PlaySquare className="h-5 w-5 text-yellow-500" />, iconBg: 'bg-yellow-100', glow: 'shadow-[0_0_15px_rgba(234,179,8,0.3)]' };
+        default: return { icon: <Type className="h-5 w-5 text-gray-500" />, iconBg: 'bg-gray-100', glow: 'shadow-sm' };
     }
   }
   
@@ -340,95 +342,98 @@ export default function MyPinPage() {
           {!loadingBlocks && hasBlocks && (
             <div className="space-y-4">
               <h2 className="font-semibold text-lg">Block List</h2>
-              {blocks.map((block: any) => (
-                <Card key={block.id}>
-                  <CardContent className="p-3 flex items-center gap-3">
-                    <GripVertical className="h-5 w-5 text-muted-foreground cursor-move" />
-                    <div className="p-2 bg-muted rounded-md">
-                      {getBlockIcon(block.type)}
-                    </div>
-                    <p className="flex-grow font-semibold">{block.type.toUpperCase()}</p>
-                    <Button variant="ghost" size="icon" onClick={() => handleToggleBlockVisibility(block.id, block.isActive)}>
-                        {block.isActive ? <Eye className="h-5 w-5" /> : <EyeOff className="h-5 w-5 text-muted-foreground" />}
-                    </Button>
-                    <Popover>
-                      <PopoverTrigger asChild>
-                        <Button variant="ghost" size="icon">
-                          <MoreHorizontal className="h-5 w-5" />
+              {blocks.map((block: any) => {
+                const { icon, iconBg, glow } = getBlockStyling(block.type);
+                return (
+                    <Card key={block.id} className={cn("border rounded-xl transition-shadow", glow)}>
+                    <CardContent className="p-3 flex items-center gap-3">
+                        <GripVertical className="h-5 w-5 text-muted-foreground cursor-move" />
+                        <div className={cn("p-2 rounded-lg", iconBg)}>
+                            {icon}
+                        </div>
+                        <p className="flex-grow font-semibold">{block.type.charAt(0).toUpperCase() + block.type.slice(1)}</p>
+                        <Button variant="ghost" size="icon" onClick={() => handleToggleBlockVisibility(block.id, block.isActive)}>
+                            {block.isActive ? <Eye className="h-5 w-5" /> : <EyeOff className="h-5 w-5 text-muted-foreground" />}
                         </Button>
-                      </PopoverTrigger>
-                      <PopoverContent className="w-40">
-                        <Button
-                          variant="ghost"
-                          className="w-full justify-start text-red-500 hover:text-red-500 hover:bg-red-50"
-                          onClick={() => handleDeleteBlock(block.id)}
-                        >
-                          <Trash2 className="mr-2 h-4 w-4" />
-                          Delete
-                        </Button>
-                      </PopoverContent>
-                    </Popover>
-                  </CardContent>
-                  {block.type === 'text' && (
-                    <div className="px-3 pb-3">
-                      <Textarea
-                        placeholder={`Enter your ${block.type} here...`}
-                        className="bg-muted/50"
-                        value={block.content}
-                        onChange={(e) => handleBlockContentChange(block.id, e.target.value)}
-                      />
-                    </div>
-                  )}
-                   {block.type === 'link' && (
-                    <div className="px-3 pb-3 space-y-2">
-                      <Input
-                        placeholder="Enter link text..."
-                        className="bg-muted/50"
-                        value={block.content || ''}
-                        onChange={(e) => handleBlockContentChange(block.id, e.target.value)}
-                      />
-                      <Input
-                        placeholder="Enter URL (e.g. https://example.com)"
-                        className="bg-muted/50"
-                        value={block.extraData?.url || ''}
-                        onChange={(e) => handleBlockExtraDataChange(block.id, 'url', e.target.value)}
-                      />
-                    </div>
-                  )}
-                  {block.type === 'socialConnect' && (
-                    <div className="px-3 pb-3 space-y-2">
-                      <Input
-                        placeholder="Enter platform name (e.g. Instagram)"
-                        className="bg-muted/50"
-                        value={block.extraData?.platform || ''}
-                        onChange={(e) => handleBlockExtraDataChange(block.id, 'platform', e.target.value)}
-                      />
-                      <Input
-                        placeholder="Enter profile URL"
-                        className="bg-muted/50"
-                        value={block.extraData?.url || ''}
-                        onChange={(e) => handleBlockExtraDataChange(block.id, 'url', e.target.value)}
-                      />
-                    </div>
-                  )}
-                  {block.type === 'video' && (
-                    <div className="px-3 pb-3 space-y-2">
-                      <Input
-                        placeholder="Enter Video Title..."
-                        className="bg-muted/50"
-                        value={block.content || ''}
-                        onChange={(e) => handleBlockContentChange(block.id, e.target.value)}
-                      />
-                      <Input
-                        placeholder="Enter video URL (e.g., YouTube)"
-                        className="bg-muted/50"
-                        value={block.extraData?.videoUrl || ''}
-                        onChange={(e) => handleBlockExtraDataChange(block.id, 'videoUrl', e.target.value)}
-                      />
-                    </div>
-                  )}
-                </Card>
-              ))}
+                        <Popover>
+                        <PopoverTrigger asChild>
+                            <Button variant="ghost" size="icon">
+                            <MoreHorizontal className="h-5 w-5" />
+                            </Button>
+                        </PopoverTrigger>
+                        <PopoverContent className="w-40">
+                            <Button
+                            variant="ghost"
+                            className="w-full justify-start text-red-500 hover:text-red-500 hover:bg-red-50"
+                            onClick={() => handleDeleteBlock(block.id)}
+                            >
+                            <Trash2 className="mr-2 h-4 w-4" />
+                            Delete
+                            </Button>
+                        </PopoverContent>
+                        </Popover>
+                    </CardContent>
+                    {block.type === 'text' && (
+                        <div className="px-3 pb-3">
+                        <Textarea
+                            placeholder={`Enter your ${block.type} here...`}
+                            className="bg-muted/50"
+                            value={block.content}
+                            onChange={(e) => handleBlockContentChange(block.id, e.target.value)}
+                        />
+                        </div>
+                    )}
+                    {block.type === 'link' && (
+                        <div className="px-3 pb-3 space-y-2">
+                        <Input
+                            placeholder="Enter link text..."
+                            className="bg-muted/50"
+                            value={block.content || ''}
+                            onChange={(e) => handleBlockContentChange(block.id, e.target.value)}
+                        />
+                        <Input
+                            placeholder="Enter URL (e.g. https://example.com)"
+                            className="bg-muted/50"
+                            value={block.extraData?.url || ''}
+                            onChange={(e) => handleBlockExtraDataChange(block.id, 'url', e.target.value)}
+                        />
+                        </div>
+                    )}
+                    {block.type === 'socialConnect' && (
+                        <div className="px-3 pb-3 space-y-2">
+                        <Input
+                            placeholder="Enter platform name (e.g. Instagram)"
+                            className="bg-muted/50"
+                            value={block.extraData?.platform || ''}
+                            onChange={(e) => handleBlockExtraDataChange(block.id, 'platform', e.target.value)}
+                        />
+                        <Input
+                            placeholder="Enter profile URL"
+                            className="bg-muted/50"
+                            value={block.extraData?.url || ''}
+                            onChange={(e) => handleBlockExtraDataChange(block.id, 'url', e.target.value)}
+                        />
+                        </div>
+                    )}
+                    {block.type === 'video' && (
+                        <div className="px-3 pb-3 space-y-2">
+                        <Input
+                            placeholder="Enter Video Title..."
+                            className="bg-muted/50"
+                            value={block.content || ''}
+                            onChange={(e) => handleBlockContentChange(block.id, e.target.value)}
+                        />
+                        <Input
+                            placeholder="Enter video URL (e.g., YouTube)"
+                            className="bg-muted/50"
+                            value={block.extraData?.videoUrl || ''}
+                            onChange={(e) => handleBlockExtraDataChange(block.id, 'videoUrl', e.target.value)}
+                        />
+                        </div>
+                    )}
+                    </Card>
+                )
+              })}
             </div>
           )}
 
