@@ -31,6 +31,7 @@ export function Header() {
     const handleScroll = () => {
       const currentScrollY = window.scrollY;
       if (currentScrollY > lastScrollY && currentScrollY > 100) {
+        // scroll effect
         setIsHidden(true);
       } else {
         setIsHidden(false);
@@ -84,7 +85,7 @@ export function Header() {
   return (
     <header
       className={cn(
-        'sticky top-0 z-50 w-full border-b backdrop-blur supports-[backdrop-filter]:bg-background/60 transition-all duration-300',
+        'sticky top-0 z-50 w-full border-b supports-[backdrop-filter]:bg-background/60 transition-all duration-300',
         isHidden && '-translate-y-full',
         isScrolled
           ? 'border-border/40 bg-background/95'
