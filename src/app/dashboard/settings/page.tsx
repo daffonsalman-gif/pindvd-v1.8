@@ -8,7 +8,7 @@ import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { Separator } from '@/components/ui/separator';
 import { Switch } from '@/components/ui/switch';
 import { cn } from '@/lib/utils';
-import { X, Home, Building, Hotel, BedDouble, Wifi, Tv, Wind, Droplets, Snowflake, CookingPot, Iron, Sparkles } from 'lucide-react';
+import { X, Home, Building, Hotel, BedDouble, Wifi, Tv, Wind, Droplets, Snowflake, CookingPot, Sparkles, Shirt } from 'lucide-react';
 import React from 'react';
 
 const amenities = [
@@ -20,7 +20,7 @@ const amenities = [
   { name: 'Heating', icon: <Sparkles className="h-5 w-5" />, selected: false },
   { name: 'Dedicated Workspace', icon: <Building className="h-5 w-5" />, selected: true },
   { name: 'TV', icon: <Tv className="h-5 w-5" />, selected: false },
-  { name: 'Iron', icon: <Iron className="h-5 w-5" />, selected: false },
+  { name: 'Iron', icon: <Shirt className="h-5 w-5" />, selected: false },
 ];
 
 export default function SettingsPage() {
