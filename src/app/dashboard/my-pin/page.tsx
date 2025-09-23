@@ -77,7 +77,7 @@ const debounce = <F extends (...args: any[]) => any>(func: F, delay: number) => 
   };
 };
 
-function SortableItem({ id, children }: { id: string, children: React.ReactNode }) {
+function SortableItem({ id, children, handleProps }: { id: string, children: React.ReactNode, handleProps: any }) {
     const {
         attributes,
         listeners,
@@ -91,9 +91,15 @@ function SortableItem({ id, children }: { id: string, children: React.ReactNode 
         transition,
     };
 
+    const combinedHandleProps = {
+      ...attributes,
+      ...listeners,
+      ...handleProps,
+    };
+
     return (
-        <div ref={setNodeRef} style={style} {...attributes} {...listeners}>
-            {children}
+        <div ref={setNodeRef} style={style}>
+            {React.cloneElement(children as React.ReactElement, { handleProps: combinedHandleProps })}
         </div>
     );
 }
@@ -438,11 +444,11 @@ export default function MyPinPage() {
                             const { icon, iconBg, glow } = getBlockStyling(block.type);
                             const blockIcon = block.type === 'image' ? <ImageIcon className="h-5 w-5 text-yellow-500" /> : icon;
                             return (
-                                <SortableItem key={block.id} id={block.id}>
+                                <SortableItem key={block.id} id={block.id} handleProps={undefined}>
                                     <Collapsible asChild>
                                         <Card className={cn("border rounded-xl transition-shadow", glow)}>
                                         <div className="flex items-center p-3 gap-3">
-                                            <GripVertical className="h-5 w-5 text-muted-foreground cursor-move" />
+                                            <GripVertical className="h-5 w-5 text-muted-foreground cursor-move" {...block.handleProps} />
                                             <div className={cn("p-2 rounded-lg", iconBg)}>
                                                 {blockIcon}
                                             </div>
