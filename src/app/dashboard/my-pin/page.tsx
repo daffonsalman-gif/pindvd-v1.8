@@ -1,5 +1,4 @@
 
-
 'use client';
 
 import * as React from 'react';
@@ -91,15 +90,16 @@ function SortableItem({ id, children }: { id: string, children: React.ReactNode 
         transform: CSS.Transform.toString(transform),
         transition,
     };
-    
-    const handleProps = {
-      ...attributes,
-      ...listeners,
-    };
 
+    // Pass listeners to children
     return (
         <div ref={setNodeRef} style={style}>
-            {React.cloneElement(children as React.ReactElement, { handleProps: handleProps })}
+            {React.cloneElement(children as React.ReactElement, {
+                handleProps: {
+                    ...attributes,
+                    ...listeners,
+                }
+            })}
         </div>
     );
 }
@@ -447,43 +447,44 @@ export default function MyPinPage() {
                                 <SortableItem key={block.id} id={block.id}>
                                     <Collapsible asChild>
                                         <Card className={cn("border rounded-xl transition-shadow", glow)}>
-                                        <div className="flex items-center p-3 gap-3">
-                                            <GripVertical className="h-5 w-5 text-muted-foreground cursor-move" {...block.handleProps} />
-                                            <div className={cn("p-2 rounded-lg", iconBg)}>
-                                                {blockIcon}
-                                            </div>
-                                            <p className="flex-grow font-semibold capitalize">{block.type === 'socialConnect' ? 'Social Connect' : block.type}</p>
-                                            <Button variant="ghost" size="icon" onClick={() => handleToggleBlockVisibility(block.id, block.isActive)}>
-                                                {block.isActive ? <Eye className="h-5 w-5" /> : <EyeOff className="h-5 w-5 text-muted-foreground" />}
-                                            </Button>
+                                        {(props: any) => (
+                                          <>
+                                            <div className="flex items-center p-3 gap-3">
+                                                <GripVertical className="h-5 w-5 text-muted-foreground cursor-move" {...props.handleProps} />
+                                                <div className={cn("p-2 rounded-lg", iconBg)}>
+                                                    {blockIcon}
+                                                </div>
+                                                <p className="flex-grow font-semibold capitalize">{block.type === 'socialConnect' ? 'Social Connect' : block.type}</p>
+                                                <Button variant="ghost" size="icon" onClick={() => handleToggleBlockVisibility(block.id, block.isActive)}>
+                                                    {block.isActive ? <Eye className="h-5 w-5" /> : <EyeOff className="h-5 w-5 text-muted-foreground" />}
+                                                </Button>
 
-                                            <CollapsibleTrigger asChild>
-                                            <Button variant="ghost" size="icon">
-                                                <ChevronDown className="h-5 w-5 transition-transform duration-200 [&[data-state=open]]:rotate-180" />
-                                                <span className="sr-only">Expand</span>
-                                            </Button>
-                                            </CollapsibleTrigger>
-
-                                            <Popover>
-                                            <PopoverTrigger asChild>
+                                                <CollapsibleTrigger asChild>
                                                 <Button variant="ghost" size="icon">
-                                                <MoreHorizontal className="h-5 w-5" />
+                                                    <ChevronDown className="h-5 w-5 transition-transform duration-200 [&[data-state=open]]:rotate-180" />
+                                                    <span className="sr-only">Expand</span>
                                                 </Button>
-                                            </PopoverTrigger>
-                                            <PopoverContent className="w-40">
-                                                <Button
-                                                variant="ghost"
-                                                className="w-full justify-start text-red-500 hover:text-red-500 hover:bg-red-50"
-                                                onClick={() => handleDeleteBlock(block.id)}
-                                                >
-                                                <Trash2 className="mr-2 h-4 w-4" />
-                                                Delete
-                                                </Button>
-                                            </PopoverContent>
-                                            </Popover>
-                                        </div>
+                                                </CollapsibleTrigger>
 
-                                        <CollapsibleContent className="overflow-hidden transition-all data-[state=closed]:animate-accordion-up data-[state=open]:animate-accordion-down">
+                                                <Popover>
+                                                <PopoverTrigger asChild>
+                                                    <Button variant="ghost" size="icon">
+                                                    <MoreHorizontal className="h-5 w-5" />
+                                                    </Button>
+                                                </PopoverTrigger>
+                                                <PopoverContent className="w-40">
+                                                    <Button
+                                                    variant="ghost"
+                                                    className="w-full justify-start text-red-500 hover:text-red-500 hover:bg-red-50"
+                                                    onClick={() => handleDeleteBlock(block.id)}
+                                                    >
+                                                    <Trash2 className="mr-2 h-4 w-4" />
+                                                    Delete
+                                                    </Button>
+                                                </PopoverContent>
+                                                </Popover>
+                                            </div>
+                                            <CollapsibleContent className="overflow-hidden transition-all data-[state=closed]:animate-accordion-up data-[state=open]:animate-accordion-down">
                                             <div className="border-t p-2">
                                             <div className="p-2">
                                                 {block.type === 'link' ? (
@@ -594,7 +595,9 @@ export default function MyPinPage() {
                                                 )}
                                                 </div>
                                             </div>
-                                        </CollapsibleContent>
+                                            </CollapsibleContent>
+                                          </>
+                                        )}
                                         </Card>
                                     </Collapsible>
                                 </SortableItem>
