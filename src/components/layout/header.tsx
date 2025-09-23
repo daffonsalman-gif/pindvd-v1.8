@@ -37,13 +37,13 @@ export function Header() {
 
     const handleScroll = () => {
       const currentScrollY = window.scrollY;
+      setIsScrolled(currentScrollY > 0);
       if (currentScrollY > lastScrollY && currentScrollY > 100) {
         setIsHidden(true);
       } else {
         setIsHidden(false);
       }
       setLastScrollY(currentScrollY);
-      setIsScrolled(currentScrollY > 0);
     };
 
     window.addEventListener('scroll', handleScroll, { passive: true });
@@ -91,35 +91,45 @@ export function Header() {
   const headerClasses = cn(
     'sticky top-0 z-50 w-full border-b transition-all duration-300',
     isHidden && '-translate-y-full',
-    mounted && isScrolled
-      ? 'border-border bg-background'
-      : 'border-border/40 bg-background'
+    isScrolled ? 'bg-gray-900 border-gray-800' : 'bg-background border-border'
   );
 
   const textClasses = cn(
     "transition-colors",
-    mounted && isScrolled ? 'text-gray-300 hover:text-white' : 'text-muted-foreground hover:text-foreground'
+    isScrolled ? 'text-gray-300 hover:text-white' : 'text-muted-foreground hover:text-foreground'
   );
   
   const brandClasses = cn(
       "text-2xl font-bold transition-colors",
-      mounted && isScrolled ? 'text-white' : 'text-foreground'
+      isScrolled ? 'text-white' : 'text-foreground'
   );
 
   const navLinkInnerClasses = cn(
     "nav-link-inner",
-    mounted && isScrolled ? '[&::after]:bg-white' : '[&::after]:bg-primary'
+    isScrolled ? '[&::after]:bg-white' : '[&::after]:bg-primary'
   );
 
   const ghostButtonClasses = cn(
     'transition-colors',
-    mounted && isScrolled ? 'text-white hover:bg-white/10 hover:text-white' : ''
+    isScrolled ? 'text-white hover:bg-white/10 hover:text-white' : ''
   );
   
   const primaryButtonClasses = cn(
     'transition-colors',
-    mounted && isScrolled ? 'bg-white text-primary hover:bg-gray-200' : ''
+    isScrolled ? 'bg-white text-primary hover:bg-gray-200' : ''
   );
+  
+  const welcomeTextClasses = cn(
+    "hidden sm:inline-block text-sm font-medium transition-colors",
+    isScrolled ? 'text-gray-300' : 'text-muted-foreground'
+  );
+
+
+  if (!mounted) {
+    return (
+        <header className="sticky top-0 z-50 w-full border-b bg-background h-16" />
+    );
+  }
 
   return (
     <header
@@ -151,7 +161,7 @@ export function Header() {
         <div className="flex items-center space-x-4">
           {user ? (
             <>
-              <span className={cn("hidden sm:inline-block text-sm font-medium", textClasses)}>
+              <span className={welcomeTextClasses}>
                 Welcome, {username}
               </span>
               <Link href="/dashboard">
