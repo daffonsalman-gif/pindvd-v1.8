@@ -55,6 +55,11 @@ export default function AuthenticationPage() {
     // This effect handles the result of a Google Sign-In redirect.
     const handleRedirect = async () => {
       try {
+        toast({
+            title: 'Debug Notification',
+            description: 'Returned from Google redirect. Checking for result...',
+          });
+
         const result = await getRedirectResult(auth);
         
         // If a redirect result exists, it means the user just signed in with Google.
@@ -326,4 +331,5 @@ export default function AuthenticationPage() {
   );
 }
 
+    
     
