@@ -107,7 +107,6 @@ export default function AuthenticationPage() {
         } else {
           // This is expected on a normal page load without a redirect.
           console.log("No redirect result found.");
-          setLoading(false);
         }
       } catch (error: any) {
         console.error("Error during redirect result handling:", error);
@@ -116,11 +115,13 @@ export default function AuthenticationPage() {
           description: error.message,
           variant: 'destructive',
         });
+      } finally {
         setLoading(false);
       }
     };
     
     handleRedirect();
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [router, toast]);
 
 
@@ -264,7 +265,7 @@ export default function AuthenticationPage() {
   if (loading) {
     return (
       <div className="flex items-center justify-center min-h-screen">
-        <p>Loading...</p>
+        <p>Processing sign-in...</p>
       </div>
     );
   }

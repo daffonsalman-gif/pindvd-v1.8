@@ -63,10 +63,8 @@ export function SignInForm({ onSignUpClick }: SignInFormProps) {
   };
 
   const handleGoogleSignIn = async () => {
-    console.log("testt")
     setIsGoogleLoading(true);
     try {
-      console.log("123")
       const provider = new GoogleAuthProvider();
       provider.addScope('profile');
       provider.addScope('email');
@@ -81,7 +79,6 @@ export function SignInForm({ onSignUpClick }: SignInFormProps) {
       });
       setIsGoogleLoading(false);
     }
-    console.log("done")
   };
 
   return (
