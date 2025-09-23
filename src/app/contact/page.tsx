@@ -7,7 +7,7 @@ export default function ContactPage() {
     const contactImage = PlaceHolderImages.find((img) => img.id === 'contact-image');
   return (
     <div className="bg-muted/20 min-h-screen p-4 sm:p-8 md:p-16">
-      <div className="container mx-auto">
+      <div className="">
         <div className="mb-8">
             <span className="text-xs font-bold tracking-widest uppercase text-muted-foreground">Contact Page</span>
         </div>
