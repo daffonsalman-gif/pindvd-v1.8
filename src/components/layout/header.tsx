@@ -269,7 +269,12 @@ export function Header() {
                             </div>
                         </div>
                     )}
-                    {activeExploreTab !== 'Browse' && (
+                    {activeExploreTab === 'Link Apps' && (
+                        <div className={cn("flex items-center justify-center h-full", isScrolled ? 'text-gray-400' : 'text-muted-foreground')}>
+                            <p>Content for {activeExploreTab}</p>
+                        </div>
+                    )}
+                    {activeExploreTab === 'Integration' && (
                         <div className={cn("flex items-center justify-center h-full", isScrolled ? 'text-gray-400' : 'text-muted-foreground')}>
                             <p>Content for {activeExploreTab}</p>
                         </div>
