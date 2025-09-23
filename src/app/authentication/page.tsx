@@ -49,25 +49,23 @@ export default function AuthenticationPage() {
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, (user) => {
       if (user) {
-        // User is signed in, redirect to dashboard.
-        // The data handling part is now primarily with getRedirectResult
         router.push('/dashboard');
       } else {
-        // User is signed out.
         setLoading(false);
       }
     });
 
-    // Cleanup subscription on unmount
     return () => unsubscribe();
   }, [router]);
 
   // Handles the result from Google Sign-In redirect
   useEffect(() => {
     const handleRedirect = async () => {
+      console.log("Checking for redirect result...");
       try {
         setLoading(true);
         const result = await getRedirectResult(auth);
+        console.log("getRedirectResult result:", result);
         
         if (result && result.user) {
           const user = result.user;
@@ -98,7 +96,7 @@ export default function AuthenticationPage() {
             // Existing user, update last login
             await updateDoc(userDocRef, {
               lastLogin: serverTimestamp(),
-              photoURL: user.photoURL, // Also update photo URL in case it changed
+              photoURL: user.photoURL,
             });
              toast({
               title: "Welcome Back!",
@@ -106,10 +104,9 @@ export default function AuthenticationPage() {
             });
           }
           // onAuthStateChanged will handle the final redirect to dashboard
-          // but we can push it here as well to be sure.
-          router.push('/dashboard');
         } else {
-          // No redirect result, probably a normal page load
+          // This is expected on a normal page load without a redirect.
+          console.log("No redirect result found.");
           setLoading(false);
         }
       } catch (error: any) {
@@ -122,6 +119,7 @@ export default function AuthenticationPage() {
         setLoading(false);
       }
     };
+    
     handleRedirect();
   }, [router, toast]);
 
@@ -266,7 +264,7 @@ export default function AuthenticationPage() {
   if (loading) {
     return (
       <div className="flex items-center justify-center min-h-screen">
-        <p>Loading authentication...</p>
+        <p>Loading...</p>
       </div>
     );
   }
