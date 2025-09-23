@@ -37,7 +37,7 @@ export default function SettingsPage() {
   };
     
   return (
-    <div className="bg-muted/40 p-4 sm:p-8 flex items-center justify-center min-h-[calc(100vh-theme(spacing.24))]">
+    <div className="bg-muted/40 p-0 sm:p-0 flex items-center justify-center min-h-full w-full">
         <Card className="w-full max-w-md mx-auto shadow-2xl rounded-2xl">
             <CardHeader className="flex flex-row items-center justify-between border-b">
                 <Button variant="ghost" size="icon" className="h-8 w-8">
