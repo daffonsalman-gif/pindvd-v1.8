@@ -8,33 +8,10 @@ import { Separator } from '@/components/ui/separator';
 import { Switch } from '@/components/ui/switch';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { cn } from '@/lib/utils';
-import { X, Home, Building, Hotel, BedDouble, Wifi, Tv, Wind, Droplets, Snowflake, CookingPot, Sparkles, Shirt, Settings as SettingsIcon, Palette, SlidersHorizontal, Cog, Sun, Type, LayoutGrid } from 'lucide-react';
+import { X, Home, Building, Hotel, BedDouble, SlidersHorizontal, Cog, Palette, Type, LayoutGrid, Sun } from 'lucide-react';
 import React from 'react';
 
-const amenities = [
-  { name: 'Wifi', icon: <Wifi className="h-5 w-5" />, selected: true },
-  { name: 'Washer', icon: <Droplets className="h-5 w-5" />, selected: false },
-  { name: 'Air Conditioner', icon: <Wind className="h-5 w-5" />, selected: false },
-  { name: 'Kitchen', icon: <CookingPot className="h-5 w-5" />, selected: false },
-  { name: 'Dryer', icon: <Snowflake className="h-5 w-5" />, selected: false },
-  { name: 'Heating', icon: <Sparkles className="h-5 w-5" />, selected: false },
-  { name: 'Dedicated Workspace', icon: <Building className="h-5 w-5" />, selected: true },
-  { name: 'TV', icon: <Tv className="h-5 w-5" />, selected: false },
-  { name: 'Iron', icon: <Shirt className="h-5 w-5" />, selected: false },
-];
-
 export default function SettingsPage() {
-  const [selectedAmenities, setSelectedAmenities] = React.useState<string[]>(
-    amenities.filter(a => a.selected).map(a => a.name)
-  );
-
-  const toggleAmenity = (amenityName: string) => {
-    setSelectedAmenities(prev =>
-      prev.includes(amenityName)
-        ? prev.filter(name => name !== amenityName)
-        : [...prev, amenityName]
-    );
-  };
     
   return (
     <div className="flex flex-col h-full bg-background">
@@ -50,7 +27,7 @@ export default function SettingsPage() {
                 <div className="border-b">
                     <TabsList className="h-auto p-0 bg-transparent gap-4 px-4 sm:px-6">
                         <TabsTrigger value="general" className="data-[state=active]:shadow-none data-[state=active]:border-b-2 data-[state=active]:border-foreground rounded-none text-muted-foreground p-3">
-                            <SettingsIcon className="h-5 w-5 mr-2" />
+                            <Cog className="h-5 w-5 mr-2" />
                             General
                         </TabsTrigger>
                         <TabsTrigger value="display" className="data-[state=active]:shadow-none data-[state=active]:border-b-2 data-[state=active]:border-foreground rounded-none text-muted-foreground p-3">
