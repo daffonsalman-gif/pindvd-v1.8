@@ -40,7 +40,6 @@ const marketingTools = [
   { name: 'Affiliates', href: '/dashboard/affiliates', icon: Users },
   { name: 'E-Mail Marketing', href: '/dashboard/email-marketing', icon: Mail },
   { name: 'WhatsApp Blast', href: '/dashboard/whatsapp-blast', icon: MessageSquare },
-  { name: 'Automate Workflow', href: '/dashboard/automate-workflow', icon: Repeat, beta: true },
   { name: 'Vouchers', href: '/dashboard/vouchers', icon: Ticket },
 ];
 
