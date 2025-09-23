@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
@@ -10,14 +10,22 @@ import { doc, getDoc } from 'firebase/firestore';
 import { auth, db } from '@/lib/firebase';
 import { signOut } from 'firebase/auth';
 import { useRouter, usePathname } from 'next/navigation';
+import { ChevronDown } from 'lucide-react';
 
 const navItems = [
-  { name: 'Explore', href: '/explore' },
+  // Explore is now handled separately
   { name: 'Pricing', href: '/pricing' },
   { name: 'Service', href: '/service' },
   { name: 'Resources', href: '/resources' },
   { name: 'FAQ', href: '/faq' },
   { name: 'Contact', href: '/contact' },
+];
+
+const exploreNavItems = [
+    { name: 'Creators', href: '/explore/creators' },
+    { name: 'Templates', href: '/explore/templates' },
+    { name: 'Apps', href: '/explore/apps' },
+    { name: 'Examples', href: '/explore/examples' },
 ];
 
 export function Header() {
@@ -27,8 +35,11 @@ export function Header() {
   const [user, setUser] = useState<User | null>(null);
   const [username, setUsername] = useState('');
   const [mounted, setMounted] = useState(false);
+  const [isExploreMenuOpen, setIsExploreMenuOpen] = useState(false);
   const router = useRouter();
   const pathname = usePathname();
+  const headerRef = useRef<HTMLElement>(null);
+
 
   useEffect(() => {
     setMounted(true);
@@ -79,6 +90,24 @@ export function Header() {
 
     return () => unsubscribe();
   }, []);
+  
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (headerRef.current && !headerRef.current.contains(event.target as Node)) {
+        setIsExploreMenuOpen(false);
+      }
+    };
+
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+    };
+  }, [headerRef]);
+  
+  useEffect(() => {
+    // Close explore menu on route change
+    setIsExploreMenuOpen(false);
+  }, [pathname]);
 
   const handleSignOut = async () => {
     try {
@@ -88,12 +117,7 @@ export function Header() {
       console.error('Error signing out:', error);
     }
   };
-
-  const getInitials = (name: string) => {
-    if (!name) return '';
-    return name.charAt(0).toUpperCase();
-  };
-
+  
   const headerClasses = cn(
     'sticky top-0 z-50 w-full border-b transition-all duration-300',
     isHidden ? '-translate-y-full' : 'translate-y-0',
@@ -134,6 +158,7 @@ export function Header() {
 
   return (
     <header
+      ref={headerRef}
       className={headerClasses}
     >
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-2 sm:px-3 lg:px-4">
@@ -143,6 +168,12 @@ export function Header() {
           </Link>
           <nav className="hidden md:flex">
             <ul className="flex items-center space-x-6">
+               <li>
+                  <button onClick={() => setIsExploreMenuOpen(!isExploreMenuOpen)} className={cn(textClasses, 'flex items-center gap-1')}>
+                    <span className={navLinkInnerClasses}>Explore</span>
+                    <ChevronDown className={cn('h-4 w-4 transition-transform', isExploreMenuOpen && 'rotate-180')} />
+                  </button>
+               </li>
               {navItems.map((item) => (
                 <li key={item.name}>
                   <Link
@@ -181,6 +212,21 @@ export function Header() {
           )}
         </div>
       </div>
+       <div className={cn(
+            'absolute top-full left-0 w-full overflow-hidden transition-all duration-300 ease-in-out',
+            isScrolled ? 'bg-black' : 'bg-white',
+            isExploreMenuOpen ? 'max-h-96 opacity-100' : 'max-h-0 opacity-0'
+          )}>
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8">
+            <div className="grid grid-cols-4 gap-8">
+                {exploreNavItems.map(item => (
+                    <Link key={item.name} href={item.href} className={cn('block p-4 rounded-lg transition-colors', isScrolled ? 'hover:bg-gray-800' : 'hover:bg-gray-100')}>
+                        <h3 className={cn('font-semibold', isScrolled ? 'text-white' : 'text-black')}>{item.name}</h3>
+                    </Link>
+                ))}
+            </div>
+          </div>
+        </div>
     </header>
   );
 }
