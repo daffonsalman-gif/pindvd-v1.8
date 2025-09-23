@@ -71,10 +71,7 @@ export default function SettingsPage() {
                 <TabsContent value="general" className="p-6">
                     <p className="text-muted-foreground">General settings will go here.</p>
                 </TabsContent>
-                <TabsContent value="display" className="p-6">
-                    <p className="text-muted-foreground">Display settings will go here.</p>
-                </TabsContent>
-                <TabsContent value="preferences" className="p-6 space-y-8">
+                <TabsContent value="display" className="p-6 space-y-8">
                     <div>
                         <h3 className="text-lg font-semibold mb-4">Property Type</h3>
                         <RadioGroup defaultValue="guesthouse" className="grid grid-cols-2 sm:grid-cols-4 gap-3">
@@ -100,7 +97,8 @@ export default function SettingsPage() {
                             </Label>
                         </RadioGroup>
                     </div>
-                    <Separator />
+                </TabsContent>
+                <TabsContent value="preferences" className="p-6 space-y-8">
                     <div>
                         <h3 className="text-lg font-semibold mb-4">Booking Options</h3>
                         <div className="space-y-6">
