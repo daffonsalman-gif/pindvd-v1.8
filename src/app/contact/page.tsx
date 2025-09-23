@@ -67,27 +67,29 @@ export default function ContactPage() {
       </div>
       <div className="relative py-16 px-4 sm:px-6 lg:px-8 font-body bg-black text-white">
         <div className="max-w-7xl mx-auto grid md:grid-cols-2 gap-16 items-start">
-            <div className="relative p-8 rounded-lg">
+            <div className="relative p-8 rounded-lg flex flex-col min-h-[550px]">
                 <div className="absolute top-4 right-4">
                     <Button variant="outline" className="bg-transparent text-white border-white hover:bg-white hover:text-black">look at google maps →</Button>
                 </div>
                 
-                <h2 className="text-5xl font-bold mb-8">Contact us</h2>
-                <div className="grid grid-cols-2 gap-8">
-                    <div>
-                        <h3 className="font-bold uppercase text-xs tracking-wider mb-2">Our Adres</h3>
-                        <p>123456 Moscow</p>
-                        <p>Lane Dyuzheva</p>
-                        <p>building 47 office 202</p>
-                    </div>
-                    <div>
-                        <h3 className="font-bold uppercase text-xs tracking-wider mb-2">Our Contacts</h3>
-                        <a href="mailto:hello@name.com" className="block hover:underline">hello@name.com</a>
-                        <a href="tel:+79008007060" className="block hover:underline">+7 900 800 70 60</a>
+                <div className="flex-grow">
+                    <h2 className="text-5xl font-bold mb-8">Contact us</h2>
+                    <div className="grid grid-cols-2 gap-8">
+                        <div>
+                            <h3 className="font-bold uppercase text-xs tracking-wider mb-2">Our Adres</h3>
+                            <p>123456 Moscow</p>
+                            <p>Lane Dyuzheva</p>
+                            <p>building 47 office 202</p>
+                        </div>
+                        <div>
+                            <h3 className="font-bold uppercase text-xs tracking-wider mb-2">Our Contacts</h3>
+                            <a href="mailto:hello@name.com" className="block hover:underline">hello@name.com</a>
+                            <a href="tel:+79008007060" className="block hover:underline">+7 900 800 70 60</a>
+                        </div>
                     </div>
                 </div>
                 
-                 <div className="absolute bottom-8 left-8 flex items-center space-x-4">
+                 <div className="mt-auto flex items-center space-x-4">
                     <span className="text-sm">- follow us</span>
                     <div className="flex space-x-2">
                         <Button variant="ghost" size="icon" className="text-white hover:bg-white/20 hover:text-white"><svg role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="currentColor" className="h-5 w-5"><title>Facebook</title><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></Button>
