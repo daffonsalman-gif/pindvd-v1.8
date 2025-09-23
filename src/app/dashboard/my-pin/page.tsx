@@ -4,7 +4,7 @@
 
 import { useEffect, useState, useCallback } from 'react';
 import { onAuthStateChanged, type User } from 'firebase/auth';
-import { collection, getDocs, type DocumentData, doc, updateDoc, addDoc, query, orderBy, getDoc, deleteDoc } from 'firebase/firestore';
+import { collection, getDocs, type DocumentData, doc, updateDoc, addDoc, query, orderBy, getDoc, deleteDoc, writeBatch } from 'firebase/firestore';
 import { auth, db } from '@/lib/firebase';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
@@ -28,6 +28,24 @@ import {
   ChevronDown,
   Image as ImageIcon,
 } from 'lucide-react';
+import {
+  DndContext,
+  closestCenter,
+  KeyboardSensor,
+  PointerSensor,
+  useSensor,
+  useSensors,
+  type DragEndEvent,
+} from '@dnd-kit/core';
+import {
+  arrayMove,
+  SortableContext,
+  sortableKeyboardCoordinates,
+  verticalListSortingStrategy,
+  useSortable
+} from '@dnd-kit/sortable';
+import { CSS } from '@dnd-kit/utilities';
+import { restrictToVerticalAxis, restrictToWindowEdges } from '@dnd-kit/modifiers';
 import {
   Popover,
   PopoverContent,
@@ -59,6 +77,28 @@ const debounce = <F extends (...args: any[]) => any>(func: F, delay: number) => 
   };
 };
 
+function SortableItem({ id, children }: { id: string, children: React.ReactNode }) {
+    const {
+        attributes,
+        listeners,
+        setNodeRef,
+        transform,
+        transition,
+    } = useSortable({ id });
+
+    const style = {
+        transform: CSS.Transform.toString(transform),
+        transition,
+    };
+
+    return (
+        <div ref={setNodeRef} style={style} {...attributes} {...listeners}>
+            {children}
+        </div>
+    );
+}
+
+
 export default function MyPinPage() {
   const [user, setUser] = useState<User | null>(null);
   const [userData, setUserData] = useState<{ username: string } | null>(null);
@@ -70,6 +110,13 @@ export default function MyPinPage() {
   const [isCreatePageOpen, setCreatePageOpen] = useState(false);
   const [isAddBlockSheetOpen, setAddBlockSheetOpen] = useState(false);
   const { toast } = useToast();
+
+  const sensors = useSensors(
+    useSensor(PointerSensor),
+    useSensor(KeyboardSensor, {
+      coordinateGetter: sortableKeyboardCoordinates,
+    })
+  );
 
   const fetchPages = async (currentUser: User) => {
     setLoading(true);
@@ -138,6 +185,36 @@ export default function MyPinPage() {
         setBlocks([]);
     }
   }, [selectedPage, user]);
+
+    const handleDragEnd = async (event: DragEndEvent) => {
+        const { active, over } = event;
+
+        if (over && active.id !== over.id) {
+            const oldIndex = blocks.findIndex((b) => b.id === active.id);
+            const newIndex = blocks.findIndex((b) => b.id === over.id);
+            const newOrder = arrayMove(blocks, oldIndex, newIndex);
+            
+            setBlocks(newOrder);
+
+            if (user && selectedPage) {
+                const batch = writeBatch(db);
+                newOrder.forEach((block, index) => {
+                    const blockRef = doc(db, `users/${user.uid}/createdPages/${selectedPage}/createdBlocks`, block.id);
+                    batch.update(blockRef, { order: index });
+                });
+
+                try {
+                    await batch.commit();
+                    toast({ title: "Success", description: "Block order updated." });
+                } catch (error) {
+                    console.error("Error updating block order: ", error);
+                    toast({ title: "Error", description: "Failed to save the new order.", variant: "destructive" });
+                    // Revert to original order on failure
+                    fetchBlocks(selectedPage);
+                }
+            }
+        }
+    };
   
   const handleAddBlock = async (blockType: string) => {
     if (!user || !selectedPage) return;
@@ -348,167 +425,178 @@ export default function MyPinPage() {
           )}
           
           {!loadingBlocks && hasBlocks && (
-            <div className="space-y-4">
-              <h2 className="font-semibold text-lg">Block List</h2>
-              {blocks.map((block: any) => {
-                const { icon, iconBg, glow } = getBlockStyling(block.type);
-                const blockIcon = block.type === 'image' ? <ImageIcon className="h-5 w-5 text-yellow-500" /> : icon;
-                return (
-                  <Collapsible key={block.id} asChild>
-                    <Card className={cn("border rounded-xl transition-shadow", glow)}>
-                      <div className="flex items-center p-3 gap-3">
-                        <GripVertical className="h-5 w-5 text-muted-foreground cursor-move" />
-                        <div className={cn("p-2 rounded-lg", iconBg)}>
-                            {blockIcon}
-                        </div>
-                        <p className="flex-grow font-semibold capitalize">{block.type === 'socialConnect' ? 'Social Connect' : block.type}</p>
-                        <Button variant="ghost" size="icon" onClick={() => handleToggleBlockVisibility(block.id, block.isActive)}>
-                            {block.isActive ? <Eye className="h-5 w-5" /> : <EyeOff className="h-5 w-5 text-muted-foreground" />}
-                        </Button>
-
-                        <CollapsibleTrigger asChild>
-                          <Button variant="ghost" size="icon">
-                            <ChevronDown className="h-5 w-5 transition-transform duration-200 [&[data-state=open]]:rotate-180" />
-                            <span className="sr-only">Expand</span>
-                          </Button>
-                        </CollapsibleTrigger>
-
-                        <Popover>
-                        <PopoverTrigger asChild>
-                            <Button variant="ghost" size="icon">
-                            <MoreHorizontal className="h-5 w-5" />
-                            </Button>
-                        </PopoverTrigger>
-                        <PopoverContent className="w-40">
-                            <Button
-                            variant="ghost"
-                            className="w-full justify-start text-red-500 hover:text-red-500 hover:bg-red-50"
-                            onClick={() => handleDeleteBlock(block.id)}
-                            >
-                            <Trash2 className="mr-2 h-4 w-4" />
-                            Delete
-                            </Button>
-                        </PopoverContent>
-                        </Popover>
-                      </div>
-
-                      <CollapsibleContent className="overflow-hidden transition-all data-[state=closed]:animate-accordion-up data-[state=open]:animate-accordion-down">
-                        <div className="border-t p-2">
-                           <div className="p-2">
-                            {block.type === 'link' ? (
-                                <Tabs defaultValue="text" className="w-full">
-                                    <TabsList className="grid w-full grid-cols-3">
-                                        <TabsTrigger value="text">Text</TabsTrigger>
-                                        <TabsTrigger value="url">Url</TabsTrigger>
-                                        <TabsTrigger value="design">Design</TabsTrigger>
-                                    </TabsList>
-                                    <TabsContent value="text">
-                                        <div className="p-4">
-                                            <Input
-                                                placeholder="Enter link text..."
-                                                className="bg-muted/50"
-                                                value={block.content || ''}
-                                                onChange={(e) => handleBlockContentChange(block.id, e.target.value)}
-                                            />
-                                        </div>
-                                    </TabsContent>
-                                    <TabsContent value="url">
-                                        <div className="p-4">
-                                            <Input
-                                                placeholder="Enter URL (e.g. https://example.com)"
-                                                className="bg-muted/50"
-                                                value={block.extraData?.url || ''}
-                                                onChange={(e) => handleBlockExtraDataChange(block.id, 'url', e.target.value)}
-                                            />
-                                        </div>
-                                    </TabsContent>
-                                    <TabsContent value="design">
-                                        <div className="p-4">
-                                            <p className="text-sm text-muted-foreground">Design options will be available here.</p>
-                                        </div>
-                                    </TabsContent>
-                                </Tabs>
-                            ) : (
-                                <Tabs defaultValue="content" className="w-full">
-                                <TabsList className="grid w-full grid-cols-2">
-                                    <TabsTrigger value="content">Content</TabsTrigger>
-                                    <TabsTrigger value="design">Design</TabsTrigger>
-                                </TabsList>
-                                <TabsContent value="content">
-                                    <div className="p-4">
-                                        {block.type === 'text' && (
-                                            <Textarea
-                                                placeholder={`Enter your ${block.type} here...`}
-                                                className="bg-muted/50"
-                                                value={block.content}
-                                                onChange={(e) => handleBlockContentChange(block.id, e.target.value)}
-                                            />
-                                        )}
-                                        {block.type === 'socialConnect' && (
-                                            <div className="space-y-2">
-                                            <Input
-                                                placeholder="Enter platform name (e.g. Instagram)"
-                                                className="bg-muted/50"
-                                                value={block.extraData?.platform || ''}
-                                                onChange={(e) => handleBlockExtraDataChange(block.id, 'platform', e.target.value)}
-                                            />
-                                            <Input
-                                                placeholder="Enter profile URL"
-                                                className="bg-muted/50"
-                                                value={block.extraData?.url || ''}
-                                                onChange={(e) => handleBlockExtraDataChange(block.id, 'url', e.target.value)}
-                                            />
+             <DndContext
+                sensors={sensors}
+                collisionDetection={closestCenter}
+                onDragEnd={handleDragEnd}
+                modifiers={[restrictToVerticalAxis, restrictToWindowEdges]}
+            >
+                <SortableContext items={blocks.map(b => b.id)} strategy={verticalListSortingStrategy}>
+                    <div className="space-y-4">
+                        <h2 className="font-semibold text-lg">Block List</h2>
+                        {blocks.map((block: any) => {
+                            const { icon, iconBg, glow } = getBlockStyling(block.type);
+                            const blockIcon = block.type === 'image' ? <ImageIcon className="h-5 w-5 text-yellow-500" /> : icon;
+                            return (
+                                <SortableItem key={block.id} id={block.id}>
+                                    <Collapsible asChild>
+                                        <Card className={cn("border rounded-xl transition-shadow", glow)}>
+                                        <div className="flex items-center p-3 gap-3">
+                                            <GripVertical className="h-5 w-5 text-muted-foreground cursor-move" />
+                                            <div className={cn("p-2 rounded-lg", iconBg)}>
+                                                {blockIcon}
                                             </div>
-                                        )}
-                                        {block.type === 'video' && (
-                                            <div className="space-y-2">
-                                            <Input
-                                                placeholder="Enter Video Title..."
-                                                className="bg-muted/50"
-                                                value={block.content || ''}
-                                                onChange={(e) => handleBlockContentChange(block.id, e.target.value)}
-                                            />
-                                            <Input
-                                                placeholder="Enter video URL (e.g., YouTube)"
-                                                className="bg-muted/50"
-                                                value={block.extraData?.videoUrl || ''}
-                                                onChange={(e) => handleBlockExtraDataChange(block.id, 'videoUrl', e.target.value)}
-                                            />
-                                            </div>
-                                        )}
-                                        {block.type === 'image' && (
-                                        <div className="space-y-2">
-                                            <Input
-                                                placeholder="Enter Image URL..."
-                                                className="bg-muted/50"
-                                                value={block.extraData?.imageUrl || ''}
-                                                onChange={(e) => handleBlockExtraDataChange(block.id, 'imageUrl', e.target.value)}
-                                            />
-                                            <Input
-                                                placeholder="Enter Alt Text"
-                                                className="bg-muted/50"
-                                                value={block.extraData?.altText || ''}
-                                                onChange={(e) => handleBlockExtraDataChange(block.id, 'altText', e.target.value)}
-                                            />
+                                            <p className="flex-grow font-semibold capitalize">{block.type === 'socialConnect' ? 'Social Connect' : block.type}</p>
+                                            <Button variant="ghost" size="icon" onClick={() => handleToggleBlockVisibility(block.id, block.isActive)}>
+                                                {block.isActive ? <Eye className="h-5 w-5" /> : <EyeOff className="h-5 w-5 text-muted-foreground" />}
+                                            </Button>
+
+                                            <CollapsibleTrigger asChild>
+                                            <Button variant="ghost" size="icon">
+                                                <ChevronDown className="h-5 w-5 transition-transform duration-200 [&[data-state=open]]:rotate-180" />
+                                                <span className="sr-only">Expand</span>
+                                            </Button>
+                                            </CollapsibleTrigger>
+
+                                            <Popover>
+                                            <PopoverTrigger asChild>
+                                                <Button variant="ghost" size="icon">
+                                                <MoreHorizontal className="h-5 w-5" />
+                                                </Button>
+                                            </PopoverTrigger>
+                                            <PopoverContent className="w-40">
+                                                <Button
+                                                variant="ghost"
+                                                className="w-full justify-start text-red-500 hover:text-red-500 hover:bg-red-50"
+                                                onClick={() => handleDeleteBlock(block.id)}
+                                                >
+                                                <Trash2 className="mr-2 h-4 w-4" />
+                                                Delete
+                                                </Button>
+                                            </PopoverContent>
+                                            </Popover>
                                         </div>
-                                        )}
-                                    </div>
-                                </TabsContent>
-                                <TabsContent value="design">
-                                    <div className="p-4">
-                                        <p className="text-sm text-muted-foreground">Design options will be available here.</p>
-                                    </div>
-                                </TabsContent>
-                                </Tabs>
-                            )}
-                            </div>
-                        </div>
-                      </CollapsibleContent>
-                    </Card>
-                  </Collapsible>
-                )
-              })}
-            </div>
+
+                                        <CollapsibleContent className="overflow-hidden transition-all data-[state=closed]:animate-accordion-up data-[state=open]:animate-accordion-down">
+                                            <div className="border-t p-2">
+                                            <div className="p-2">
+                                                {block.type === 'link' ? (
+                                                    <Tabs defaultValue="text" className="w-full">
+                                                        <TabsList className="grid w-full grid-cols-3">
+                                                            <TabsTrigger value="text">Text</TabsTrigger>
+                                                            <TabsTrigger value="url">Url</TabsTrigger>
+                                                            <TabsTrigger value="design">Design</TabsTrigger>
+                                                        </TabsList>
+                                                        <TabsContent value="text">
+                                                            <div className="p-4">
+                                                                <Input
+                                                                    placeholder="Enter link text..."
+                                                                    className="bg-muted/50"
+                                                                    value={block.content || ''}
+                                                                    onChange={(e) => handleBlockContentChange(block.id, e.target.value)}
+                                                                />
+                                                            </div>
+                                                        </TabsContent>
+                                                        <TabsContent value="url">
+                                                            <div className="p-4">
+                                                                <Input
+                                                                    placeholder="Enter URL (e.g. https://example.com)"
+                                                                    className="bg-muted/50"
+                                                                    value={block.extraData?.url || ''}
+                                                                    onChange={(e) => handleBlockExtraDataChange(block.id, 'url', e.target.value)}
+                                                                />
+                                                            </div>
+                                                        </TabsContent>
+                                                        <TabsContent value="design">
+                                                            <div className="p-4">
+                                                                <p className="text-sm text-muted-foreground">Design options will be available here.</p>
+                                                            </div>
+                                                        </TabsContent>
+                                                    </Tabs>
+                                                ) : (
+                                                    <Tabs defaultValue="content" className="w-full">
+                                                    <TabsList className="grid w-full grid-cols-2">
+                                                        <TabsTrigger value="content">Content</TabsTrigger>
+                                                        <TabsTrigger value="design">Design</TabsTrigger>
+                                                    </TabsList>
+                                                    <TabsContent value="content">
+                                                        <div className="p-4">
+                                                            {block.type === 'text' && (
+                                                                <Textarea
+                                                                    placeholder={`Enter your ${block.type} here...`}
+                                                                    className="bg-muted/50"
+                                                                    value={block.content}
+                                                                    onChange={(e) => handleBlockContentChange(block.id, e.target.value)}
+                                                                />
+                                                            )}
+                                                            {block.type === 'socialConnect' && (
+                                                                <div className="space-y-2">
+                                                                <Input
+                                                                    placeholder="Enter platform name (e.g. Instagram)"
+                                                                    className="bg-muted/50"
+                                                                    value={block.extraData?.platform || ''}
+                                                                    onChange={(e) => handleBlockExtraDataChange(block.id, 'platform', e.target.value)}
+                                                                />
+                                                                <Input
+                                                                    placeholder="Enter profile URL"
+                                                                    className="bg-muted/50"
+                                                                    value={block.extraData?.url || ''}
+                                                                    onChange={(e) => handleBlockExtraDataChange(block.id, 'url', e.target.value)}
+                                                                />
+                                                                </div>
+                                                            )}
+                                                            {block.type === 'video' && (
+                                                                <div className="space-y-2">
+                                                                <Input
+                                                                    placeholder="Enter Video Title..."
+                                                                    className="bg-muted/50"
+                                                                    value={block.content || ''}
+                                                                    onChange={(e) => handleBlockContentChange(block.id, e.target.value)}
+                                                                />
+                                                                <Input
+                                                                    placeholder="Enter video URL (e.g., YouTube)"
+                                                                    className="bg-muted/50"
+                                                                    value={block.extraData?.videoUrl || ''}
+                                                                    onChange={(e) => handleBlockExtraDataChange(block.id, 'videoUrl', e.target.value)}
+                                                                />
+                                                                </div>
+                                                            )}
+                                                            {block.type === 'image' && (
+                                                            <div className="space-y-2">
+                                                                <Input
+                                                                    placeholder="Enter Image URL..."
+                                                                    className="bg-muted/50"
+                                                                    value={block.extraData?.imageUrl || ''}
+                                                                    onChange={(e) => handleBlockExtraDataChange(block.id, 'imageUrl', e.target.value)}
+                                                                />
+                                                                <Input
+                                                                    placeholder="Enter Alt Text"
+                                                                    className="bg-muted/50"
+                                                                    value={block.extraData?.altText || ''}
+                                                                    onChange={(e) => handleBlockExtraDataChange(block.id, 'altText', e.target.value)}
+                                                                />
+                                                            </div>
+                                                            )}
+                                                        </div>
+                                                    </TabsContent>
+                                                    <TabsContent value="design">
+                                                        <div className="p-4">
+                                                            <p className="text-sm text-muted-foreground">Design options will be available here.</p>
+                                                        </div>
+                                                    </TabsContent>
+                                                    </Tabs>
+                                                )}
+                                                </div>
+                                            </div>
+                                        </CollapsibleContent>
+                                        </Card>
+                                    </Collapsible>
+                                </SortableItem>
+                            )
+                        })}
+                    </div>
+                </SortableContext>
+            </DndContext>
           )}
 
           {pages.length > 0 && (
