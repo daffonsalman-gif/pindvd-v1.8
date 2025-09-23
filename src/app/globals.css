@@ -167,7 +167,6 @@
 .nav-link {
   position: relative;
   padding: 4px 0;
-  color: hsl(var(--muted-foreground));
   transition: color 0.3s;
 }
 

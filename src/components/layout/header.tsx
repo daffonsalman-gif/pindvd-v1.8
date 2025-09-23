@@ -21,6 +21,7 @@ const navItems = [
 
 export function Header() {
   const [isHidden, setIsHidden] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
   const [lastScrollY, setLastScrollY] = useState(0);
   const [user, setUser] = useState<User | null>(null);
   const [username, setUsername] = useState('');
@@ -35,6 +36,7 @@ export function Header() {
         setIsHidden(false);
       }
       setLastScrollY(currentScrollY);
+      setIsScrolled(currentScrollY > 50);
     };
 
     window.addEventListener('scroll', handleScroll, { passive: true });
@@ -82,13 +84,16 @@ export function Header() {
   return (
     <header
       className={cn(
-        'sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 transition-transform duration-300',
-        isHidden && '-translate-y-full'
+        'sticky top-0 z-50 w-full border-b backdrop-blur supports-[backdrop-filter]:bg-background/60 transition-all duration-300',
+        isHidden && '-translate-y-full',
+        isScrolled
+          ? 'border-border/40 bg-background/95'
+          : 'border-transparent bg-transparent'
       )}
     >
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         <div className="flex items-center space-x-8">
-          <Link href="/" className="text-2xl font-bold text-primary">
+          <Link href="/" className={cn('text-2xl font-bold', isScrolled ? 'text-primary' : 'text-white')}>
             PINDVD
           </Link>
           <nav className="hidden md:flex">
@@ -97,9 +102,9 @@ export function Header() {
                 <li key={item.name}>
                   <Link
                     href={item.href}
-                    className="nav-link text-xs font-medium uppercase tracking-wider"
+                    className={cn('nav-link text-xs font-medium uppercase tracking-wider', isScrolled ? 'text-muted-foreground' : 'text-gray-300 hover:text-white')}
                   >
-                    <span className="nav-link-inner">{item.name}</span>
+                    <span className={cn('nav-link-inner', !isScrolled && '[&::after]:bg-white')}>{item.name}</span>
                   </Link>
                 </li>
               ))}
@@ -109,23 +114,23 @@ export function Header() {
         <div className="flex items-center space-x-4">
           {user ? (
             <>
-              <span className="hidden sm:inline-block text-sm font-medium">
+              <span className={cn('hidden sm:inline-block text-sm font-medium', isScrolled ? 'text-foreground' : 'text-white')}>
                 Welcome, {username}
               </span>
               <Link href="/dashboard">
                 <Button>Go to Dashboard</Button>
               </Link>
-              <Button variant="ghost" onClick={handleSignOut}>
+              <Button variant="ghost" onClick={handleSignOut} className={cn(!isScrolled && 'text-white hover:bg-white/10 hover:text-white')}>
                 Sign Out
               </Button>
             </>
           ) : (
             <>
               <Link href="/authentication">
-                <Button variant="ghost">Log In</Button>
+                <Button variant="ghost" className={cn(!isScrolled && 'text-white hover:bg-white/10 hover:text-white')}>Log In</Button>
               </Link>
               <Link href="/authentication">
-                <Button>Sign Up</Button>
+                <Button className={cn(isScrolled ? 'bg-primary text-primary-foreground' : 'bg-white text-primary hover:bg-gray-200')}>Sign Up</Button>
               </Link>
             </>
           )}
@@ -134,5 +139,3 @@ export function Header() {
     </header>
   );
 }
-
-    
