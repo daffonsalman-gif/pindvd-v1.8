@@ -7,7 +7,7 @@ import { useRouter } from 'next/navigation';
 import { ArrowLeft } from 'lucide-react';
 import { useForm, FormProvider } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { type User, onAuthStateChanged } from 'firebase/auth';
+import { type User, onAuthStateChanged, createUserWithEmailAndPassword } from 'firebase/auth';
 import { doc, setDoc, serverTimestamp } from 'firebase/firestore';
 
 import { PlaceHolderImages } from '@/lib/placeholder-images';
@@ -48,7 +48,7 @@ export default function AuthenticationPage() {
   
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, (user) => {
-      if (user && !isSignUp) { // Only redirect if not in the middle of a sign-up flow
+      if (user && !isSignUp && !googleUser) { // Only redirect if not in the middle of a sign-up flow
         router.push('/dashboard');
       } else {
         setLoading(false);
@@ -56,9 +56,9 @@ export default function AuthenticationPage() {
     });
 
     return () => unsubscribe();
-  }, [router, isSignUp]);
+  }, [router, isSignUp, googleUser]);
 
-  const { trigger, setValue } = methods;
+  const { trigger, setValue, getValues } = methods;
 
   const getImage = (id: string) => PlaceHolderImages.find((img) => img.id === id);
   const authImage = getImage('auth-image');
@@ -71,7 +71,7 @@ export default function AuthenticationPage() {
         fieldsToValidate = ['email'];
         break;
       case 2:
-        fieldsToValidate = ['password'];
+        fieldsToValidate = ['password', 'confirmPassword'];
         break;
       case 3:
         fieldsToValidate = ['username', 'name', 'phone'];
@@ -86,7 +86,25 @@ export default function AuthenticationPage() {
     const isValid = await trigger(fieldsToValidate);
 
     if (isValid) {
-      handleAnimation(signUpStep + 1);
+      // For the email/password flow, create the user after step 2
+      if (signUpStep === 2 && !googleUser) {
+        setLoading(true);
+        const { email, password } = getValues();
+        try {
+          await createUserWithEmailAndPassword(auth, email, password!);
+          handleAnimation(signUpStep + 1);
+        } catch (error: any) {
+          toast({
+            title: "Sign-up failed",
+            description: error.message,
+            variant: "destructive",
+          });
+        } finally {
+          setLoading(false);
+        }
+      } else {
+        handleAnimation(signUpStep + 1);
+      }
     }
   };
 
@@ -106,7 +124,14 @@ export default function AuthenticationPage() {
   const handleBackClick = () => {
     if (isSignUp) {
       if (signUpStep > 1) {
-        handleAnimation(signUpStep - 1);
+        // Special handling for google user, back from step 3 goes to sign-in
+        if (googleUser && signUpStep === 3) {
+          setIsSignUp(false);
+          setGoogleUser(null);
+          setAnimationClass('animate-in fade-in');
+        } else {
+          handleAnimation(signUpStep - 1);
+        }
       } else {
         setIsSignUp(false);
         setGoogleUser(null);
@@ -194,17 +219,24 @@ export default function AuthenticationPage() {
   }
 
   const renderActionButton = () => {
-    // For Google Sign-Up, the password step is skipped.
     const isPasswordStep = signUpStep === 2 && !googleUser;
-
+    
     if (signUpStep < 5) {
-      if (isPasswordStep || signUpStep !== 2) {
-        return (
-            <Button type="button" className="w-full" onClick={handleNextStep}>
-            Continue
-            </Button>
-        );
-      }
+        if (signUpStep !== 2 || isPasswordStep) {
+             return (
+                <Button type="button" className="w-full" onClick={handleNextStep}>
+                Continue
+                </Button>
+            );
+        }
+         // For Google user, step 2 is skipped, so we need a continue button on step 1
+        if (signUpStep === 1 || signUpStep === 3 || signUpStep === 4) {
+            return (
+                <Button type="button" className="w-full" onClick={handleNextStep}>
+                Continue
+                </Button>
+            );
+        }
     }
     if (signUpStep === 5) {
       return (
@@ -304,3 +336,5 @@ export default function AuthenticationPage() {
     </div>
   );
 }
+
+    
