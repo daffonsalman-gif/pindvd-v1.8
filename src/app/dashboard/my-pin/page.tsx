@@ -368,7 +368,7 @@ export default function MyPinPage() {
 
                         <CollapsibleTrigger asChild>
                           <Button variant="ghost" size="icon">
-                            <ChevronDown className="h-5 w-5" />
+                            <ChevronDown className="h-5 w-5 transition-transform duration-200 [&[data-state=open]]:rotate-180" />
                             <span className="sr-only">Expand</span>
                           </Button>
                         </CollapsibleTrigger>
@@ -392,7 +392,7 @@ export default function MyPinPage() {
                         </Popover>
                       </div>
 
-                      <CollapsibleContent>
+                      <CollapsibleContent className="overflow-hidden transition-all data-[state=closed]:animate-accordion-up data-[state=open]:animate-accordion-down">
                         <div className="border-t p-2">
                            <div className="p-2">
                             {block.type === 'link' ? (
