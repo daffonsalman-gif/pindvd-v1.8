@@ -248,7 +248,7 @@ export function Header() {
                 <main className="w-3/4 pl-8 border-l">
                      {activeExploreTab === 'Browse' && (
                         <div>
-                            <h3 className={cn("text-lg font-semibold mb-4", isScrolled ? 'text-white' : 'text-black')}>Suggested for you</h3>
+                            <h3 className={cn("text-lg font-semibold mb-4", isScrolled ? 'text-white' : 'text-black')}>Browse</h3>
                             <div className="grid grid-cols-2 gap-4">
                                 {suggestedItems.map((item) => {
                                     const Icon = item.icon;
