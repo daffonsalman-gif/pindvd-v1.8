@@ -5,6 +5,12 @@ import { Button } from '@/components/ui/button';
 import { Briefcase, CreditCard, CalendarDays, GraduationCap } from 'lucide-react';
 import { Card } from '@/components/ui/card';
 import Link from 'next/link';
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion"
 
 const employers = [
   { name: 'JOURNEY', style: 'text-2xl font-bold tracking-widest' },
@@ -74,6 +80,21 @@ const mentors = [
   { id: 'mentor-temi', name: 'Temi Coker', company: 'Coker Studio', role: 'Multidisciplinary Artist' },
   { id: 'mentor-mat', name: 'Mat Voyce', company: 'Freelance', role: 'Type Designer & Animator' },
 ];
+
+const faqs = [
+    {
+        question: "How are apprenticeships structured?",
+        answer: "Adobe Creative Apprentices work for our industry partners including independent agencies and production studios, small businesses, nonprofits, and other top creative employers. Once a candidate meets the eligibility criteria, they will see open apprenticeship positions here on Behance and can apply directly on the job post. Employers review candidates and select their own apprentices. Each apprenticeship lasts between three and six months, with the final pay rate, working hours, and employee relationship determined by the employer."
+    },
+    {
+        question: "What kind of work does an apprentice do?",
+        answer: "Apprentices work on a variety of projects depending on the employer's needs. This can include graphic design, illustration, photography, video production, and more. The goal is to provide real-world experience and exposure to different aspects of the creative industry."
+    },
+    {
+        question: "Are apprenticeships paid?",
+        answer: "Yes, all apprenticeships are paid. The final pay rate is determined by the employer and is typically competitive for the industry and location."
+    }
+]
 
 export default function CreativeApprenticeshipPage() {
   const heroImage = PlaceHolderImages.find(
@@ -249,6 +270,23 @@ export default function CreativeApprenticeshipPage() {
               </div>
             </Card>
           </div>
+        </div>
+        <div className="bg-muted/20 py-24 sm:py-32">
+            <div className="container mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+                <h2 className="text-center text-4xl font-bold tracking-tight text-foreground sm:text-5xl mb-12">
+                    Frequently Asked Questions
+                </h2>
+                <Accordion type="single" collapsible defaultValue="item-0" className="w-full">
+                    {faqs.map((faq, index) => (
+                        <AccordionItem value={`item-${index}`} key={index} className="bg-white rounded-xl shadow-sm mb-4 px-6">
+                            <AccordionTrigger className="text-lg font-semibold hover:no-underline">{faq.question}</AccordionTrigger>
+                            <AccordionContent className="text-muted-foreground">
+                                {faq.answer}
+                            </AccordionContent>
+                        </AccordionItem>
+                    ))}
+                </Accordion>
+            </div>
         </div>
     </div>
   );
