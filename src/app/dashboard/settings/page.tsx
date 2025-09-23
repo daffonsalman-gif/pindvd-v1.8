@@ -11,6 +11,7 @@ import { Slider } from '@/components/ui/slider';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
+import { Separator } from '@/components/ui/separator';
 
 export default function SettingsPage() {
     const [activeDisplayTab, setActiveDisplayTab] = useState('theme');
@@ -177,27 +178,27 @@ export default function SettingsPage() {
                     </Card>
                 </TabsContent>
                 <TabsContent value="display" className="p-6 space-y-8">
-                    <button onClick={() => setActiveDisplayTab('theme')} className={cn("flex flex-col items-center justify-center p-4 rounded-lg border-2 cursor-pointer hover:bg-muted/50 transition-colors h-24 w-full text-left", activeDisplayTab === 'theme' ? "border-primary bg-muted" : "border-border")}>
-                        <h3 className="text-lg font-semibold mb-4">Display Settings</h3>
-                        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 w-full">
-                                <button onClick={(e) => { e.stopPropagation(); setActiveDisplayTab('theme')}} className={cn("flex flex-col items-center justify-center p-4 rounded-lg border-2 cursor-pointer hover:bg-muted/50 transition-colors h-24", activeDisplayTab === 'theme' ? "border-primary bg-muted" : "border-border")}>
+                    <div className="space-y-2">
+                        <h3 className="text-lg font-semibold">Display Settings</h3>
+                        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                                <button onClick={() => setActiveDisplayTab('theme')} className={cn("flex flex-col items-center justify-center p-4 rounded-lg border-2 cursor-pointer hover:bg-muted/50 transition-colors h-24", activeDisplayTab === 'theme' ? "border-primary bg-muted" : "border-border")}>
                                     <Palette className="h-7 w-7 mb-1" />
                                     <span className="text-sm font-medium">Theme</span>
                                 </button>
-                                <button onClick={(e) => { e.stopPropagation(); setActiveDisplayTab('brightness')}} className={cn("flex flex-col items-center justify-center p-4 rounded-lg border-2 cursor-pointer hover:bg-muted/50 transition-colors h-24", activeDisplayTab === 'brightness' ? "border-primary bg-muted" : "border-border")}>
+                                <button onClick={() => setActiveDisplayTab('brightness')} className={cn("flex flex-col items-center justify-center p-4 rounded-lg border-2 cursor-pointer hover:bg-muted/50 transition-colors h-24", activeDisplayTab === 'brightness' ? "border-primary bg-muted" : "border-border")}>
                                     <Sun className="h-7 w-7 mb-1" />
                                     <span className="text-sm font-medium">Brightness</span>
                                 </button>
-                                <button onClick={(e) => { e.stopPropagation(); setActiveDisplayTab('fonts')}} className={cn("flex flex-col items-center justify-center p-4 rounded-lg border-2 cursor-pointer hover:bg-muted/50 transition-colors h-24", activeDisplayTab === 'fonts' ? "border-primary bg-muted" : "border-border")}>
+                                <button onClick={() => setActiveDisplayTab('fonts')} className={cn("flex flex-col items-center justify-center p-4 rounded-lg border-2 cursor-pointer hover:bg-muted/50 transition-colors h-24", activeDisplayTab === 'fonts' ? "border-primary bg-muted" : "border-border")}>
                                     <Type className="h-7 w-7 mb-1" />
                                     <span className="text-sm font-medium">Fonts</span>
                                 </button>
-                                <button onClick={(e) => { e.stopPropagation(); setActiveDisplayTab('layout')}} className={cn("flex flex-col items-center justify-center p-4 rounded-lg border-2 cursor-pointer hover:bg-muted/50 transition-colors h-24", activeDisplayTab === 'layout' ? "border-primary bg-muted" : "border-border")}>
+                                <button onClick={() => setActiveDisplayTab('layout')} className={cn("flex flex-col items-center justify-center p-4 rounded-lg border-2 cursor-pointer hover:bg-muted/50 transition-colors h-24", activeDisplayTab === 'layout' ? "border-primary bg-muted" : "border-border")}>
                                     <LayoutGrid className="h-7 w-7 mb-1" />
                                     <span className="text-sm font-medium">Layout</span>
                                 </button>
                         </div>
-                    </button>
+                    </div>
 
                     <div className="space-y-6">
                         {activeDisplayTab === 'theme' && (
