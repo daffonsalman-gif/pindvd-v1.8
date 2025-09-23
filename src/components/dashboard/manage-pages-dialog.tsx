@@ -63,7 +63,6 @@ export function ManagePagesDialog({ isOpen, setIsOpen, userId, pages, onPageUpda
       handleSubmit, 
       setValue, 
       watch, 
-      control,
       formState: { errors }, 
       reset 
     } = useForm<PageFormValues>({
