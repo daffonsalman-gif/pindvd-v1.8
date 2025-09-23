@@ -25,8 +25,8 @@ export default function EmailMarketingPage() {
         <Card className="shadow-lg overflow-hidden">
           <div className="grid grid-cols-1 md:grid-cols-2">
             <div className="flex flex-col items-center justify-center text-center p-8 md:p-12">
-                <div className="p-6 bg-green-100 rounded-full mb-6">
-                    <MailOpen className="h-16 w-16 text-green-600" />
+                <div className="p-6 bg-muted rounded-full mb-6">
+                    <MailOpen className="h-16 w-16 text-foreground" />
                 </div>
                 <h2 className="text-xl font-semibold">Promote your products and services via email broadcast!</h2>
             </div>

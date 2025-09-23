@@ -32,8 +32,8 @@ export default function AffiliatesPage() {
             <CardContent className="p-6">
               <h3 className="text-lg font-semibold">Private Affiliate</h3>
               <div className="flex items-start gap-4 mt-4">
-                <div className="p-3 bg-green-100 rounded-lg">
-                  <Lock className="h-6 w-6 text-green-700" />
+                <div className="p-3 bg-muted rounded-lg">
+                  <Lock className="h-6 w-6 text-foreground" />
                 </div>
                 <p className="text-sm text-muted-foreground">
                   You can specify which account can be your affiliate including
@@ -50,8 +50,8 @@ export default function AffiliatesPage() {
             <CardContent className="p-6">
               <h3 className="text-lg font-semibold">Public Affiliate</h3>
               <div className="flex items-start gap-4 mt-4">
-                <div className="p-3 bg-green-100 rounded-lg">
-                  <Globe className="h-6 w-6 text-green-700" />
+                <div className="p-3 bg-muted rounded-lg">
+                  <Globe className="h-6 w-6 text-foreground" />
                 </div>
                 <p className="text-sm text-muted-foreground">
                   Public Affiliate will enable all PINDVD users to become your

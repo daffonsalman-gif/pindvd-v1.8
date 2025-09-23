@@ -25,11 +25,8 @@ export default function WhatsAppBlastPage() {
         <Card className="shadow-lg overflow-hidden">
           <div className="grid grid-cols-1 md:grid-cols-2">
             <div className="flex flex-col items-center justify-center text-center p-8 md:p-12">
-                <div className="p-6 bg-green-100 rounded-full mb-6">
-                    <svg xmlns="http://www.w3.org/2000/svg" className="h-16 w-16 text-green-600" viewBox="0 0 256 258" fill="none">
-                        <path fill="#25D366" d="M128.512 257.411c70.689 0 128.001-57.311 128.001-128.001C256.513 58.721 199.201.41 128.512.41 57.823.41.512 57.722.512 128.41c0 22.284 5.674 43.513 16.51 62.036L.608 257.32l69.102-16.143a127.318 127.318 0 0058.802 16.234h.001z"/>
-                        <path fill="#fff" d="M192.102 166.452c-2.457-1.229-14.558-7.175-16.822-7.986-2.264-.811-3.913-.811-5.562 1.229-1.649 2.039-6.357 7.986-7.801 9.635-1.444 1.649-2.888 1.842-5.345.614-2.457-1.229-10.38-3.82-19.771-12.201-7.299-6.521-12.22-14.591-13.664-17.048-.811-2.457-.614 2.264 0-3.719C118.235 125.16 118.43 123.717 117.11 121.26c-1.229-2.457-1.229-1.229-2.457-2.457-1.229-1.229-2.673-1.444-4.02-1.444-1.444-.214-4.96.023-6.19 0-1.229 0-3.303.472-5.148 2.457-1.844 1.844-7.175 7.022-7.175 17.048s7.37 19.78 8.4 21.224c1.029 1.444 14.558 22.293 35.395 31.258 4.738 2.039 8.594 3.303 11.53 4.234 4.524 1.444 8.594 1.229 11.724.756 3.518-.472 11.109-4.524 12.678-8.811 1.649-4.287 1.649-7.986 1.146-8.811-.472-.811-1.649-1.229-4.106-2.457z"/>
-                    </svg>
+                <div className="p-6 bg-muted rounded-full mb-6">
+                    <MessageSquare className="h-16 w-16 text-foreground" />
                 </div>
                 <h2 className="text-xl font-semibold">Send bulk WhatsApp message to your customers.</h2>
                 <p className="text-muted-foreground text-sm mt-2 max-w-xs">
