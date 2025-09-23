@@ -91,7 +91,7 @@ export function Header() {
   const headerClasses = cn(
     'sticky top-0 z-50 w-full border-b transition-all duration-300',
     isHidden && '-translate-y-full',
-    isScrolled ? 'bg-gray-900 border-gray-800' : 'bg-background border-border'
+    isScrolled ? 'bg-[#000000] border-gray-800' : 'bg-background border-border'
   );
 
   const textClasses = cn(
