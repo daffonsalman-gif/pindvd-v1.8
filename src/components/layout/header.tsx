@@ -116,7 +116,7 @@ export function Header() {
   
   const primaryButtonClasses = cn(
     'transition-colors',
-    isScrolled ? 'bg-white text-primary hover:bg-gray-200' : ''
+    isScrolled ? 'bg-white text-primary hover:bg-gray-200' : 'btn-gradient'
   );
   
   const welcomeTextClasses = cn(
