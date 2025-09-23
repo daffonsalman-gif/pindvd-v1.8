@@ -27,7 +27,7 @@ export function Header() {
   const [username, setUsername] = useState('');
   const [mounted, setMounted] = useState(false);
   const router = useRouter();
-  
+
   useEffect(() => {
     setMounted(true);
   }, []);
@@ -89,7 +89,7 @@ export function Header() {
   };
 
   const headerClasses = cn(
-    'sticky top-0 z-50 w-full border-b transition-all duration-300',
+    'sticky top-0 z-50 w-full border-b transition-colors duration-300',
     isHidden && '-translate-y-full',
     isScrolled ? 'bg-[#000000] border-gray-800' : 'bg-background border-border'
   );
@@ -111,12 +111,12 @@ export function Header() {
 
   const ghostButtonClasses = cn(
     'transition-colors',
-    isScrolled ? 'text-white hover:bg-white/10 hover:text-white' : ''
+    isScrolled ? 'text-white hover:bg-white/10 hover:text-white' : 'text-foreground hover:bg-black/5'
   );
   
   const welcomeTextClasses = cn(
     "hidden sm:inline-block text-sm font-medium transition-colors",
-    isScrolled ? 'text-gray-300' : 'text-muted-foreground'
+    isScrolled ? 'text-gray-300' : 'text-foreground'
   );
 
 
@@ -169,7 +169,7 @@ export function Header() {
           ) : (
             <>
               <Link href="/authentication">
-                <Button variant="ghost" className={ghostButtonClasses}>Log In</Button>
+                <Button variant="outline" className="bg-white text-black hover:bg-gray-200">Log In</Button>
               </Link>
               <Link href="/authentication">
                 <Button className="btn-gradient">Sign Up</Button>
