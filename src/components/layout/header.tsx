@@ -39,16 +39,16 @@ const exploreTabs = [
 ];
 
 const browseItems = [
-    { name: 'TikTok', description: 'One of the most popular social media platforms globally, with over 1 billion users.', icon: <Image src="https://upload.wikimedia.org/wikipedia/en/a/a9/TikTok_logo.svg" alt="TikTok" width={32} height={32} /> },
-    { name: 'Instagram', description: 'One of the most popular social media platforms, with over 1 billion users.', icon: <Image src="https://upload.wikimedia.org/wikipedia/commons/a/a5/Instagram_icon.png" alt="Instagram" width={32} height={32} /> },
-    { name: 'Snapchat', description: 'A visual platform that allows users to share photos and videos that disappear.', icon: <Image src="https://upload.wikimedia.org/wikipedia/en/c/c4/Snapchat_logo.svg" alt="Snapchat" width={32} height={32} /> },
-    { name: 'Facebook', description: "The world's largest social media platform, with over 2.8 billion active users.", icon: <Image src="https://upload.wikimedia.org/wikipedia/commons/c/cd/Facebook_logo_%28square%29.png" alt="Facebook" width={32} height={32} /> },
-    { name: 'LinkedIn', description: 'A social media platform for professionals, designed to connect and network.', icon: <Image src="https://upload.wikimedia.org/wikipedia/commons/c/ca/LinkedIn_logo_initials.png" alt="LinkedIn" width={32} height={32} /> },
-    { name: 'YouTube', description: 'A social media platform that allows users to upload, share, and interact with videos.', icon: <Image src="https://upload.wikimedia.org/wikipedia/commons/0/09/YouTube_full-color_icon_%282017%29.svg" alt="YouTube" width={32} height={32} /> },
-    { name: 'Reddit', description: 'A community-driven platform that allows users to share content and discuss topics.', icon: <Image src="https://upload.wikimedia.org/wikipedia/en/b/bd/Reddit_Logo_Icon.svg" alt="Reddit" width={32} height={32} /> },
-    { name: 'Telegram', description: 'A cross-platform messaging app that combines features from WhatsApp and more.', icon: <Image src="https://upload.wikimedia.org/wikipedia/commons/8/82/Telegram_logo.svg" alt="Telegram" width={32} height={32} /> },
-    { name: 'WeChat', description: 'A messaging app that combines social media, mobile payments, and mini-programs.', icon: <Image src="https://upload.wikimedia.org/wikipedia/commons/a/ae/WeChat_logo.svg" alt="WeChat" width={32} height={32} /> },
-    { name: 'WhatsApp', description: 'A free messaging app that allows users to send text and voice messages.', icon: <Image src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp" width={32} height={32} /> },
+    { name: 'TikTok', description: 'One of the most popular social media platforms globally, with over 1 billion users.', icon: <Image src="https://upload.wikimedia.org/wikipedia/en/a/a9/TikTok_logo.svg" alt="TikTok" className="w-full h-full object-contain" /> },
+    { name: 'Instagram', description: 'One of the most popular social media platforms, with over 1 billion users.', icon: <Image src="https://upload.wikimedia.org/wikipedia/commons/a/a5/Instagram_icon.png" alt="Instagram" className="w-full h-full object-contain" /> },
+    { name: 'Snapchat', description: 'A visual platform that allows users to share photos and videos that disappear.', icon: <Image src="https://upload.wikimedia.org/wikipedia/en/c/c4/Snapchat_logo.svg" alt="Snapchat" className="w-full h-full object-contain" /> },
+    { name: 'Facebook', description: "The world's largest social media platform, with over 2.8 billion active users.", icon: <Image src="https://upload.wikimedia.org/wikipedia/commons/c/cd/Facebook_logo_%28square%29.png" alt="Facebook" className="w-full h-full object-contain" /> },
+    { name: 'LinkedIn', description: 'A social media platform for professionals, designed to connect and network.', icon: <Image src="https://upload.wikimedia.org/wikipedia/commons/c/ca/LinkedIn_logo_initials.png" alt="LinkedIn" className="w-full h-full object-contain" /> },
+    { name: 'YouTube', description: 'A social media platform that allows users to upload, share, and interact with videos.', icon: <Image src="https://upload.wikimedia.org/wikipedia/commons/0/09/YouTube_full-color_icon_%282017%29.svg" alt="YouTube" className="w-full h-full object-contain" /> },
+    { name: 'Reddit', description: 'A community-driven platform that allows users to share content and discuss topics.', icon: <Image src="https://upload.wikimedia.org/wikipedia/en/b/bd/Reddit_Logo_Icon.svg" alt="Reddit" className="w-full h-full object-contain" /> },
+    { name: 'Telegram', description: 'A cross-platform messaging app that combines features from WhatsApp and more.', icon: <Image src="https://upload.wikimedia.org/wikipedia/commons/8/82/Telegram_logo.svg" alt="Telegram" className="w-full h-full object-contain" /> },
+    { name: 'WeChat', description: 'A messaging app that combines social media, mobile payments, and mini-programs.', icon: <Image src="https://upload.wikimedia.org/wikipedia/commons/a/ae/WeChat_logo.svg" alt="WeChat" className="w-full h-full object-contain" /> },
+    { name: 'WhatsApp', description: 'A free messaging app that allows users to send text and voice messages.', icon: <Image src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp" className="w-full h-full object-contain" /> },
 ];
 
 
@@ -272,7 +272,7 @@ export function Header() {
                                     {browseItems.map((item) => {
                                         return (
                                             <div key={item.name} className="flex items-start p-2 rounded-lg cursor-pointer">
-                                                <div className={cn("p-2 rounded-lg mr-3 flex items-center justify-center h-12 w-12", isScrolled ? 'bg-gray-800/50 text-gray-300' : 'bg-gray-100 text-gray-600')}>
+                                                <div className={cn("rounded-lg mr-3 flex items-center justify-center h-10 w-10", isScrolled ? 'bg-gray-800/50 text-gray-300' : 'bg-gray-100 text-gray-600')}>
                                                     {item.icon}
                                                 </div>
                                                 <div>
@@ -303,5 +303,3 @@ export function Header() {
     </header>
   );
 }
-
-    
