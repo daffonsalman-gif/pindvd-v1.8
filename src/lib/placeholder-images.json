@@ -27,7 +27,7 @@
     {
       "id": "auth-image",
       "description": "Woman smiling at a laptop",
-      "imageUrl": "https://images.unsplash.com/photo-1600275668999-f423597ec2a8?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHx3b21hbiUyMGxhcHRvcHxlbnwwfHx8fDE3NTg2MzQwNzZ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1600275668999-f423597ec2a8?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHx3b21hbiUyMGxhcHRvcHxlbnwwfHx8fDE3NTg2MzQwNzd8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "woman laptop"
     },
     {
@@ -39,7 +39,7 @@
     {
       "id": "influencer-clippers",
       "description": "LA Clippers logo",
-      "imageUrl": "https://images.unsplash.com/photo-1699901232384-f1646fb2a8da?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxiYXNrZXRiYWxsJTIwbG9nb3xlbnwwfHx8fDE3NTg2MzQwNzZ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1699901232384-f1646fb2a8da?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxiYXNrZXRiYWxsJTIwbG9nb3xlbnwwfHx8fDE3NTg2MzQwNzd8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "basketball logo"
     },
     {
@@ -75,7 +75,7 @@
     {
       "id": "influencer-placeholder-2",
       "description": "Placeholder image 2",
-      "imageUrl": "https://images.unsplash.com/photo-1532960401447-7dd05bef20b0?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxjaXR5JTIwc2NhcGV8ZW58MHx8fHwxNzU4NjM0MDc2fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1532960401447-7dd05bef20b0?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxjaXR5JTIwc2NhcGV8ZW58MHx8fHwxNzU4NjM0MDc3fDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "city scape"
     },
     {
@@ -93,13 +93,13 @@
     {
       "id": "influencer-placeholder-5",
       "description": "Placeholder image 5",
-      "imageUrl": "https://images.unsplash.com/photo-1642254435958-570298e614be?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxuYXR1cmUlMjBkZXRhaWx8ZW58MHx8fHwxNzU4NjM0MDc2fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1642254435958-570298e614be?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxuYXR1cmUlMjBkZXRhaWx8ZW58MHx8fHwxNzU4NjM0MDc3fDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "nature detail"
     },
     {
       "id": "service-digital-marketing",
       "description": "Illustration of a person on a computer screen with a megaphone, representing digital marketing.",
-      "imageUrl": "https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8ZGlnaXRhbCUyMG1hcmtldGluZ3xlbnwwfHx8fDE3NTg1ODc5ODd8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxtYXJrZXRpbmd8ZW58MHx8fHwxNzU4Nzk0MDkyfDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "digital marketing"
     },
     {
@@ -110,9 +110,9 @@
     },
     {
       "id": "contact-image",
-      "description": "A modern interior with a view of a field.",
-      "imageUrl": "https://images.unsplash.com/photo-1631510390389-c1e4fb20ff31?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxtb2Rlcm4lMjBpbnRlcmlvcnxlbnwwfHx8fDE3NTg2MDEwNzR8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "modern interior"
+      "description": "A modern building with a glass facade.",
+      "imageUrl": "https://images.unsplash.com/photo-1487958449943-2429e8be8625?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxtb2Rlcm4lMjBidWlsZGluZ3xlbnwwfHx8fDE3NTg2MDEwNzR8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "modern building"
     }
   ]
 }
