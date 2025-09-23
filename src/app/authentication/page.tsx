@@ -50,18 +50,14 @@ export default function AuthenticationPage() {
       if (user) {
         // User is signed in.
         setLoading(true);
-        toast({
-          title: "Authentication Detected",
-          description: "Processing user data...",
-        });
-
+        
         const userDocRef = doc(db, 'users', user.uid);
-        const userDoc = await getDoc(userDocRef);
-        const isNewUser = !userDoc.exists();
         
         try {
-          if (isNewUser) {
-            // New user, create document in Firestore
+          const userDoc = await getDoc(userDocRef);
+          
+          if (!userDoc.exists()) {
+            // New user: create document in Firestore
             const username = user.email?.split('@')[0] || `user${Date.now()}`;
             await setDoc(userDocRef, {
               email: user.email,
@@ -77,7 +73,7 @@ export default function AuthenticationPage() {
               description: "Your profile has been created.",
             });
           } else {
-            // Existing user, update last login
+            // Existing user: update last login
             await updateDoc(userDocRef, {
               lastLogin: serverTimestamp(),
               photoURL: user.photoURL, // Also update photo URL in case it changed
@@ -96,7 +92,7 @@ export default function AuthenticationPage() {
               description: 'Could not save user data. ' + error.message,
               variant: 'destructive',
             });
-            setLoading(false);
+            setLoading(false); // Stop loading on error
         }
       } else {
         // User is signed out.
@@ -316,5 +312,3 @@ export default function AuthenticationPage() {
     </div>
   );
 }
-
-    
