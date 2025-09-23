@@ -77,7 +77,7 @@ const debounce = <F extends (...args: any[]) => any>(func: F, delay: number) => 
   };
 };
 
-function SortableItem({ id, children }: { id: string, children: React.ReactNode }) {
+function SortableItem({ id, children }: { id: string, children: (handleProps: any) => React.ReactNode }) {
     const {
         attributes,
         listeners,
@@ -90,16 +90,15 @@ function SortableItem({ id, children }: { id: string, children: React.ReactNode 
         transform: CSS.Transform.toString(transform),
         transition,
     };
+    
+    const handleProps = {
+        ...attributes,
+        ...listeners,
+    };
 
-    // Pass listeners to children
     return (
         <div ref={setNodeRef} style={style}>
-            {React.cloneElement(children as React.ReactElement, {
-                handleProps: {
-                    ...attributes,
-                    ...listeners,
-                }
-            })}
+            {children(handleProps)}
         </div>
     );
 }
@@ -327,11 +326,11 @@ export default function MyPinPage() {
   
   const getBlockStyling = (blockType: string) => {
     switch (blockType) {
-        case 'text': return { icon: <Type className="h-5 w-5 text-blue-500" />, iconBg: 'bg-blue-100', glow: 'shadow-[0_0_15px_rgba(59,130,246,0.3)]' };
-        case 'link': return { icon: <LinkIcon className="h-5 w-5 text-green-500" />, iconBg: 'bg-green-100', glow: 'shadow-[0_0_15px_rgba(34,197,94,0.3)]' };
-        case 'socialConnect': return { icon: <Heart className="h-5 w-5 text-pink-500" />, iconBg: 'bg-pink-100', glow: 'shadow-[0_0_15px_rgba(236,72,153,0.3)]' };
-        case 'video': return { icon: <PlaySquare className="h-5 w-5 text-red-500" />, iconBg: 'bg-red-100', glow: 'shadow-[0_0_15px_rgba(239,68,68,0.3)]' };
-        case 'image': return { icon: <ImageIcon className="h-5 w-5 text-yellow-500" />, iconBg: 'bg-yellow-100', glow: 'shadow-[0_0_15px_rgba(234,179,8,0.3)]' };
+        case 'text': return { icon: <Type className="h-5 w-5 text-blue-500" />, iconBg: 'bg-blue-100', glow: 'shadow-[0_0_8px_rgba(59,130,246,0.2)]' };
+        case 'link': return { icon: <LinkIcon className="h-5 w-5 text-green-500" />, iconBg: 'bg-green-100', glow: 'shadow-[0_0_8px_rgba(34,197,94,0.2)]' };
+        case 'socialConnect': return { icon: <Heart className="h-5 w-5 text-pink-500" />, iconBg: 'bg-pink-100', glow: 'shadow-[0_0_8px_rgba(236,72,153,0.2)]' };
+        case 'video': return { icon: <PlaySquare className="h-5 w-5 text-red-500" />, iconBg: 'bg-red-100', glow: 'shadow-[0_0_8px_rgba(239,68,68,0.2)]' };
+        case 'image': return { icon: <ImageIcon className="h-5 w-5 text-yellow-500" />, iconBg: 'bg-yellow-100', glow: 'shadow-[0_0_8px_rgba(234,179,8,0.2)]' };
         default: return { icon: <Type className="h-5 w-5 text-gray-500" />, iconBg: 'bg-gray-100', glow: 'shadow-sm' };
     }
   }
@@ -445,12 +444,12 @@ export default function MyPinPage() {
                             const blockIcon = block.type === 'image' ? <ImageIcon className="h-5 w-5 text-yellow-500" /> : icon;
                             return (
                                 <SortableItem key={block.id} id={block.id}>
+                                    {(handleProps) => (
                                     <Collapsible asChild>
                                         <Card className={cn("border rounded-xl transition-shadow", glow)}>
-                                        {(props: any) => (
-                                          <>
+                                        
                                             <div className="flex items-center p-3 gap-3">
-                                                <GripVertical className="h-5 w-5 text-muted-foreground cursor-move" {...props.handleProps} />
+                                                <GripVertical className="h-5 w-5 text-muted-foreground cursor-move" {...handleProps} />
                                                 <div className={cn("p-2 rounded-lg", iconBg)}>
                                                     {blockIcon}
                                                 </div>
@@ -596,10 +595,10 @@ export default function MyPinPage() {
                                                 </div>
                                             </div>
                                             </CollapsibleContent>
-                                          </>
-                                        )}
+                                        
                                         </Card>
                                     </Collapsible>
+                                    )}
                                 </SortableItem>
                             )
                         })}
@@ -671,5 +670,7 @@ export default function MyPinPage() {
 }
 
 
+
+    
 
     
