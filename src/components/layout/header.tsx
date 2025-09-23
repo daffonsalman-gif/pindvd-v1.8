@@ -41,7 +41,7 @@ export function Header() {
 
     const handleScroll = () => {
       const currentScrollY = window.scrollY;
-      setIsScrolled(currentScrollY > 50); // a bit of threshold
+      setIsScrolled(currentScrollY > 50);
       if (currentScrollY > lastScrollY && currentScrollY > 100) {
         setIsHidden(true);
       } else {
@@ -49,24 +49,15 @@ export function Header() {
       }
       setLastScrollY(currentScrollY);
     };
-    
-    // Only apply scroll effects on the homepage
-    if (isHomePage) {
-        window.addEventListener('scroll', handleScroll, { passive: true });
-        // Set initial state
-        handleScroll();
-    } else {
-        // For other pages, always use the scrolled state (black header)
-        setIsScrolled(true);
-        setIsHidden(false);
-    }
 
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    // Set initial state
+    handleScroll();
+    
     return () => {
-      if (isHomePage) {
-        window.removeEventListener('scroll', handleScroll);
-      }
+      window.removeEventListener('scroll', handleScroll);
     };
-  }, [lastScrollY, mounted, isHomePage, pathname]);
+  }, [lastScrollY, mounted]);
 
 
   useEffect(() => {
