@@ -269,53 +269,48 @@ export default function PricingPage() {
                 </div>
               )}
 
-              <div className="flex-grow flex flex-col">
-                <div className="flex items-center space-x-2">
-                  {plan.icon}
-                  <h3 className="text-2xl font-bold">{plan.name}</h3>
-                </div>
-                <p className="mt-2 text-sm text-muted-foreground h-10">
-                  {plan.description}
-                </p>
+              <div className="flex items-center space-x-2">
+                {plan.icon}
+                <h3 className="text-2xl font-bold">{plan.name}</h3>
+              </div>
+              <p className="mt-2 text-sm text-muted-foreground h-10">
+                {plan.description}
+              </p>
 
-                <div className="mt-6 rounded-lg bg-green-100 p-2 text-center text-sm text-green-800 font-semibold">
-                  Special Offer
-                </div>
-
-                <div className="mt-4 text-center">
-                  <span className="text-4xl font-bold">Rp{plan.price}</span>
-                  <span className="ml-1 text-lg text-muted-foreground line-through">
-                    {plan.originalPrice}
-                  </span>
-                  <p className="mt-2 text-xs text-muted-foreground">
-                    {plan.billingDesc}
-                  </p>
-                  <p className="text-xs text-muted-foreground">
-                    {plan.billingDesc2}
-                  </p>
-                </div>
+              <div className="mt-6 rounded-lg bg-green-100 p-2 text-center text-sm text-green-800 font-semibold">
+                Special Offer
               </div>
 
-              <div className="mt-auto flex flex-col flex-grow">
-                <div className="flex-grow">
-                  <Separator className="my-6" />
+              <div className="mt-4 text-center">
+                <span className="text-4xl font-bold">Rp{plan.price}</span>
+                <span className="ml-1 text-lg text-muted-foreground line-through">
+                  {plan.originalPrice}
+                </span>
+                <p className="mt-2 text-xs text-muted-foreground">
+                  {plan.billingDesc}
+                </p>
+                <p className="text-xs text-muted-foreground">
+                  {plan.billingDesc2}
+                </p>
+              </div>
 
-                  <ul className="space-y-4 text-sm">
-                    <li className="font-bold">{plan.storage} storage</li>
-                    {plan.features.map((feature, index) => (
-                      <li key={index} className="flex items-start">
-                        <Check className="mr-3 h-5 w-5 flex-shrink-0 text-primary" />
-                        <span>{feature}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
+              <div className="mt-6">
+                <Button className="w-full" size="lg">
+                  {plan.buttonText}
+                </Button>
+              </div>
 
-                <div className="mt-auto pt-6">
-                  <Button className="w-full" size="lg">
-                    {plan.buttonText}
-                  </Button>
-                </div>
+              <div className="flex-grow flex flex-col">
+                <Separator className="my-6" />
+                <ul className="space-y-4 text-sm">
+                  <li className="font-bold">{plan.storage} storage</li>
+                  {plan.features.map((feature, index) => (
+                    <li key={index} className="flex items-start">
+                      <Check className="mr-3 h-5 w-5 flex-shrink-0 text-primary" />
+                      <span>{feature}</span>
+                    </li>
+                  ))}
+                </ul>
               </div>
             </div>
           ))}
@@ -409,7 +404,3 @@ export default function PricingPage() {
     </div>
   );
 }
-
-    
-
-    
