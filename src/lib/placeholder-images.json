@@ -203,6 +203,42 @@
       "description": "Illustration of a woman at a laptop with colorful shapes.",
       "imageUrl": "https://images.unsplash.com/photo-1629813254924-1a6e76839352?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyMHx8Y3JlYXRpdmUlMjB3b21hbnxlbnwwfHx8fDE3NTg2NDYyODR8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "creative woman"
+    },
+    {
+      "id": "mentor-magdiel",
+      "description": "Portrait of Magdiel Lopez",
+      "imageUrl": "https://images.unsplash.com/photo-1583195763986-0231686dcd43?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8bWFuJTIwcG9ydHJhaXR8ZW58MHx8fHwxNzU4NTgyODE2fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "man portrait"
+    },
+    {
+      "id": "mentor-tara",
+      "description": "Portrait of Tara McCormack",
+      "imageUrl": "https://images.unsplash.com/photo-1593351799227-75df2026356b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHx3b21hbiUyMHBvcnRyYWl0fGVufDB8fHx8MTc1ODY0MDczOHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "woman portrait"
+    },
+    {
+      "id": "mentor-tina",
+      "description": "Portrait of Tina Roth Eisenberg",
+      "imageUrl": "https://images.unsplash.com/photo-1712298682916-fa04c18156b6?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8d29tYW4lMjBzbWlsaW5nfGVufDB8fHx8MTc1ODU1MDg5M3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "woman smiling"
+    },
+    {
+      "id": "mentor-brindha",
+      "description": "Portrait of Brindha Kumar",
+      "imageUrl": "https://images.unsplash.com/photo-1579503841516-e0bd7fca5faa?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHx3b21hbiUyMGZhY2V8ZW58MHx8fHwxNzU4NTgzMTEzfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "woman face"
+    },
+    {
+      "id": "mentor-temi",
+      "description": "Portrait of Temi Coker",
+      "imageUrl": "https://images.unsplash.com/photo-1654097115079-5747760e96e0?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxtYW4lMjBjcmVhdGl2ZXxlbnwwfHx8fDE3NTg2MTAwNjl8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "man creative"
+    },
+    {
+      "id": "mentor-mat",
+      "description": "Portrait of Mat Voyce",
+      "imageUrl": "https://images.unsplash.com/photo-1650783756081-f235c2c76b6a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxtYW4lMjBhbmltYXRvcnxlbnwwfHx8fDE3NTg2NDQ5NTZ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "man animator"
     }
   ]
 }

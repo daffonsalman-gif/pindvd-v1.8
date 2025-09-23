@@ -66,10 +66,21 @@ const howItWorksSteps = [
     }
 ]
 
+const mentors = [
+  { id: 'mentor-magdiel', name: 'Magdiel Lopez', company: 'InHaus Design', role: 'Founder & Creative Director' },
+  { id: 'mentor-tara', name: 'Tara McCormack', company: 'NBC Universal', role: 'Graphic Designer' },
+  { id: 'mentor-tina', name: 'Tina Roth Eisenberg', company: 'Creative Mornings', role: 'Founder & CEO' },
+  { id: 'mentor-brindha', name: 'Brindha Kumar', company: 'Freelance', role: 'Illustrator' },
+  { id: 'mentor-temi', name: 'Temi Coker', company: 'Coker Studio', role: 'Multidisciplinary Artist' },
+  { id: 'mentor-mat', name: 'Mat Voyce', company: 'Freelance', role: 'Type Designer & Animator' },
+];
+
 export default function CreativeApprenticeshipPage() {
   const heroImage = PlaceHolderImages.find(
     (img) => img.id === 'creative-apprenticeship-hero'
   );
+  const getMentorImage = (id: string) => PlaceHolderImages.find((img) => img.id === id);
+
 
   return (
     <div className="bg-white">
@@ -171,8 +182,45 @@ export default function CreativeApprenticeshipPage() {
             ))}
           </div>
         </div>
-
       </div>
+        <div className="py-24 sm:py-32">
+            <div className="container mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 text-center">
+                <h2 className="text-4xl font-bold tracking-tight text-foreground sm:text-5xl">
+                    Become a Mentor or Portfolio Reviewer
+                </h2>
+                <p className="mt-6 text-lg text-muted-foreground">
+                    We're seeking professionals in design, illustration, photography, and videography to mentor the next generation of creatives.
+                </p>
+                <div className="mt-8 flex justify-center items-center gap-4">
+                    <Button>Become a Mentor</Button>
+                    <Button variant="link">View All</Button>
+                </div>
+            </div>
+            <div className="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 mt-16">
+                <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-8">
+                    {mentors.map((mentor) => {
+                        const image = getMentorImage(mentor.id);
+                        return (
+                            <div key={mentor.id} className="text-center">
+                                {image && (
+                                    <Image
+                                        src={image.imageUrl}
+                                        alt={image.description}
+                                        width={160}
+                                        height={160}
+                                        className="rounded-full mx-auto"
+                                        data-ai-hint={image.imageHint}
+                                    />
+                                )}
+                                <h3 className="mt-4 font-bold">{mentor.name}</h3>
+                                <p className="text-sm text-muted-foreground">{mentor.company}</p>
+                                <p className="text-sm text-muted-foreground">{mentor.role}</p>
+                            </div>
+                        );
+                    })}
+                </div>
+            </div>
+        </div>
     </div>
   );
 }
