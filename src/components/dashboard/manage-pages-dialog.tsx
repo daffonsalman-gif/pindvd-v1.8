@@ -12,10 +12,10 @@ import {
   DialogTitle,
   DialogDescription,
   DialogFooter,
+  DialogClose
 } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
 import { useToast } from '@/hooks/use-toast';
 import { db } from '@/lib/firebase';
 import { doc, updateDoc, deleteDoc, type DocumentData } from 'firebase/firestore';
@@ -32,6 +32,7 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog"
+import { Label } from '../ui/label';
 
 const pageSchema = z.object({
   name: z.string().min(1, 'Page name is required'),
@@ -50,28 +51,31 @@ interface ManagePagesDialogProps {
 
 export function ManagePagesDialog({ isOpen, setIsOpen, userId, pages, onPageUpdated, onPageDeleted }: ManagePagesDialogProps) {
   const { toast } = useToast();
-  const [editingPageId, setEditingPageId] = useState<string | null>(null);
+  const [editingPage, setEditingPage] = useState<DocumentData | null>(null);
   
-  const { register, handleSubmit, setValue, formState: { errors } } = useForm<PageFormValues>({
+  const { register, handleSubmit, setValue, formState: { errors }, reset } = useForm<PageFormValues>({
     resolver: zodResolver(pageSchema),
   });
 
   const handleEditClick = (page: DocumentData) => {
-    setEditingPageId(page.id);
+    setEditingPage(page);
     setValue('name', page.name);
   };
 
-  const handleCancelEdit = () => {
-    setEditingPageId(null);
-  };
+  const handleCloseEditDialog = () => {
+    setEditingPage(null);
+    reset();
+  }
 
-  const handleUpdatePage = async (pageId: string, data: PageFormValues) => {
+  const handleUpdatePage = async (data: PageFormValues) => {
+    if (!editingPage) return;
+
     try {
-      const pageRef = doc(db, `users/${userId}/createdPages`, pageId);
+      const pageRef = doc(db, `users/${userId}/createdPages`, editingPage.id);
       await updateDoc(pageRef, { name: data.name });
       toast({ title: 'Success', description: 'Page name updated.' });
       onPageUpdated();
-      setEditingPageId(null);
+      handleCloseEditDialog();
     } catch (error) {
       console.error('Error updating page: ', error);
       toast({ title: 'Error', description: 'Failed to update page.', variant: 'destructive' });
@@ -91,6 +95,7 @@ export function ManagePagesDialog({ isOpen, setIsOpen, userId, pages, onPageUpda
   };
 
   return (
+    <>
     <Dialog open={isOpen} onOpenChange={setIsOpen}>
       <DialogContent className="sm:max-w-md">
         <DialogHeader>
@@ -103,44 +108,34 @@ export function ManagePagesDialog({ isOpen, setIsOpen, userId, pages, onPageUpda
           <div className="space-y-4 pr-6">
             {pages.map((page) => (
               <div key={page.id} className="flex items-center justify-between p-2 rounded-md border">
-                {editingPageId === page.id ? (
-                  <form onSubmit={handleSubmit((data) => handleUpdatePage(page.id, data))} className="flex-grow flex items-center gap-2">
-                    <Input {...register('name')} className="h-8" />
-                    <Button type="submit" size="sm">Save</Button>
-                    <Button type="button" variant="ghost" size="sm" onClick={handleCancelEdit}>Cancel</Button>
-                  </form>
-                ) : (
-                  <>
-                    <p className="font-medium">{page.name}</p>
-                    <div className="flex items-center gap-1">
-                      <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => handleEditClick(page)}>
-                        <Edit className="h-4 w-4" />
-                      </Button>
-                      <AlertDialog>
-                        <AlertDialogTrigger asChild>
-                          <Button variant="ghost" size="icon" className="h-8 w-8 text-destructive hover:text-destructive">
-                            <Trash2 className="h-4 w-4" />
-                          </Button>
-                        </AlertDialogTrigger>
-                        <AlertDialogContent>
-                            <AlertDialogHeader>
-                                <AlertDialogTitle>Are you absolutely sure?</AlertDialogTitle>
-                                <AlertDialogDescription>
-                                This action cannot be undone. This will permanently delete your
-                                page and all of its content.
-                                </AlertDialogDescription>
-                            </AlertDialogHeader>
-                            <AlertDialogFooter>
-                                <AlertDialogCancel>Cancel</AlertDialogCancel>
-                                <AlertDialogAction onClick={() => handleDeletePage(page.id)}>
-                                Continue
-                                </AlertDialogAction>
-                            </AlertDialogFooter>
-                        </AlertDialogContent>
-                      </AlertDialog>
-                    </div>
-                  </>
-                )}
+                <p className="font-medium">{page.name}</p>
+                <div className="flex items-center gap-1">
+                    <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => handleEditClick(page)}>
+                    <Edit className="h-4 w-4" />
+                    </Button>
+                    <AlertDialog>
+                    <AlertDialogTrigger asChild>
+                        <Button variant="ghost" size="icon" className="h-8 w-8 text-destructive hover:text-destructive">
+                        <Trash2 className="h-4 w-4" />
+                        </Button>
+                    </AlertDialogTrigger>
+                    <AlertDialogContent>
+                        <AlertDialogHeader>
+                            <AlertDialogTitle>Are you absolutely sure?</AlertDialogTitle>
+                            <AlertDialogDescription>
+                            This action cannot be undone. This will permanently delete your
+                            page and all of its content.
+                            </AlertDialogDescription>
+                        </AlertDialogHeader>
+                        <AlertDialogFooter>
+                            <AlertDialogCancel>Cancel</AlertDialogCancel>
+                            <AlertDialogAction onClick={() => handleDeletePage(page.id)}>
+                            Continue
+                            </AlertDialogAction>
+                        </AlertDialogFooter>
+                    </AlertDialogContent>
+                    </AlertDialog>
+                </div>
               </div>
             ))}
           </div>
@@ -152,6 +147,37 @@ export function ManagePagesDialog({ isOpen, setIsOpen, userId, pages, onPageUpda
         </DialogFooter>
       </DialogContent>
     </Dialog>
+
+    <Dialog open={!!editingPage} onOpenChange={(open) => !open && handleCloseEditDialog()}>
+        <DialogContent>
+            <DialogHeader>
+                <DialogTitle>Edit Page</DialogTitle>
+                <DialogDescription>
+                    Update the name of your page. Click save when you're done.
+                </DialogDescription>
+            </DialogHeader>
+            <form onSubmit={handleSubmit(handleUpdatePage)}>
+                <div className="grid gap-4 py-4">
+                    <div className="grid grid-cols-4 items-center gap-4">
+                        <Label htmlFor="name-edit" className="text-right">
+                            Name
+                        </Label>
+                        <Input id="name-edit" {...register('name')} className="col-span-3" />
+                         {errors.name && <p className="col-span-4 text-red-500 text-sm text-right">{errors.name.message}</p>}
+                    </div>
+                </div>
+                 <DialogFooter>
+                    <DialogClose asChild>
+                        <Button type="button" variant="secondary">
+                            Cancel
+                        </Button>
+                    </DialogClose>
+                    <Button type="submit">Save Changes</Button>
+                </DialogFooter>
+            </form>
+        </DialogContent>
+    </Dialog>
+    </>
   );
 }
 
