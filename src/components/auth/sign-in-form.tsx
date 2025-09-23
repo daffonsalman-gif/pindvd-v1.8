@@ -106,6 +106,12 @@ export function SignInForm({ onSignUpClick }: SignInFormProps) {
       // onAuthStateChanged in authentication/page.tsx will handle the final redirect to dashboard
       
     } catch (error: any) {
+      // Don't show an error toast if the user simply closes the pop-up
+      if (error.code === 'auth/popup-closed-by-user') {
+        setIsGoogleLoading(false);
+        return;
+      }
+      
       console.error('Error with Google sign-in:', error);
       toast({
         title: 'Google Sign-in failed',
