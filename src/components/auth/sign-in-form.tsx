@@ -77,23 +77,24 @@ export function SignInForm({ onSignUpClick, onGoogleSignUp }: SignInFormProps) {
       const userDocRef = doc(db, 'users', user.uid);
       const userDoc = await getDoc(userDocRef);
 
-      if (!userDoc.exists()) {
-        // This is a new user signing up with Google.
-        // Pass the user object to the parent to start the sign-up flow.
-        onGoogleSignUp(user);
-      } else {
-        // This is a returning user.
+      if (userDoc.exists()) {
+        // This is a returning user. Update last login and redirect to dashboard.
         await setDoc(userDocRef, { lastLogin: serverTimestamp() }, { merge: true });
         toast({
           title: "Welcome Back!",
           description: "You have been signed in.",
         });
         router.push('/dashboard');
+      } else {
+        // This is a new user signing up with Google.
+        // Pass the user object to the parent to start the sign-up flow.
+        onGoogleSignUp(user);
       }
       
     } catch (error: any) {
       if (error.code === 'auth/popup-closed-by-user') {
-        // User closed the popup, do nothing.
+        // User closed the popup, so we do nothing.
+        setIsGoogleLoading(false);
         return;
       }
       
