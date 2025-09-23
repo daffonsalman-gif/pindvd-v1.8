@@ -10,12 +10,10 @@ import {
   BarChart2,
   ListOrdered,
   ShoppingBag,
-  BookOpen,
   Settings,
   Users,
   Mail,
   MessageSquare,
-  Repeat,
   Ticket,
   LogOut,
 } from 'lucide-react';
@@ -32,7 +30,6 @@ const menuItems = [
   { name: 'Statistics', href: '/dashboard/statistics', icon: BarChart2 },
   { name: 'Orders', href: '/dashboard/orders', icon: ListOrdered, badge: 0 },
   { name: 'My Purchase', href: '/dashboard/my-purchase', icon: ShoppingBag, badge: 0 },
-  { name: 'Tutorials', href: '/dashboard/tutorials', icon: BookOpen },
   { name: 'Settings', href: '/dashboard/settings', icon: Settings },
 ];
 
