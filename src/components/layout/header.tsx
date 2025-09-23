@@ -114,11 +114,6 @@ export function Header() {
     isScrolled ? 'text-white hover:bg-white/10 hover:text-white' : ''
   );
   
-  const primaryButtonClasses = cn(
-    'transition-colors',
-    isScrolled ? 'bg-white text-primary hover:bg-gray-200' : 'btn-gradient'
-  );
-  
   const welcomeTextClasses = cn(
     "hidden sm:inline-block text-sm font-medium transition-colors",
     isScrolled ? 'text-gray-300' : 'text-muted-foreground'
@@ -177,7 +172,7 @@ export function Header() {
                 <Button variant="ghost" className={ghostButtonClasses}>Log In</Button>
               </Link>
               <Link href="/authentication">
-                <Button className={primaryButtonClasses}>Sign Up</Button>
+                <Button className="btn-gradient">Sign Up</Button>
               </Link>
             </>
           )}
