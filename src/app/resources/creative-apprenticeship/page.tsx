@@ -2,6 +2,9 @@
 import Image from 'next/image';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { Button } from '@/components/ui/button';
+import { Briefcase, CreditCard, CalendarDays } from 'lucide-react';
+import { Card } from '@/components/ui/card';
+import Link from 'next/link';
 
 const employers = [
   { name: 'JOURNEY', style: 'text-2xl font-bold tracking-widest' },
@@ -14,6 +17,42 @@ const employers = [
   { name: 'Monotype.', style: 'text-2xl font-semibold' },
   { name: 'It\'s Nice That', style: 'text-2xl font-bold' },
   { name: 'de Young\nLegion of Honor', style: 'text-xs whitespace-pre-line leading-tight' },
+]
+
+const howItWorksSteps = [
+    {
+        number: 1,
+        title: 'Get your Behance profile ready',
+        items: [
+            {
+                icon: <Briefcase className="h-8 w-8 text-red-500" />,
+                title: 'Have 3+ projects on your profile',
+                description: 'Present yourself like a pro by adding three projects into your Behance profile. Click "Share your Work" to get started.'
+            },
+            {
+                icon: <CreditCard className="h-8 w-8 text-red-500" />,
+                title: 'Connect to Paypal or Stripe',
+                description: 'Connect with PayPal or Stripe to unlock the ability to send proposals to clients and accept payments on Behance.',
+                link: 'Learn more'
+            },
+            {
+                icon: <CalendarDays className="h-8 w-8 text-red-500" />,
+                title: 'Complete a course',
+                description: 'Explore our Career Guides section and complete at least one course in topics like portfolio basics, launching your freelance business, interviewing, and more.'
+            }
+        ]
+    },
+    {
+        number: 2,
+        title: 'Work with Adobe',
+        items: [
+            {
+                icon: <Briefcase className="h-8 w-8 text-red-500" />,
+                title: 'Complete an Adobe Commissioned Project',
+                description: "Get experience working on a real freelance project for Adobe. You'll get mentorship and support along the way to help you succeed and grow professionally."
+            }
+        ]
+    }
 ]
 
 export default function CreativeApprenticeshipPage() {
@@ -89,6 +128,39 @@ export default function CreativeApprenticeshipPage() {
                 There are a few steps you need to take before becoming eligible for the Adobe Creative Apprenticeship. Adobe Commissioned Projects and Creative Apprenticeships are currently only available in the United States, Canada and United Kingdom.
             </p>
         </div>
+        
+        <div className="container mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 mt-24">
+          <div className="space-y-24">
+            {howItWorksSteps.map((step) => (
+              <div key={step.number} className="flex flex-col md:flex-row items-start gap-8">
+                <div className="flex items-center gap-4">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-full bg-red-100 text-red-600 font-bold text-xl">
+                    {step.number}
+                  </div>
+                  <h3 className="text-3xl font-bold md:hidden">{step.title}</h3>
+                </div>
+                <div className="flex-1 md:border-l-2 border-dashed border-gray-200 md:pl-12">
+                   <h3 className="text-3xl font-bold hidden md:block mb-12">{step.title}</h3>
+                   <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                     {step.items.map((item, index) => (
+                       <Card key={index} className="bg-muted/30 border-none shadow-none p-6">
+                         <div className="mb-4">{item.icon}</div>
+                         <h4 className="font-bold">{item.title}</h4>
+                         <p className="text-muted-foreground mt-2 text-sm">{item.description}</p>
+                         {item.link && (
+                            <Link href="#" className="text-sm text-blue-600 hover:underline mt-2 inline-block">
+                                {item.link}
+                            </Link>
+                         )}
+                       </Card>
+                     ))}
+                   </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
       </div>
     </div>
   );
