@@ -7,8 +7,8 @@ import { useRouter } from 'next/navigation';
 import { ArrowLeft } from 'lucide-react';
 import { useForm, FormProvider } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { createUserWithEmailAndPassword, onAuthStateChanged, getRedirectResult, type User } from 'firebase/auth';
-import { doc, setDoc, getDoc, serverTimestamp, updateDoc } from 'firebase/firestore';
+import { createUserWithEmailAndPassword, onAuthStateChanged } from 'firebase/auth';
+import { doc, setDoc, serverTimestamp } from 'firebase/firestore';
 
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { SignInForm } from '@/components/auth/sign-in-form';
@@ -57,73 +57,6 @@ export default function AuthenticationPage() {
 
     return () => unsubscribe();
   }, [router]);
-
-  // Handles the result from Google Sign-In redirect
-  useEffect(() => {
-    const handleRedirect = async () => {
-      console.log("Checking for redirect result...");
-      try {
-        setLoading(true);
-        const result = await getRedirectResult(auth);
-        console.log("getRedirectResult result:", result);
-        
-        if (result && result.user) {
-          const user = result.user;
-          toast({
-              title: "Sign-in successful!",
-              description: "Processing your account details.",
-          });
-          const userDocRef = doc(db, 'users', user.uid);
-          const userDoc = await getDoc(userDocRef);
-
-          if (!userDoc.exists()) {
-            // New user, create Firestore document
-            const username = user.email?.split('@')[0] || `user${Date.now()}`;
-            await setDoc(userDocRef, {
-              email: user.email,
-              username: username,
-              name: user.displayName || 'New User',
-              photoURL: user.photoURL,
-              createdAt: serverTimestamp(),
-              lastLogin: serverTimestamp(),
-              darkMode: false,
-            });
-            toast({
-              title: "Welcome!",
-              description: "Your profile has been created.",
-            });
-          } else {
-            // Existing user, update last login
-            await updateDoc(userDocRef, {
-              lastLogin: serverTimestamp(),
-              photoURL: user.photoURL,
-            });
-             toast({
-              title: "Welcome Back!",
-              description: "You have been signed in.",
-            });
-          }
-          // onAuthStateChanged will handle the final redirect to dashboard
-        } else {
-          // This is expected on a normal page load without a redirect.
-          console.log("No redirect result found.");
-        }
-      } catch (error: any) {
-        console.error("Error during redirect result handling:", error);
-        toast({
-          title: 'Sign-in failed',
-          description: error.message,
-          variant: 'destructive',
-        });
-      } finally {
-        setLoading(false);
-      }
-    };
-    
-    handleRedirect();
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [router, toast]);
-
 
   const { trigger } = methods;
 
@@ -265,7 +198,7 @@ export default function AuthenticationPage() {
   if (loading) {
     return (
       <div className="flex items-center justify-center min-h-screen">
-        <p>Processing sign-in...</p>
+        <p>Loading...</p>
       </div>
     );
   }
@@ -350,5 +283,7 @@ export default function AuthenticationPage() {
     </div>
   );
 }
+
+    
 
     

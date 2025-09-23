@@ -6,7 +6,8 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { signInWithEmailAndPassword, signInWithRedirect, GoogleAuthProvider } from 'firebase/auth';
+import { signInWithEmailAndPassword, signInWithPopup, GoogleAuthProvider } from 'firebase/auth';
+import { doc, setDoc, getDoc, serverTimestamp, updateDoc } from 'firebase/firestore';
 import { z } from 'zod';
 
 import { Button } from '@/components/ui/button';
@@ -22,7 +23,7 @@ import {
   FormMessage,
 } from '@/components/ui/form';
 import { useToast } from '@/hooks/use-toast';
-import { auth } from '@/lib/firebase';
+import { auth, db } from '@/lib/firebase';
 import { signInSchema } from '@/lib/validation/auth';
 
 interface SignInFormProps {
@@ -68,8 +69,42 @@ export function SignInForm({ onSignUpClick }: SignInFormProps) {
       const provider = new GoogleAuthProvider();
       provider.addScope('profile');
       provider.addScope('email');
-      await signInWithRedirect(auth, provider);
-      // After redirect, the logic in authentication/page.tsx will handle the result.
+      
+      const result = await signInWithPopup(auth, provider);
+      const user = result.user;
+      
+      const userDocRef = doc(db, 'users', user.uid);
+      const userDoc = await getDoc(userDocRef);
+
+      if (!userDoc.exists()) {
+        // New user, create Firestore document
+        const username = user.email?.split('@')[0] || `user${Date.now()}`;
+        await setDoc(userDocRef, {
+          email: user.email,
+          username: username,
+          name: user.displayName || 'New User',
+          photoURL: user.photoURL,
+          createdAt: serverTimestamp(),
+          lastLogin: serverTimestamp(),
+          darkMode: false,
+        });
+        toast({
+          title: "Welcome!",
+          description: "Your profile has been created.",
+        });
+      } else {
+        // Existing user, update last login
+        await updateDoc(userDocRef, {
+          lastLogin: serverTimestamp(),
+          photoURL: user.photoURL, // Update photoURL in case it changed
+        });
+         toast({
+          title: "Welcome Back!",
+          description: "You have been signed in.",
+        });
+      }
+      // onAuthStateChanged in authentication/page.tsx will handle the final redirect to dashboard
+      
     } catch (error: any) {
       console.error('Error with Google sign-in:', error);
       toast({
@@ -77,7 +112,8 @@ export function SignInForm({ onSignUpClick }: SignInFormProps) {
         description: error.message || 'Could not start Google Sign-In.',
         variant: 'destructive',
       });
-      setIsGoogleLoading(false);
+    } finally {
+        setIsGoogleLoading(false);
     }
   };
 
@@ -130,7 +166,7 @@ export function SignInForm({ onSignUpClick }: SignInFormProps) {
             {isLoading ? 'Signing In...' : 'Sign In'}
           </Button>
           <Button variant="outline" className="w-full" onClick={handleGoogleSignIn} disabled={isGoogleLoading} type="button">
-            {isGoogleLoading ? 'Redirecting...' : (
+            {isGoogleLoading ? 'Signing In...' : (
                 <>
                 <svg
                     className="mr-2 h-4 w-4"
