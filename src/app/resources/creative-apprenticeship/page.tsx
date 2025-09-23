@@ -80,6 +80,7 @@ export default function CreativeApprenticeshipPage() {
     (img) => img.id === 'creative-apprenticeship-hero'
   );
   const getMentorImage = (id: string) => PlaceHolderImages.find((img) => img.id === id);
+  const hostApprenticeImage = PlaceHolderImages.find((img) => img.id === 'host-apprentice');
 
 
   return (
@@ -220,6 +221,34 @@ export default function CreativeApprenticeshipPage() {
                     })}
                 </div>
             </div>
+        </div>
+        <div className="py-24 sm:py-32">
+          <div className="container mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+            <Card className="overflow-hidden rounded-2xl shadow-none border-none">
+              <div className="grid grid-cols-1 md:grid-cols-2 items-center">
+                <div className="relative aspect-video md:aspect-auto md:h-full">
+                  {hostApprenticeImage && (
+                    <Image
+                      src={hostApprenticeImage.imageUrl}
+                      alt={hostApprenticeImage.description}
+                      fill
+                      className="object-cover"
+                      data-ai-hint={hostApprenticeImage.imageHint}
+                    />
+                  )}
+                </div>
+                <div className="p-12">
+                  <h2 className="text-4xl font-bold tracking-tight text-foreground">
+                    Host an Adobe Creative Apprentice
+                  </h2>
+                  <p className="mt-4 text-muted-foreground">
+                    Bring fresh talent and perspectives to your team by hosting an apprentice, with financial support from Adobe.
+                  </p>
+                  <Button variant="outline" className="mt-6">Host an Apprentice</Button>
+                </div>
+              </div>
+            </Card>
+          </div>
         </div>
     </div>
   );

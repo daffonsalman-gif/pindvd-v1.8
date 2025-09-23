@@ -237,8 +237,14 @@
     {
       "id": "mentor-mat",
       "description": "Portrait of Mat Voyce",
-      "imageUrl": "https://images.unsplash.com/photo-1650783756081-f235c2c76b6a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxtYW4lMjBhbmltYXRvcnxlbnwwfHx8fDE3NTg2NDQ5NTZ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1650783756081-f235c2c76b6a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxtYW4lMjBhbmltYXRvcnxlbnwwfHx8fDE3NTg2NDQ5NTZ8MA&ixlibrb-4.1.0&q=80&w=1080",
       "imageHint": "man animator"
+    },
+    {
+      "id": "host-apprentice",
+      "description": "Two people having a discussion at a desk.",
+      "imageUrl": "https://images.unsplash.com/photo-1543269865-cbf427effbad?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxjcmVhdGl2ZSUyMHRlYW18ZW58MHx8fHwxNzU4NjQ4NzExfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "creative team"
     }
   ]
 }
