@@ -25,13 +25,17 @@ export function Header() {
   const [lastScrollY, setLastScrollY] = useState(0);
   const [user, setUser] = useState<User | null>(null);
   const [username, setUsername] = useState('');
+  const [mounted, setMounted] = useState(false);
   const router = useRouter();
+  
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   useEffect(() => {
     const handleScroll = () => {
       const currentScrollY = window.scrollY;
       if (currentScrollY > lastScrollY && currentScrollY > 100) {
-        // scroll effect
         setIsHidden(true);
       } else {
         setIsHidden(false);
@@ -82,19 +86,44 @@ export function Header() {
     return name.charAt(0).toUpperCase();
   };
 
+  const headerClasses = cn(
+    'sticky top-0 z-50 w-full border-b supports-[backdrop-filter]:bg-background/60 transition-all duration-300',
+    isHidden && '-translate-y-full',
+    mounted && isScrolled
+      ? 'border-transparent bg-black/95 backdrop-blur-sm'
+      : 'border-border/40 bg-background'
+  );
+
+  const textClasses = cn(
+    "transition-colors",
+    mounted && isScrolled ? 'text-gray-300 hover:text-white' : 'text-muted-foreground hover:text-foreground'
+  );
+  
+  const brandClasses = cn(
+      "text-2xl font-bold transition-colors",
+      mounted && isScrolled ? 'text-white' : 'text-foreground'
+  );
+
+  const navLinkInnerClasses = cn(
+    "nav-link-inner",
+    mounted && isScrolled ? '[&::after]:bg-white' : '[&::after]:bg-primary'
+  );
+
+  const ghostButtonClasses = cn(
+    mounted && isScrolled ? 'text-white hover:bg-white/10 hover:text-white' : ''
+  );
+  
+  const primaryButtonClasses = cn(
+    mounted && isScrolled ? 'bg-white text-primary hover:bg-gray-200' : ''
+  );
+
   return (
     <header
-      className={cn(
-        'sticky top-0 z-50 w-full border-b supports-[backdrop-filter]:bg-background/60 transition-all duration-300',
-        isHidden && '-translate-y-full',
-        isScrolled
-          ? 'border-transparent bg-black/95 backdrop-blur-sm'
-          : 'border-border/40 bg-background'
-      )}
+      className={headerClasses}
     >
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         <div className="flex items-center space-x-8">
-          <Link href="/" className={cn("text-2xl font-bold", isScrolled ? 'text-white' : 'text-foreground')}>
+          <Link href="/" className={brandClasses}>
             PINDVD
           </Link>
           <nav className="hidden md:flex">
@@ -105,10 +134,10 @@ export function Header() {
                     href={item.href}
                     className={cn(
                       "nav-link text-xs font-medium uppercase tracking-wider",
-                      isScrolled ? 'text-gray-300 hover:text-white' : 'text-muted-foreground hover:text-foreground'
+                      textClasses
                     )}
                   >
-                    <span className={cn("nav-link-inner", isScrolled ? '[&::after]:bg-white' : '[&::after]:bg-primary')}>{item.name}</span>
+                    <span className={navLinkInnerClasses}>{item.name}</span>
                   </Link>
                 </li>
               ))}
@@ -118,23 +147,23 @@ export function Header() {
         <div className="flex items-center space-x-4">
           {user ? (
             <>
-              <span className={cn("hidden sm:inline-block text-sm font-medium", isScrolled ? 'text-white' : 'text-foreground')}>
+              <span className={cn("hidden sm:inline-block text-sm font-medium", brandClasses)}>
                 Welcome, {username}
               </span>
               <Link href="/dashboard">
                 <Button>Go to Dashboard</Button>
               </Link>
-              <Button variant="ghost" onClick={handleSignOut} className={cn(isScrolled ? 'text-white hover:bg-white/10 hover:text-white' : '')}>
+              <Button variant="ghost" onClick={handleSignOut} className={ghostButtonClasses}>
                 Sign Out
               </Button>
             </>
           ) : (
             <>
               <Link href="/authentication">
-                <Button variant="ghost" className={cn(isScrolled ? 'text-white hover:bg-white/10 hover:text-white' : '')}>Log In</Button>
+                <Button variant="ghost" className={ghostButtonClasses}>Log In</Button>
               </Link>
               <Link href="/authentication">
-                <Button className={cn(isScrolled ? 'bg-white text-primary hover:bg-gray-200' : '')}>Sign Up</Button>
+                <Button className={primaryButtonClasses}>Sign Up</Button>
               </Link>
             </>
           )}
