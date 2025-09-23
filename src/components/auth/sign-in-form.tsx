@@ -69,12 +69,12 @@ export function SignInForm({ onSignUpClick }: SignInFormProps) {
       provider.addScope('profile');
       provider.addScope('email');
       await signInWithRedirect(auth, provider);
-      // After redirect, onAuthStateChanged in authentication/page.tsx will be triggered.
+      // After redirect, the logic in authentication/page.tsx will handle the result.
     } catch (error: any) {
       console.error('Error with Google sign-in:', error);
       toast({
         title: 'Google Sign-in failed',
-        description: error.message || 'An unexpected error occurred.',
+        description: error.message || 'Could not start Google Sign-In.',
         variant: 'destructive',
       });
       setIsGoogleLoading(false);
@@ -129,7 +129,7 @@ export function SignInForm({ onSignUpClick }: SignInFormProps) {
           <Button type="submit" className="w-full" disabled={isLoading || isGoogleLoading}>
             {isLoading ? 'Signing In...' : 'Sign In'}
           </Button>
-          <Button variant="outline" className="w-full" onClick={handleGoogleSignIn} disabled={isLoading || isGoogleLoading} type="button">
+          <Button variant="outline" className="w-full" onClick={handleGoogleSignIn} disabled={isGoogleLoading} type="button">
             {isGoogleLoading ? 'Redirecting...' : (
                 <>
                 <svg

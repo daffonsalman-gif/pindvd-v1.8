@@ -7,7 +7,7 @@ import { useRouter } from 'next/navigation';
 import { ArrowLeft } from 'lucide-react';
 import { useForm, FormProvider } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { createUserWithEmailAndPassword, onAuthStateChanged, type User } from 'firebase/auth';
+import { createUserWithEmailAndPassword, onAuthStateChanged, getRedirectResult, type User } from 'firebase/auth';
 import { doc, setDoc, getDoc, serverTimestamp, updateDoc } from 'firebase/firestore';
 
 import { PlaceHolderImages } from '@/lib/placeholder-images';
@@ -30,7 +30,7 @@ export default function AuthenticationPage() {
   const router = useRouter();
   const { toast } = useToast();
   const [loading, setLoading] = useState(true);
-  
+
   const methods = useForm<SignUpSchema>({
     resolver: zodResolver(signUpSchema),
     defaultValues: {
@@ -42,22 +42,44 @@ export default function AuthenticationPage() {
       phone: '',
       interests: [],
     },
-    mode: "onChange"
+    mode: 'onChange',
   });
-
+  
+  // Handles user session management and redirects if user is already logged in
   useEffect(() => {
-    const unsubscribe = onAuthStateChanged(auth, async (user) => {
+    const unsubscribe = onAuthStateChanged(auth, (user) => {
       if (user) {
-        // User is signed in.
+        // User is signed in, redirect to dashboard.
+        // The data handling part is now primarily with getRedirectResult
+        router.push('/dashboard');
+      } else {
+        // User is signed out.
+        setLoading(false);
+      }
+    });
+
+    // Cleanup subscription on unmount
+    return () => unsubscribe();
+  }, [router]);
+
+  // Handles the result from Google Sign-In redirect
+  useEffect(() => {
+    const handleRedirect = async () => {
+      try {
         setLoading(true);
+        const result = await getRedirectResult(auth);
         
-        const userDocRef = doc(db, 'users', user.uid);
-        
-        try {
+        if (result && result.user) {
+          const user = result.user;
+          toast({
+              title: "Sign-in successful!",
+              description: "Processing your account details.",
+          });
+          const userDocRef = doc(db, 'users', user.uid);
           const userDoc = await getDoc(userDocRef);
-          
+
           if (!userDoc.exists()) {
-            // New user: create document in Firestore
+            // New user, create Firestore document
             const username = user.email?.split('@')[0] || `user${Date.now()}`;
             await setDoc(userDocRef, {
               email: user.email,
@@ -68,12 +90,12 @@ export default function AuthenticationPage() {
               lastLogin: serverTimestamp(),
               darkMode: false,
             });
-             toast({
+            toast({
               title: "Welcome!",
               description: "Your profile has been created.",
             });
           } else {
-            // Existing user: update last login
+            // Existing user, update last login
             await updateDoc(userDocRef, {
               lastLogin: serverTimestamp(),
               photoURL: user.photoURL, // Also update photo URL in case it changed
@@ -83,25 +105,24 @@ export default function AuthenticationPage() {
               description: "You have been signed in.",
             });
           }
-          // Redirect to dashboard after handling user data.
+          // onAuthStateChanged will handle the final redirect to dashboard
+          // but we can push it here as well to be sure.
           router.push('/dashboard');
-        } catch (error: any) {
-            console.error("Error handling user data: ", error);
-            toast({
-              title: 'Error',
-              description: 'Could not save user data. ' + error.message,
-              variant: 'destructive',
-            });
-            setLoading(false); // Stop loading on error
+        } else {
+          // No redirect result, probably a normal page load
+          setLoading(false);
         }
-      } else {
-        // User is signed out.
+      } catch (error: any) {
+        console.error("Error during redirect result handling:", error);
+        toast({
+          title: 'Sign-in failed',
+          description: error.message,
+          variant: 'destructive',
+        });
         setLoading(false);
       }
-    });
-
-    // Cleanup subscription on unmount
-    return () => unsubscribe();
+    };
+    handleRedirect();
   }, [router, toast]);
 
 
@@ -110,24 +131,24 @@ export default function AuthenticationPage() {
   const getImage = (id: string) => PlaceHolderImages.find((img) => img.id === id);
   const authImage = getImage('auth-image');
   const authUiImage = getImage('auth-ui-screenshot');
-  
+
   const handleNextStep = async () => {
     let fieldsToValidate: (keyof SignUpSchema)[] | undefined = undefined;
     switch (signUpStep) {
-        case 1:
-            fieldsToValidate = ['email'];
-            break;
-        case 2:
-            fieldsToValidate = ['password', 'confirmPassword'];
-            break;
-        case 3:
-            fieldsToValidate = ['username', 'name', 'phone'];
-            break;
-        case 4:
-            fieldsToValidate = ['interests'];
-            break;
-        default:
-            break;
+      case 1:
+        fieldsToValidate = ['email'];
+        break;
+      case 2:
+        fieldsToValidate = ['password', 'confirmPassword'];
+        break;
+      case 3:
+        fieldsToValidate = ['username', 'name', 'phone'];
+        break;
+      case 4:
+        fieldsToValidate = ['interests'];
+        break;
+      default:
+        break;
     }
 
     const isValid = await trigger(fieldsToValidate);
@@ -136,7 +157,6 @@ export default function AuthenticationPage() {
       handleAnimation(signUpStep + 1);
     }
   };
-
 
   const handleAnimation = (newStep: number) => {
     const currentDirection = newStep > signUpStep ? 'next' : 'prev';
@@ -163,7 +183,7 @@ export default function AuthenticationPage() {
       router.push('/');
     }
   };
-  
+
   const handleSignUpClick = () => {
     setIsSignUp(true);
     setSignUpStep(1);
@@ -178,7 +198,26 @@ export default function AuthenticationPage() {
   const handleFinishSignUp = async (data: SignUpSchema) => {
     try {
       const userCredential = await createUserWithEmailAndPassword(auth, data.email, data.password);
-      // onAuthStateChanged will handle the rest
+      // After successful creation, onAuthStateChanged will redirect.
+      // Now we need to also store the additional user data in Firestore
+      const user = userCredential.user;
+      const userDocRef = doc(db, 'users', user.uid);
+      await setDoc(userDocRef, {
+        email: user.email,
+        username: data.username,
+        name: data.name,
+        phone: data.phone,
+        interests: data.interests,
+        photoURL: user.photoURL,
+        createdAt: serverTimestamp(),
+        lastLogin: serverTimestamp(),
+        darkMode: false,
+      });
+      toast({
+        title: "Welcome!",
+        description: "Your account has been successfully created.",
+      });
+
     } catch (error: any) {
       console.error("Error signing up: ", error);
       toast({
@@ -188,7 +227,7 @@ export default function AuthenticationPage() {
       });
     }
   };
-  
+
   const renderSignUpStep = () => {
     switch (signUpStep) {
       case 1:
@@ -312,3 +351,5 @@ export default function AuthenticationPage() {
     </div>
   );
 }
+
+    
