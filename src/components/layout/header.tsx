@@ -33,6 +33,8 @@ export function Header() {
   }, []);
 
   useEffect(() => {
+    if (!mounted) return;
+
     const handleScroll = () => {
       const currentScrollY = window.scrollY;
       if (currentScrollY > lastScrollY && currentScrollY > 100) {
@@ -49,7 +51,7 @@ export function Header() {
     return () => {
       window.removeEventListener('scroll', handleScroll);
     };
-  }, [lastScrollY]);
+  }, [lastScrollY, mounted]);
 
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, async (currentUser) => {
@@ -147,7 +149,7 @@ export function Header() {
         <div className="flex items-center space-x-4">
           {user ? (
             <>
-              <span className={cn("hidden sm:inline-block text-sm font-medium", brandClasses)}>
+              <span className={cn("hidden sm:inline-block text-sm font-medium", textClasses)}>
                 Welcome, {username}
               </span>
               <Link href="/dashboard">
