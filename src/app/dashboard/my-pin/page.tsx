@@ -25,6 +25,7 @@ import {
   Link as LinkIcon,
   Heart,
   PlaySquare,
+  ChevronDown,
 } from 'lucide-react';
 import {
   Popover,
@@ -39,6 +40,11 @@ import { useToast } from '@/hooks/use-toast';
 import * as Subclasses from '@/lib/models/subclass';
 import { Block } from '@/lib/models/block';
 import { cn } from '@/lib/utils';
+import {
+  Collapsible,
+  CollapsibleContent,
+  CollapsibleTrigger,
+} from "@/components/ui/collapsible";
 
 // Debounce function
 const debounce = <F extends (...args: any[]) => any>(func: F, delay: number) => {
@@ -345,8 +351,9 @@ export default function MyPinPage() {
               {blocks.map((block: any) => {
                 const { icon, iconBg, glow } = getBlockStyling(block.type);
                 return (
-                    <Card key={block.id} className={cn("border rounded-xl transition-shadow", glow)}>
-                    <CardContent className="p-3 flex items-center gap-3">
+                  <Collapsible key={block.id} asChild>
+                    <Card className={cn("border rounded-xl transition-shadow", glow)}>
+                      <div className="flex items-center p-3 gap-3">
                         <GripVertical className="h-5 w-5 text-muted-foreground cursor-move" />
                         <div className={cn("p-2 rounded-lg", iconBg)}>
                             {icon}
@@ -355,6 +362,14 @@ export default function MyPinPage() {
                         <Button variant="ghost" size="icon" onClick={() => handleToggleBlockVisibility(block.id, block.isActive)}>
                             {block.isActive ? <Eye className="h-5 w-5" /> : <EyeOff className="h-5 w-5 text-muted-foreground" />}
                         </Button>
+
+                        <CollapsibleTrigger asChild>
+                          <Button variant="ghost" size="icon">
+                            <ChevronDown className="h-5 w-5" />
+                            <span className="sr-only">Expand</span>
+                          </Button>
+                        </CollapsibleTrigger>
+
                         <Popover>
                         <PopoverTrigger asChild>
                             <Button variant="ghost" size="icon">
@@ -372,66 +387,70 @@ export default function MyPinPage() {
                             </Button>
                         </PopoverContent>
                         </Popover>
-                    </CardContent>
-                    {block.type === 'text' && (
-                        <div className="px-3 pb-3">
-                        <Textarea
-                            placeholder={`Enter your ${block.type} here...`}
-                            className="bg-muted/50"
-                            value={block.content}
-                            onChange={(e) => handleBlockContentChange(block.id, e.target.value)}
-                        />
+                      </div>
+
+                      <CollapsibleContent>
+                        <div className="px-3 pb-3 border-t pt-3">
+                          {block.type === 'text' && (
+                              <Textarea
+                                  placeholder={`Enter your ${block.type} here...`}
+                                  className="bg-muted/50"
+                                  value={block.content}
+                                  onChange={(e) => handleBlockContentChange(block.id, e.target.value)}
+                              />
+                          )}
+                          {block.type === 'link' && (
+                              <div className="space-y-2">
+                              <Input
+                                  placeholder="Enter link text..."
+                                  className="bg-muted/50"
+                                  value={block.content || ''}
+                                  onChange={(e) => handleBlockContentChange(block.id, e.target.value)}
+                              />
+                              <Input
+                                  placeholder="Enter URL (e.g. https://example.com)"
+                                  className="bg-muted/50"
+                                  value={block.extraData?.url || ''}
+                                  onChange={(e) => handleBlockExtraDataChange(block.id, 'url', e.target.value)}
+                              />
+                              </div>
+                          )}
+                          {block.type === 'socialConnect' && (
+                              <div className="space-y-2">
+                              <Input
+                                  placeholder="Enter platform name (e.g. Instagram)"
+                                  className="bg-muted/50"
+                                  value={block.extraData?.platform || ''}
+                                  onChange={(e) => handleBlockExtraDataChange(block.id, 'platform', e.target.value)}
+                              />
+                              <Input
+                                  placeholder="Enter profile URL"
+                                  className="bg-muted/50"
+                                  value={block.extraData?.url || ''}
+                                  onChange={(e) => handleBlockExtraDataChange(block.id, 'url', e.target.value)}
+                              />
+                              </div>
+                          )}
+                          {block.type === 'video' && (
+                              <div className="space-y-2">
+                              <Input
+                                  placeholder="Enter Video Title..."
+                                  className="bg-muted/50"
+                                  value={block.content || ''}
+                                  onChange={(e) => handleBlockContentChange(block.id, e.target.value)}
+                              />
+                              <Input
+                                  placeholder="Enter video URL (e.g., YouTube)"
+                                  className="bg-muted/50"
+                                  value={block.extraData?.videoUrl || ''}
+                                  onChange={(e) => handleBlockExtraDataChange(block.id, 'videoUrl', e.target.value)}
+                              />
+                              </div>
+                          )}
                         </div>
-                    )}
-                    {block.type === 'link' && (
-                        <div className="px-3 pb-3 space-y-2">
-                        <Input
-                            placeholder="Enter link text..."
-                            className="bg-muted/50"
-                            value={block.content || ''}
-                            onChange={(e) => handleBlockContentChange(block.id, e.target.value)}
-                        />
-                        <Input
-                            placeholder="Enter URL (e.g. https://example.com)"
-                            className="bg-muted/50"
-                            value={block.extraData?.url || ''}
-                            onChange={(e) => handleBlockExtraDataChange(block.id, 'url', e.target.value)}
-                        />
-                        </div>
-                    )}
-                    {block.type === 'socialConnect' && (
-                        <div className="px-3 pb-3 space-y-2">
-                        <Input
-                            placeholder="Enter platform name (e.g. Instagram)"
-                            className="bg-muted/50"
-                            value={block.extraData?.platform || ''}
-                            onChange={(e) => handleBlockExtraDataChange(block.id, 'platform', e.target.value)}
-                        />
-                        <Input
-                            placeholder="Enter profile URL"
-                            className="bg-muted/50"
-                            value={block.extraData?.url || ''}
-                            onChange={(e) => handleBlockExtraDataChange(block.id, 'url', e.target.value)}
-                        />
-                        </div>
-                    )}
-                    {block.type === 'video' && (
-                        <div className="px-3 pb-3 space-y-2">
-                        <Input
-                            placeholder="Enter Video Title..."
-                            className="bg-muted/50"
-                            value={block.content || ''}
-                            onChange={(e) => handleBlockContentChange(block.id, e.target.value)}
-                        />
-                        <Input
-                            placeholder="Enter video URL (e.g., YouTube)"
-                            className="bg-muted/50"
-                            value={block.extraData?.videoUrl || ''}
-                            onChange={(e) => handleBlockExtraDataChange(block.id, 'videoUrl', e.target.value)}
-                        />
-                        </div>
-                    )}
+                      </CollapsibleContent>
                     </Card>
+                  </Collapsible>
                 )
               })}
             </div>
@@ -498,3 +517,4 @@ export default function MyPinPage() {
     </>
   );
 }
+
