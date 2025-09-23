@@ -47,16 +47,21 @@ export default function AuthenticationPage() {
   });
   
   useEffect(() => {
-    const unsubscribe = onAuthStateChanged(auth, (user) => {
-      if (user && !isSignUp && !googleUser) { // Only redirect if not in the middle of a sign-up flow
+    // This effect runs once on mount to check if a user is already signed in.
+    const checkAuthState = onAuthStateChanged(auth, (user) => {
+      if (user) {
+        // If a user is found, redirect them to the dashboard.
+        // The sign-in form logic will handle new sign-ups.
         router.push('/dashboard');
       } else {
+        // If no user is signed in, show the authentication page.
         setLoading(false);
       }
     });
-
-    return () => unsubscribe();
-  }, [router, isSignUp, googleUser]);
+  
+    // Cleanup subscription on unmount
+    return () => checkAuthState();
+  }, [router]);
 
   const { trigger, setValue, getValues } = methods;
 
@@ -336,5 +341,3 @@ export default function AuthenticationPage() {
     </div>
   );
 }
-
-    
