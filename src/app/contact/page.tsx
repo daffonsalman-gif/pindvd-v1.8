@@ -65,18 +65,9 @@ export default function ContactPage() {
              )}
           </div>
       </div>
-      <div className="relative py-16 px-4 sm:px-6 lg:px-8 font-body">
-        <Image 
-            src="https://images.unsplash.com/photo-1582463140830-76986427351d?w=800&q=80" 
-            alt="Modern office building" 
-            fill
-            className="object-cover -z-10"
-            data-ai-hint="modern architecture"
-        />
-        <div className="absolute inset-0 bg-black/50 -z-10"></div>
-        
+      <div className="relative py-16 px-4 sm:px-6 lg:px-8 font-body bg-black text-white">
         <div className="max-w-7xl mx-auto grid md:grid-cols-2 gap-16 items-start">
-            <div className="relative bg-black/30 backdrop-blur-sm text-white p-8 rounded-lg">
+            <div className="relative p-8 rounded-lg">
                 <div className="absolute top-4 right-4">
                     <Button variant="outline" className="bg-transparent text-white border-white hover:bg-white hover:text-black">look at google maps →</Button>
                 </div>
@@ -106,7 +97,7 @@ export default function ContactPage() {
                     </div>
                 </div>
             </div>
-            <div className="bg-white/80 backdrop-blur-sm rounded-lg shadow-2xl p-8 text-black">
+            <div className="bg-white rounded-lg shadow-2xl p-8 text-black">
                 <h3 className="text-sm font-bold tracking-widest uppercase text-muted-foreground mb-8">Feedback Form</h3>
                 <form className="space-y-6">
                     <div>
