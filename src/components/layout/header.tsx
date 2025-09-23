@@ -34,14 +34,13 @@ export function Header() {
     setMounted(true);
   }, []);
 
-  const isHomePage = pathname === '/';
-
   useEffect(() => {
     if (!mounted) return;
 
     const handleScroll = () => {
       const currentScrollY = window.scrollY;
       setIsScrolled(currentScrollY > 50);
+
       if (currentScrollY > lastScrollY && currentScrollY > 100) {
         setIsHidden(true);
       } else {
