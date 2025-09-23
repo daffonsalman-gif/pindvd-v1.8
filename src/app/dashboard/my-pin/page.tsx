@@ -45,6 +45,7 @@ import {
   CollapsibleContent,
   CollapsibleTrigger,
 } from "@/components/ui/collapsible";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 
 // Debounce function
 const debounce = <F extends (...args: any[]) => any>(func: F, delay: number) => {
@@ -390,63 +391,78 @@ export default function MyPinPage() {
                       </div>
 
                       <CollapsibleContent>
-                        <div className="px-3 pb-3 border-t pt-3">
-                          {block.type === 'text' && (
-                              <Textarea
-                                  placeholder={`Enter your ${block.type} here...`}
-                                  className="bg-muted/50"
-                                  value={block.content}
-                                  onChange={(e) => handleBlockContentChange(block.id, e.target.value)}
-                              />
-                          )}
-                          {block.type === 'link' && (
-                              <div className="space-y-2">
-                              <Input
-                                  placeholder="Enter link text..."
-                                  className="bg-muted/50"
-                                  value={block.content || ''}
-                                  onChange={(e) => handleBlockContentChange(block.id, e.target.value)}
-                              />
-                              <Input
-                                  placeholder="Enter URL (e.g. https://example.com)"
-                                  className="bg-muted/50"
-                                  value={block.extraData?.url || ''}
-                                  onChange={(e) => handleBlockExtraDataChange(block.id, 'url', e.target.value)}
-                              />
-                              </div>
-                          )}
-                          {block.type === 'socialConnect' && (
-                              <div className="space-y-2">
-                              <Input
-                                  placeholder="Enter platform name (e.g. Instagram)"
-                                  className="bg-muted/50"
-                                  value={block.extraData?.platform || ''}
-                                  onChange={(e) => handleBlockExtraDataChange(block.id, 'platform', e.target.value)}
-                              />
-                              <Input
-                                  placeholder="Enter profile URL"
-                                  className="bg-muted/50"
-                                  value={block.extraData?.url || ''}
-                                  onChange={(e) => handleBlockExtraDataChange(block.id, 'url', e.target.value)}
-                              />
-                              </div>
-                          )}
-                          {block.type === 'video' && (
-                              <div className="space-y-2">
-                              <Input
-                                  placeholder="Enter Video Title..."
-                                  className="bg-muted/50"
-                                  value={block.content || ''}
-                                  onChange={(e) => handleBlockContentChange(block.id, e.target.value)}
-                              />
-                              <Input
-                                  placeholder="Enter video URL (e.g., YouTube)"
-                                  className="bg-muted/50"
-                                  value={block.extraData?.videoUrl || ''}
-                                  onChange={(e) => handleBlockExtraDataChange(block.id, 'videoUrl', e.target.value)}
-                              />
-                              </div>
-                          )}
+                        <div className="border-t">
+                            <Tabs defaultValue="content" className="w-full">
+                                <TabsList className="grid w-full grid-cols-2">
+                                    <TabsTrigger value="content">Content</TabsTrigger>
+                                    <TabsTrigger value="design">Design</TabsTrigger>
+                                </TabsList>
+                                <TabsContent value="content">
+                                    <div className="p-4">
+                                        {block.type === 'text' && (
+                                            <Textarea
+                                                placeholder={`Enter your ${block.type} here...`}
+                                                className="bg-muted/50"
+                                                value={block.content}
+                                                onChange={(e) => handleBlockContentChange(block.id, e.target.value)}
+                                            />
+                                        )}
+                                        {block.type === 'link' && (
+                                            <div className="space-y-2">
+                                            <Input
+                                                placeholder="Enter link text..."
+                                                className="bg-muted/50"
+                                                value={block.content || ''}
+                                                onChange={(e) => handleBlockContentChange(block.id, e.target.value)}
+                                            />
+                                            <Input
+                                                placeholder="Enter URL (e.g. https://example.com)"
+                                                className="bg-muted/50"
+                                                value={block.extraData?.url || ''}
+                                                onChange={(e) => handleBlockExtraDataChange(block.id, 'url', e.target.value)}
+                                            />
+                                            </div>
+                                        )}
+                                        {block.type === 'socialConnect' && (
+                                            <div className="space-y-2">
+                                            <Input
+                                                placeholder="Enter platform name (e.g. Instagram)"
+                                                className="bg-muted/50"
+                                                value={block.extraData?.platform || ''}
+                                                onChange={(e) => handleBlockExtraDataChange(block.id, 'platform', e.target.value)}
+                                            />
+                                            <Input
+                                                placeholder="Enter profile URL"
+                                                className="bg-muted/50"
+                                                value={block.extraData?.url || ''}
+                                                onChange={(e) => handleBlockExtraDataChange(block.id, 'url', e.target.value)}
+                                            />
+                                            </div>
+                                        )}
+                                        {block.type === 'video' && (
+                                            <div className="space-y-2">
+                                            <Input
+                                                placeholder="Enter Video Title..."
+                                                className="bg-muted/50"
+                                                value={block.content || ''}
+                                                onChange={(e) => handleBlockContentChange(block.id, e.target.value)}
+                                            />
+                                            <Input
+                                                placeholder="Enter video URL (e.g., YouTube)"
+                                                className="bg-muted/50"
+                                                value={block.extraData?.videoUrl || ''}
+                                                onChange={(e) => handleBlockExtraDataChange(block.id, 'videoUrl', e.target.value)}
+                                            />
+                                            </div>
+                                        )}
+                                    </div>
+                                </TabsContent>
+                                <TabsContent value="design">
+                                    <div className="p-4">
+                                        <p className="text-sm text-muted-foreground">Design options will be available here.</p>
+                                    </div>
+                                </TabsContent>
+                            </Tabs>
                         </div>
                       </CollapsibleContent>
                     </Card>
@@ -518,3 +534,6 @@ export default function MyPinPage() {
   );
 }
 
+
+
+    
