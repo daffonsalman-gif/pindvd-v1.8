@@ -47,65 +47,32 @@ export default function SettingsPage() {
                 <TabsContent value="general" className="p-6">
                     <p className="text-muted-foreground">General settings will go here.</p>
                 </TabsContent>
-                <TabsContent value="display" className="p-0">
-                    <Tabs defaultValue="layout" className="h-full">
-                         <div className="border-b">
-                            <TabsList className="h-auto p-0 bg-transparent gap-4 px-4 sm:px-6">
-                                <TabsTrigger value="theme" className="data-[state=active]:shadow-none data-[state=active]:border-b-2 data-[state=active]:border-primary rounded-none text-muted-foreground p-3">
-                                    <Palette className="h-5 w-5 mr-2" />
-                                    Theme
-                                </TabsTrigger>
-                                <TabsTrigger value="brightness" className="data-[state=active]:shadow-none data-[state=active]:border-b-2 data-[state=active]:border-primary rounded-none text-muted-foreground p-3">
-                                    <Sun className="h-5 w-5 mr-2" />
-                                    Brightness
-                                </TabsTrigger>
-                                <TabsTrigger value="fonts" className="data-[state=active]:shadow-none data-[state=active]:border-b-2 data-[state=active]:border-primary rounded-none text-muted-foreground p-3">
-                                    <Type className="h-5 w-5 mr-2" />
-                                    Fonts
-                                </TabsTrigger>
-                                 <TabsTrigger value="layout" className="data-[state=active]:shadow-none data-[state=active]:border-b-2 data-[state=active]:border-primary rounded-none text-muted-foreground p-3">
-                                    <LayoutGrid className="h-5 w-5 mr-2" />
-                                    Layout
-                                </TabsTrigger>
-                            </TabsList>
-                        </div>
-                        <TabsContent value="theme" className="p-6">
-                             <p className="text-muted-foreground">Theme settings will go here.</p>
-                        </TabsContent>
-                        <TabsContent value="brightness" className="p-6">
-                             <p className="text-muted-foreground">Brightness settings will go here.</p>
-                        </TabsContent>
-                        <TabsContent value="fonts" className="p-6">
-                             <p className="text-muted-foreground">Font settings will go here.</p>
-                        </TabsContent>
-                        <TabsContent value="layout" className="p-6 space-y-8">
-                            <div>
-                                <h3 className="text-lg font-semibold mb-4">Property Type</h3>
-                                <RadioGroup defaultValue="guesthouse" className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                                    <RadioGroupItem value="house" id="house" className="peer sr-only" />
-                                    <Label htmlFor="house" className="flex flex-col items-center justify-center p-4 rounded-lg border-2 border-gray-200 cursor-pointer peer-data-[state=checked]:border-foreground peer-data-[state=checked]:bg-muted/50 hover:bg-muted/50 transition-colors h-24">
-                                        <Home className="h-7 w-7 mb-1" />
-                                        <span className="text-sm font-medium">House</span>
-                                    </Label>
-                                    <RadioGroupItem value="apartment" id="apartment" className="peer sr-only" />
-                                    <Label htmlFor="apartment" className="flex flex-col items-center justify-center p-4 rounded-lg border-2 border-gray-200 cursor-pointer peer-data-[state=checked]:border-foreground peer-data-[state=checked]:bg-muted/50 hover:bg-muted/50 transition-colors h-24">
-                                        <Building className="h-7 w-7 mb-1" />
-                                        <span className="text-sm font-medium">Apartment</span>
-                                    </Label>
-                                    <RadioGroupItem value="guesthouse" id="guesthouse" className="peer sr-only" />
-                                    <Label htmlFor="guesthouse" className="flex flex-col items-center justify-center p-4 rounded-lg border-2 border-foreground bg-muted/50 cursor-pointer h-24">
-                                        <BedDouble className="h-7 w-7 mb-1" />
-                                        <span className="text-sm font-medium">Guesthouse</span>
-                                    </Label>
-                                    <RadioGroupItem value="hotel" id="hotel" className="peer sr-only" />
-                                    <Label htmlFor="hotel" className="flex flex-col items-center justify-center p-4 rounded-lg border-2 border-gray-200 cursor-pointer peer-data-[state=checked]:border-foreground peer-data-[state=checked]:bg-muted/50 hover:bg-muted/50 transition-colors h-24">
-                                        <Hotel className="h-7 w-7 mb-1" />
-                                        <span className="text-sm font-medium">Hotel</span>
-                                    </Label>
-                                </RadioGroup>
-                            </div>
-                        </TabsContent>
-                    </Tabs>
+                <TabsContent value="display" className="p-6 space-y-8">
+                    <div>
+                        <h3 className="text-lg font-semibold mb-4">Display Settings</h3>
+                        <RadioGroup defaultValue="guesthouse" className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                            <RadioGroupItem value="house" id="house" className="peer sr-only" />
+                            <Label htmlFor="house" className="flex flex-col items-center justify-center p-4 rounded-lg border-2 border-gray-200 cursor-pointer peer-data-[state=checked]:border-foreground peer-data-[state=checked]:bg-muted/50 hover:bg-muted/50 transition-colors h-24">
+                                <Home className="h-7 w-7 mb-1" />
+                                <span className="text-sm font-medium">House</span>
+                            </Label>
+                            <RadioGroupItem value="apartment" id="apartment" className="peer sr-only" />
+                            <Label htmlFor="apartment" className="flex flex-col items-center justify-center p-4 rounded-lg border-2 border-gray-200 cursor-pointer peer-data-[state=checked]:border-foreground peer-data-[state=checked]:bg-muted/50 hover:bg-muted/50 transition-colors h-24">
+                                <Building className="h-7 w-7 mb-1" />
+                                <span className="text-sm font-medium">Apartment</span>
+                            </Label>
+                            <RadioGroupItem value="guesthouse" id="guesthouse" className="peer sr-only" />
+                            <Label htmlFor="guesthouse" className="flex flex-col items-center justify-center p-4 rounded-lg border-2 border-foreground bg-muted/50 cursor-pointer h-24">
+                                <BedDouble className="h-7 w-7 mb-1" />
+                                <span className="text-sm font-medium">Guesthouse</span>
+                            </Label>
+                            <RadioGroupItem value="hotel" id="hotel" className="peer sr-only" />
+                            <Label htmlFor="hotel" className="flex flex-col items-center justify-center p-4 rounded-lg border-2 border-gray-200 cursor-pointer peer-data-[state=checked]:border-foreground peer-data-[state=checked]:bg-muted/50 hover:bg-muted/50 transition-colors h-24">
+                                <Hotel className="h-7 w-7 mb-1" />
+                                <span className="text-sm font-medium">Hotel</span>
+                            </Label>
+                        </RadioGroup>
+                    </div>
                 </TabsContent>
                 <TabsContent value="preferences" className="p-6 space-y-8">
                     <div>
