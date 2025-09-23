@@ -46,7 +46,7 @@ export default function VouchersPage() {
             <p className="text-muted-foreground text-sm max-w-xl">
               Now, discount vouchers can be applied to all products in the cart at checkout. Lynk.id only allows the use of one voucher code per checkout. You can set the voucher to be valid only for certain products
             </p>
-            <Button variant="outline" className="w-full mt-6 text-green-600 border-green-600 hover:bg-green-50 hover:text-green-700">
+            <Button className="w-full mt-6 bg-black text-white hover:bg-gray-800">
                 Create New Voucher
             </Button>
           </CardContent>
