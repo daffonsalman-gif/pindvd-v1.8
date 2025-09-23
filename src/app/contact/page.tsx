@@ -1,5 +1,4 @@
 
-import { Menu } from 'lucide-react';
 import Image from 'next/image';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 
@@ -9,16 +8,6 @@ export default function ContactPage() {
     <div className="bg-muted/20 min-h-screen">
       <div className="grid md:grid-cols-2">
           <div className="p-4 sm:p-8 md:p-16">
-              <div className="flex items-center justify-between mb-16">
-                  <div className="flex items-center gap-2 text-sm font-medium">
-                      <Menu className="h-5 w-5" />
-                      <span>Menu</span>
-                  </div>
-                  <div className="text-sm font-bold tracking-wider uppercase">
-                      PINDVD
-                  </div>
-              </div>
-
               <h1 className="text-7xl md:text-8xl font-black uppercase tracking-tighter mb-12">
                   Contact
               </h1>
