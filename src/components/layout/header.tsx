@@ -134,7 +134,7 @@ export function Header() {
     <header
       className={headerClasses}
     >
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-2 sm:px-3 lg:px-4">
         <div className="flex items-center space-x-8">
           <Link href="/" className={brandClasses}>
             PINDVD
