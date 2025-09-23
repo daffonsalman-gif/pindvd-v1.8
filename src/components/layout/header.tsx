@@ -15,41 +15,14 @@ import {
     Search, 
     AppWindow, 
     Puzzle, 
-    Music,
-    Book,
-    Briefcase,
-    Calendar,
-    Users,
     MessageCircle,
-    ShoppingBag,
-    Link as LinkIcon,
-    FileText,
-    Percent,
-    Contact,
-    Sheet,
-    Library,
-    Music2,
-    Newspaper,
-    Map,
-    GalleryHorizontal,
-    Podcast,
-    Star,
-    Store,
-    ListMusic,
-    Tv,
-    Video,
-    Type,
-    Youtube,
-    Rss,
-    MoreHorizontal,
-    Heart,
-    Ticket,
     HelpCircle,
     Pin,
     Camera,
     Mail
 } from 'lucide-react';
 import { ScrollArea } from '@/components/ui/scroll-area';
+import Image from 'next/image';
 
 const navItems = [
   { name: 'Pricing', href: '/pricing' },
@@ -66,62 +39,16 @@ const exploreTabs = [
 ];
 
 const browseItems = [
-    { name: 'Amaze', description: 'Design and sell physical products', icon: ShoppingBag },
-    { name: 'Apple Music', description: 'Share ad-free music with your listeners', icon: Music },
-    { name: 'Audiomack', description: 'Add an Audiomack player to your Linktree', icon: Rss },
-    { name: 'Bandsintown', description: 'Drive ticket sales by listing your events', icon: Ticket },
-    { name: 'Bonfire', description: 'Display and sell your custom merch', icon: Briefcase },
-    { name: 'Bookings', description: 'Accept paid bookings on your Linktree', icon: Calendar },
-    { name: 'Books', description: 'Promote books on your Linktree', icon: Book },
-    { name: 'Calendly', description: 'Schedule bookings, right on your Linktree', icon: Calendar },
-    { name: 'Cameo', description: 'Make impossible fan connections possible', icon: Star },
-    { name: 'Clubhouse', description: 'Let your community in on the conversation', icon: MessageCircle },
-    { name: 'Community Channels', description: 'Offer access to Slack, Discord or WhatsApp', icon: Users },
-    { name: 'Community SMS', description: 'Build an SMS subscriber list', icon: MessageCircle },
-    { name: 'Contact Details', description: 'Easily share downloadable contact details', icon: Contact },
-    { name: 'Course', description: 'Build and sell an original online course', icon: Library },
-    { name: 'Digital Products', description: 'Upload files to sell on your Linktree', icon: ShoppingBag },
-    { name: 'Discount Code', description: 'Display a discount code', icon: Percent },
-    { name: 'Facebook', description: 'Add Facebook videos to your Linktree', icon: Video },
-    { name: 'FAQs', description: 'Share your frequently asked questions', icon: HelpCircle },
-    { name: 'Form', description: 'Collect visitor contact info and messages', icon: FileText },
-    { name: 'Gleam', description: 'Run campaigns to grow your audience', icon: Star },
-    { name: 'GoFundMe', description: 'Promote the causes you care about most', icon: Heart },
-    { name: 'Google Sheets', description: 'Sync audience data to your spreadsheet', icon: Sheet },
-    { name: 'Header', description: 'Organize your links and apps', icon: MoreHorizontal },
-    { name: 'Instagram', description: 'Display your posts and reels', icon: Rss },
-    { name: 'Kit', description: 'Sync your contact list seamlessly', icon: LinkIcon },
-    { name: 'Klaviyo', description: 'Sync your contact list seamlessly', icon: LinkIcon },
-    { name: 'Laylo', description: 'Drop music, merch & tickets direct-to-fan', icon: Music2 },
-    { name: 'Mailchimp', description: 'Sync your contact list seamlessly', icon: Mail },
-    { name: 'Maps', description: 'Display a map on your profile', icon: Map },
-    { name: 'Mobile App', description: 'Promote a mobile app & get more downloads', icon: AppWindow },
-    { name: 'Music', description: 'Share music and get more streams', icon: ListMusic },
-    { name: 'NFT Gallery', description: 'Showcase NFTs you own on your Linktree', icon: GalleryHorizontal },
-    { name: 'OpenSea', description: 'Showcase NFTs on your Linktree', icon: Store },
-    { name: 'PDF display', description: 'Upload a PDF to share with your visitors', icon: FileText },
-    { name: 'Pinterest', description: 'Showcase Pins, boards and more', icon: Pin },
-    { name: 'Podcasts', description: 'Get more podcast listeners and subscribers', icon: Podcast },
-    { name: 'Reddit', description: 'Showcase your Reddit profile', icon: Rss },
-    { name: 'Reviews', description: 'Showcase your Google reviews', icon: Star },
-    { name: 'Seated', description: 'Drive ticket sales by listing your events', icon: Ticket },
-    { name: 'SendOwl', description: 'Sell digital products on your Linktree', icon: ShoppingBag },
-    { name: 'Shopify', description: 'Display your products to boost sales', icon: Store },
-    { name: 'Snapchat', description: 'Promote your Public Profile', icon: Camera },
-    { name: 'SoundCloud', description: 'Get your music heard on SoundCloud', icon: Music },
-    { name: 'Spotify', description: 'Share your latest or favorite music', icon: ListMusic },
-    { name: 'Text', description: 'Display text and an optional button.', icon: Type },
-    { name: 'Threads', description: 'Display your latest Threads posts', icon: Newspaper },
-    { name: 'TikTok', description: 'Share your TikToks on your Linktree', icon: Rss },
-    { name: 'TikTok Video', description: 'Share a TikTok video on your Linktree', icon: Video },
-    { name: 'Tour and Events', description: 'Drive ticket sales by listing your events', icon: Ticket },
-    { name: 'Twitch', description: 'Get more stream viewers and engagement', icon: Tv },
-    { name: 'Typeform', description: 'Get answers with surveys, forms and more', icon: FileText },
-    { name: 'UMG Signup', description: 'UMG artist signup link', icon: Music2 },
-    { name: 'Video', description: 'Add videos right to your Linktree', icon: Video },
-    { name: 'Vimeo', description: 'Add Vimeo videos to your Linktree', icon: Video },
-    { name: 'X', description: 'Showcase your posts and X feed', icon: Rss },
-    { name: 'YouTube', description: 'Share YouTube videos on your Linktree', icon: Youtube },
+    { name: 'TikTok', description: 'One of the most popular social media platforms globally, with over 1 billion users.', icon: <Image src="https://upload.wikimedia.org/wikipedia/en/a/a9/TikTok_logo.svg" alt="TikTok" width={24} height={24} /> },
+    { name: 'Instagram', description: 'One of the most popular social media platforms, with over 1 billion users.', icon: <Image src="https://upload.wikimedia.org/wikipedia/commons/a/a5/Instagram_icon.png" alt="Instagram" width={24} height={24} /> },
+    { name: 'Snapchat', description: 'A visual platform that allows users to share photos and videos that disappear.', icon: <Image src="https://upload.wikimedia.org/wikipedia/en/c/c4/Snapchat_logo.svg" alt="Snapchat" width={24} height={24} /> },
+    { name: 'Facebook', description: "The world's largest social media platform, with over 2.8 billion active users.", icon: <Image src="https://upload.wikimedia.org/wikipedia/commons/c/cd/Facebook_logo_%28square%29.png" alt="Facebook" width={24} height={24} /> },
+    { name: 'LinkedIn', description: 'A social media platform for professionals, designed to connect and network.', icon: <Image src="https://upload.wikimedia.org/wikipedia/commons/c/ca/LinkedIn_logo_initials.png" alt="LinkedIn" width={24} height={24} /> },
+    { name: 'YouTube', description: 'A social media platform that allows users to upload, share, and interact with videos.', icon: <Image src="https://upload.wikimedia.org/wikipedia/commons/0/09/YouTube_full-color_icon_%282017%29.svg" alt="YouTube" width={24} height={24} /> },
+    { name: 'Reddit', description: 'A community-driven platform that allows users to share content and discuss topics.', icon: <Image src="https://upload.wikimedia.org/wikipedia/en/b/bd/Reddit_Logo_Icon.svg" alt="Reddit" width={24} height={24} /> },
+    { name: 'Telegram', description: 'A cross-platform messaging app that combines features from WhatsApp and more.', icon: <Image src="https://upload.wikimedia.org/wikipedia/commons/8/82/Telegram_logo.svg" alt="Telegram" width={24} height={24} /> },
+    { name: 'WeChat', description: 'A messaging app that combines social media, mobile payments, and mini-programs.', icon: <Image src="https://upload.wikimedia.org/wikipedia/commons/a/ae/WeChat_logo.svg" alt="WeChat" width={24} height={24} /> },
+    { name: 'WhatsApp', description: 'A free messaging app that allows users to send text and voice messages.', icon: <Image src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp" width={24} height={24} /> },
 ];
 
 
@@ -343,11 +270,10 @@ export function Header() {
                             <ScrollArea className="h-96">
                                 <div className="grid grid-cols-3 gap-4">
                                     {browseItems.map((item) => {
-                                        const Icon = item.icon;
                                         return (
                                             <div key={item.name} className="flex items-start p-2 rounded-lg cursor-pointer">
-                                                <div className={cn("p-2 rounded-lg mr-3", isScrolled ? 'bg-gray-800/50 text-gray-300' : 'bg-gray-100 text-gray-600')}>
-                                                    <Icon className="h-5 w-5" />
+                                                <div className={cn("p-2 rounded-lg mr-3 flex items-center justify-center h-10 w-10", isScrolled ? 'bg-gray-800/50 text-gray-300' : 'bg-gray-100 text-gray-600')}>
+                                                    {item.icon}
                                                 </div>
                                                 <div>
                                                     <p className={cn("font-semibold text-sm", isScrolled ? 'text-white' : 'text-black')}>{item.name}</p>
@@ -377,3 +303,5 @@ export function Header() {
     </header>
   );
 }
+
+    
