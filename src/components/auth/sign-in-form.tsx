@@ -3,11 +3,10 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
+import { useFormContext } from 'react-hook-form';
 import { useRouter } from 'next/navigation';
-import { useForm } from 'react-hook-form';
-import { zodResolver } from '@hookform/resolvers/zod';
-import { signInWithEmailAndPassword, signInWithPopup, GoogleAuthProvider } from 'firebase/auth';
-import { doc, setDoc, getDoc, serverTimestamp, updateDoc } from 'firebase/firestore';
+import { signInWithEmailAndPassword, signInWithPopup, GoogleAuthProvider, type User } from 'firebase/auth';
+import { doc, getDoc, serverTimestamp, setDoc } from 'firebase/firestore';
 import { z } from 'zod';
 
 import { Button } from '@/components/ui/button';
@@ -24,15 +23,16 @@ import {
 } from '@/components/ui/form';
 import { useToast } from '@/hooks/use-toast';
 import { auth, db } from '@/lib/firebase';
-import { signInSchema } from '@/lib/validation/auth';
+import { signInSchema, type SignUpSchema } from '@/lib/validation/auth';
 
 interface SignInFormProps {
   onSignUpClick: () => void;
+  onGoogleSignUp: (user: User) => void;
 }
 
 type SignInFormValues = z.infer<typeof signInSchema>;
 
-export function SignInForm({ onSignUpClick }: SignInFormProps) {
+export function SignInForm({ onSignUpClick, onGoogleSignUp }: SignInFormProps) {
   const router = useRouter();
   const { toast } = useToast();
   const [isLoading, setIsLoading] = useState(false);
@@ -77,38 +77,22 @@ export function SignInForm({ onSignUpClick }: SignInFormProps) {
       const userDoc = await getDoc(userDocRef);
 
       if (!userDoc.exists()) {
-        // New user, create Firestore document
-        const username = user.email?.split('@')[0] || `user${Date.now()}`;
-        await setDoc(userDocRef, {
-          email: user.email,
-          username: username,
-          name: user.displayName || 'New User',
-          photoURL: user.photoURL,
-          createdAt: serverTimestamp(),
-          lastLogin: serverTimestamp(),
-          darkMode: false,
-        });
-        toast({
-          title: "Welcome!",
-          description: "Your profile has been created.",
-        });
+        // This is a new user signing up with Google.
+        // Pass the user object to the parent to start the sign-up flow.
+        onGoogleSignUp(user);
       } else {
-        // Existing user, update last login
-        await updateDoc(userDocRef, {
-          lastLogin: serverTimestamp(),
-          photoURL: user.photoURL, // Update photoURL in case it changed
-        });
-         toast({
+        // This is a returning user.
+        await setDoc(userDocRef, { lastLogin: serverTimestamp() }, { merge: true });
+        toast({
           title: "Welcome Back!",
           description: "You have been signed in.",
         });
+        router.push('/dashboard');
       }
-      // onAuthStateChanged in authentication/page.tsx will handle the final redirect to dashboard
       
     } catch (error: any) {
-      // Don't show an error toast if the user simply closes the pop-up
       if (error.code === 'auth/popup-closed-by-user') {
-        setIsGoogleLoading(false);
+        // User closed the popup, do nothing.
         return;
       }
       

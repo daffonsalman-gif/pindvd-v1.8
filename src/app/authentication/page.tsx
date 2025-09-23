@@ -7,7 +7,7 @@ import { useRouter } from 'next/navigation';
 import { ArrowLeft } from 'lucide-react';
 import { useForm, FormProvider } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { createUserWithEmailAndPassword, onAuthStateChanged } from 'firebase/auth';
+import { type User, onAuthStateChanged } from 'firebase/auth';
 import { doc, setDoc, serverTimestamp } from 'firebase/firestore';
 
 import { PlaceHolderImages } from '@/lib/placeholder-images';
@@ -30,6 +30,7 @@ export default function AuthenticationPage() {
   const router = useRouter();
   const { toast } = useToast();
   const [loading, setLoading] = useState(true);
+  const [googleUser, setGoogleUser] = useState<User | null>(null);
 
   const methods = useForm<SignUpSchema>({
     resolver: zodResolver(signUpSchema),
@@ -45,10 +46,9 @@ export default function AuthenticationPage() {
     mode: 'onChange',
   });
   
-  // Handles user session management and redirects if user is already logged in
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, (user) => {
-      if (user) {
+      if (user && !isSignUp) { // Only redirect if not in the middle of a sign-up flow
         router.push('/dashboard');
       } else {
         setLoading(false);
@@ -56,9 +56,9 @@ export default function AuthenticationPage() {
     });
 
     return () => unsubscribe();
-  }, [router]);
+  }, [router, isSignUp]);
 
-  const { trigger } = methods;
+  const { trigger, setValue } = methods;
 
   const getImage = (id: string) => PlaceHolderImages.find((img) => img.id === id);
   const authImage = getImage('auth-image');
@@ -71,7 +71,7 @@ export default function AuthenticationPage() {
         fieldsToValidate = ['email'];
         break;
       case 2:
-        fieldsToValidate = ['password', 'confirmPassword'];
+        fieldsToValidate = ['password'];
         break;
       case 3:
         fieldsToValidate = ['username', 'name', 'phone'];
@@ -109,6 +109,7 @@ export default function AuthenticationPage() {
         handleAnimation(signUpStep - 1);
       } else {
         setIsSignUp(false);
+        setGoogleUser(null);
         setAnimationClass('animate-in fade-in');
       }
     } else {
@@ -122,17 +123,31 @@ export default function AuthenticationPage() {
     setAnimationClass('animate-in fade-in');
   };
 
+  const handleGoogleSignUp = (user: User) => {
+    setGoogleUser(user);
+    setValue('email', user.email || '');
+    setValue('name', user.displayName || '');
+    setIsSignUp(true);
+    // Skip email and password steps for Google users
+    setSignUpStep(3);
+    setAnimationClass('animate-in fade-in');
+  };
+
   const handleSignInClick = () => {
     setIsSignUp(false);
+    setGoogleUser(null);
     setAnimationClass('animate-in fade-in');
   };
 
   const handleFinishSignUp = async (data: SignUpSchema) => {
+    const user = auth.currentUser;
+    if (!user) {
+        toast({ title: "Error", description: "No authenticated user found. Please sign in again.", variant: "destructive"});
+        handleSignInClick();
+        return;
+    }
+
     try {
-      const userCredential = await createUserWithEmailAndPassword(auth, data.email, data.password);
-      // After successful creation, onAuthStateChanged will redirect.
-      // Now we need to also store the additional user data in Firestore
-      const user = userCredential.user;
       const userDocRef = doc(db, 'users', user.uid);
       await setDoc(userDocRef, {
         email: user.email,
@@ -149,9 +164,10 @@ export default function AuthenticationPage() {
         title: "Welcome!",
         description: "Your account has been successfully created.",
       });
+      router.push('/dashboard');
 
     } catch (error: any) {
-      console.error("Error signing up: ", error);
+      console.error("Error saving user data: ", error);
       toast({
         title: "Sign-up failed",
         description: error.message,
@@ -178,12 +194,17 @@ export default function AuthenticationPage() {
   }
 
   const renderActionButton = () => {
+    // For Google Sign-Up, the password step is skipped.
+    const isPasswordStep = signUpStep === 2 && !googleUser;
+
     if (signUpStep < 5) {
-      return (
-        <Button type="button" className="w-full" onClick={handleNextStep}>
-          Continue
-        </Button>
-      );
+      if (isPasswordStep || signUpStep !== 2) {
+        return (
+            <Button type="button" className="w-full" onClick={handleNextStep}>
+            Continue
+            </Button>
+        );
+      }
     }
     if (signUpStep === 5) {
       return (
@@ -216,14 +237,14 @@ export default function AuthenticationPage() {
         <div className="mx-auto grid w-[350px] gap-6">
           {!isSignUp ? (
             <div className={cn("transition-all duration-300", animationClass)}>
-              <SignInForm onSignUpClick={handleSignUpClick} />
+              <SignInForm onSignUpClick={handleSignUpClick} onGoogleSignUp={handleGoogleSignUp} />
             </div>
           ) : (
             <FormProvider {...methods}>
               <form onSubmit={methods.handleSubmit(handleFinishSignUp)} className="flex flex-col justify-center h-[550px]">
                 <div className="flex justify-center items-center space-x-2">
-                    <div className={`w-2 h-2 rounded-full ${signUpStep === 1 ? 'bg-foreground' : 'bg-muted'}`}></div>
-                    <div className={`w-2 h-2 rounded-full ${signUpStep === 2 ? 'bg-foreground' : 'bg-muted'}`}></div>
+                    <div className={`w-2 h-2 rounded-full ${signUpStep === 1 ? 'bg-foreground' : 'bg-muted'} ${googleUser ? 'hidden':''}`}></div>
+                    <div className={`w-2 h-2 rounded-full ${signUpStep === 2 ? 'bg-foreground' : 'bg-muted'} ${googleUser ? 'hidden':''}`}></div>
                     <div className={`w-2 h-2 rounded-full ${signUpStep === 3 ? 'bg-foreground' : 'bg-muted'}`}></div>
                     <div className={`w-2 h-2 rounded-full ${signUpStep === 4 ? 'bg-foreground' : 'bg-muted'}`}></div>
                     <div className={`w-2 h-2 rounded-full ${signUpStep === 5 ? 'bg-foreground' : 'bg-muted'}`}></div>
@@ -283,7 +304,3 @@ export default function AuthenticationPage() {
     </div>
   );
 }
-
-    
-
-    
