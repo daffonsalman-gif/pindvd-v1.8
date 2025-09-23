@@ -16,7 +16,7 @@ export function NotificationBar() {
       <span>
         Time to convert clicks into customers.{' '}
         <Link href="#" className="underline">
-          Linktree's new growth tools are here!
+          PINDVD's new growth tools are here!
         </Link>
       </span>
       <button
