@@ -72,7 +72,7 @@ export default function ContactPage() {
                     <Button variant="outline">look at google maps →</Button>
                 </div>
                 <Image 
-                    src="https://picsum.photos/seed/map/800/600" 
+                    src="https://picsum.photos/seed/map-location/800/600" 
                     alt="Map of the office location" 
                     width={800} 
                     height={600} 
