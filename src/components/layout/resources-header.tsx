@@ -17,8 +17,8 @@ export function ResourcesHeader() {
   const pathname = usePathname();
 
   return (
-    <header className="sticky top-16 z-40 w-full border-b bg-background">
-      <div className="container mx-auto flex h-14 max-w-7xl items-center justify-start px-4 sm:px-6 lg:px-8">
+    <header className="w-full border-b bg-background">
+      <div className="container mx-auto flex h-14 max-w-7xl items-center justify-center px-4 sm:px-6 lg:px-8">
         <nav>
           <ul className="flex items-center space-x-2">
             {navItems.map((item) => (
