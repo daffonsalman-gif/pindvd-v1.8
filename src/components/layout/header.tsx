@@ -10,7 +10,7 @@ import { doc, getDoc } from 'firebase/firestore';
 import { auth, db } from '@/lib/firebase';
 import { signOut } from 'firebase/auth';
 import { useRouter, usePathname } from 'next/navigation';
-import { ChevronDown } from 'lucide-react';
+import { ChevronDown, Lightbulb, User as UserIcon, BookOpen, Star, Code, LayoutTemplate, PenTool } from 'lucide-react';
 
 const navItems = [
   // Explore is now handled separately
@@ -21,12 +21,19 @@ const navItems = [
   { name: 'Contact', href: '/contact' },
 ];
 
-const exploreNavItems = [
-    { name: 'Creators', href: '/explore/creators' },
-    { name: 'Templates', href: '/explore/templates' },
-    { name: 'Apps', href: '/explore/apps' },
-    { name: 'Examples', href: '/explore/examples' },
+const exploreTabs = [
+    { name: 'Suggested', icon: Lightbulb },
+    { name: 'Creators', icon: UserIcon },
+    { name: 'Resources', icon: BookOpen },
+    { name: 'Examples', icon: Star },
 ];
+
+const suggestedItems = [
+    { name: 'Creator Profiles', description: 'Discover top creators', icon: UserIcon, href: '/explore/creators' },
+    { name: 'App Integrations', description: 'Browse apps and integrations', icon: Code, href: '/explore/apps' },
+    { name: 'Page Templates', description: 'Get started with templates', icon: LayoutTemplate, href: '/explore/templates' },
+    { name: 'Design Inspiration', description: 'See what others are making', icon: PenTool, href: '/explore/examples' },
+]
 
 export function Header() {
   const [isHidden, setIsHidden] = useState(false);
@@ -36,6 +43,7 @@ export function Header() {
   const [username, setUsername] = useState('');
   const [mounted, setMounted] = useState(false);
   const [isExploreMenuOpen, setIsExploreMenuOpen] = useState(false);
+  const [activeExploreTab, setActiveExploreTab] = useState('Suggested');
   const router = useRouter();
   const pathname = usePathname();
   const headerRef = useRef<HTMLElement>(null);
@@ -218,15 +226,61 @@ export function Header() {
             isExploreMenuOpen ? 'max-h-96 opacity-100' : 'max-h-0 opacity-0'
           )}>
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8">
-            <div className="grid grid-cols-4 gap-8">
-                {exploreNavItems.map(item => (
-                    <Link key={item.name} href={item.href} className={cn('block p-4 rounded-lg transition-colors', isScrolled ? 'hover:bg-gray-800' : 'hover:bg-gray-100')}>
-                        <h3 className={cn('font-semibold', isScrolled ? 'text-white' : 'text-black')}>{item.name}</h3>
-                    </Link>
-                ))}
-            </div>
+             <div className="flex">
+                <aside className="w-1/4 pr-8">
+                    <nav className="flex flex-col space-y-1">
+                        {exploreTabs.map((tab) => (
+                            <Button
+                                key={tab.name}
+                                variant="ghost"
+                                className={cn(
+                                    "w-full justify-start items-center text-base",
+                                    activeExploreTab === tab.name ? (isScrolled ? 'bg-gray-800 text-white' : 'bg-gray-100 text-black font-semibold') : (isScrolled ? 'text-gray-400 hover:bg-gray-800 hover:text-white' : 'text-gray-500 hover:bg-gray-100'),
+                                    isScrolled ? '' : ''
+                                )}
+                                onClick={() => setActiveExploreTab(tab.name)}
+                            >
+                                <tab.icon className="h-5 w-5 mr-3" />
+                                <span>{tab.name}</span>
+                            </Button>
+                        ))}
+                    </nav>
+                </aside>
+                <main className="w-3/4 pl-8 border-l">
+                     {activeExploreTab === 'Suggested' && (
+                        <div>
+                            <h3 className={cn("text-lg font-semibold mb-4", isScrolled ? 'text-white' : 'text-black')}>Most Used</h3>
+                            <div className="grid grid-cols-2 gap-4">
+                                {suggestedItems.map((item) => {
+                                    const Icon = item.icon;
+                                    return (
+                                        <Link href={item.href} key={item.name}>
+                                            <div className={cn("flex items-center p-4 rounded-lg cursor-pointer transition-colors", isScrolled ? 'bg-gray-900/50 hover:bg-gray-800' : 'bg-gray-50 hover:bg-gray-100')}>
+                                                <div className={cn("p-2 rounded-lg mr-4", isScrolled ? 'bg-green-900/50 text-green-400' : 'bg-green-100 text-green-600')}>
+                                                    <Icon className="h-6 w-6" />
+                                                </div>
+                                                <div>
+                                                    <p className={cn("font-semibold", isScrolled ? 'text-white' : 'text-black')}>{item.name}</p>
+                                                    <p className={cn("text-sm", isScrolled ? 'text-gray-400' : 'text-muted-foreground')}>{item.description}</p>
+                                                </div>
+                                            </div>
+                                        </Link>
+                                    )
+                                })}
+                            </div>
+                        </div>
+                    )}
+                    {activeExploreTab !== 'Suggested' && (
+                        <div className={cn("flex items-center justify-center h-full", isScrolled ? 'text-gray-400' : 'text-muted-foreground')}>
+                            <p>Content for {activeExploreTab}</p>
+                        </div>
+                    )}
+                </main>
+             </div>
           </div>
         </div>
     </header>
   );
 }
+
+    
