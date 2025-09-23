@@ -37,32 +37,6 @@ const templates = [
   { name: 'Tropics', id: 'tropics', pro: true },
 ];
 
-const fonts = [
-  { name: 'Helvetica', style: { fontFamily: 'Helvetica, sans-serif' } },
-  { name: 'Lato', style: { fontFamily: 'Lato, sans-serif' } },
-  { name: 'Letter Gothic Std', style: { fontFamily: 'monospace' } },
-  { name: 'Raleway', style: { fontFamily: 'Raleway, sans-serif' } },
-  { name: 'Montserrat', style: { fontFamily: 'Montserrat, sans-serif' } },
-  { name: 'Roboto', style: { fontFamily: 'Roboto, sans-serif' } },
-  { name: 'Poppins', style: { fontFamily: 'Poppins, sans-serif' } },
-  { name: 'Playfair', style: { fontFamily: 'Playfair Display, serif' } },
-  { name: 'Bodoni MT', style: { fontFamily: 'Bodoni MT, serif' } },
-  { name: 'Ogg', style: { fontFamily: 'Ogg, serif', fontStyle: 'italic' } },
-  { name: 'Argentinian', style: { fontFamily: 'cursive' } },
-  { name: 'Bodo', style: { fontFamily: 'Bodoni Moda, serif' } },
-  { name: 'DMT', style: { fontFamily: 'DM Serif Display, serif' } },
-  { name: 'Aesthetic', style: { fontFamily: 'cursive', fontWeight: 'bold' } },
-  { name: 'Ball', style: { fontFamily: 'serif' } },
-  {
-    name: 'CARTOON!',
-    style: {
-      fontFamily: 'Comic Sans MS, cursive',
-      fontWeight: 'bold',
-      textShadow: '2px 2px 0px #000',
-    },
-  },
-];
-
 export default function AppearancePage() {
   const socialLinks = [
     'Telegram',
@@ -353,22 +327,6 @@ export default function AppearancePage() {
               ></div>
               <Input id="bgColor" value="#459a86" readOnly />
             </div>
-          </div>
-        </Card>
-
-        <Card className="p-6">
-          <h3 className="font-medium text-lg mb-4">Fonts</h3>
-          <div className="grid grid-cols-4 gap-x-4 gap-y-8">
-            {fonts.map((font) => (
-              <div key={font.name} className="text-center">
-                <div className="text-4xl" style={font.style}>
-                  Aa
-                </div>
-                <p className="text-xs mt-2 text-muted-foreground">
-                  {font.name}
-                </p>
-              </div>
-            ))}
           </div>
         </Card>
 
