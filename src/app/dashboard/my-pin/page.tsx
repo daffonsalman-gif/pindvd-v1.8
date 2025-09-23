@@ -54,6 +54,7 @@ import {
 import { PhonePreview } from '@/components/dashboard/phone-preview';
 import { Skeleton } from '@/components/ui/skeleton';
 import { CreatePageDialog } from '@/components/dashboard/create-page-dialog';
+import { ManagePagesDialog } from '@/components/dashboard/manage-pages-dialog';
 import { AddBlockSheet } from '@/components/dashboard/add-block-sheet';
 import { useToast } from '@/hooks/use-toast';
 import * as Subclasses from '@/lib/models/subclass';
@@ -114,6 +115,7 @@ export default function MyPinPage() {
   const [loadingBlocks, setLoadingBlocks] = useState(false);
   const [isCreatePageOpen, setCreatePageOpen] = useState(false);
   const [isAddBlockSheetOpen, setAddBlockSheetOpen] = useState(false);
+  const [isManagePagesOpen, setManagePagesOpen] = useState(false);
   const { toast } = useToast();
 
   const sensors = useSensors(
@@ -323,6 +325,21 @@ export default function MyPinPage() {
         fetchPages(user);
     }
   };
+
+  const handlePageUpdated = () => {
+    if (user) {
+        fetchPages(user);
+    }
+  };
+
+  const handlePageDeleted = (deletedPageId: string) => {
+    if (user) {
+        fetchPages(user);
+        if (selectedPage === deletedPageId) {
+            setSelectedPage(null);
+        }
+    }
+  };
   
   const getBlockStyling = (blockType: string) => {
     switch (blockType) {
@@ -394,7 +411,7 @@ export default function MyPinPage() {
                   <Plus className="mr-2 h-4 w-4" />
                   Page
                 </Button>
-                <Button variant="ghost" size="icon">
+                <Button variant="ghost" size="icon" onClick={() => setManagePagesOpen(true)}>
                   <Settings className="h-5 w-5" />
                 </Button>
               </div>
@@ -657,6 +674,16 @@ export default function MyPinPage() {
           setIsOpen={setCreatePageOpen}
           userId={user.uid}
           onPageCreated={handlePageCreated}
+        />
+      )}
+      {user && (
+        <ManagePagesDialog
+            isOpen={isManagePagesOpen}
+            setIsOpen={setManagePagesOpen}
+            userId={user.uid}
+            pages={pages}
+            onPageUpdated={handlePageUpdated}
+            onPageDeleted={handlePageDeleted}
         />
       )}
       <AddBlockSheet 
