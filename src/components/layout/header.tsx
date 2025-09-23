@@ -89,11 +89,11 @@ export function Header() {
   };
 
   const headerClasses = cn(
-    'sticky top-0 z-50 w-full border-b transition-colors duration-300',
-    isHidden && '-translate-y-full',
+    'sticky top-0 z-50 w-full border-b transition-all duration-300',
+    isHidden ? '-translate-y-full' : 'translate-y-0',
     isScrolled ? 'bg-[#000000] border-gray-800' : 'bg-background border-border'
   );
-
+  
   const textClasses = cn(
     "transition-colors",
     isScrolled ? 'text-gray-300 hover:text-white' : 'text-muted-foreground hover:text-foreground'
@@ -172,7 +172,7 @@ export function Header() {
                 <Button variant="outline" className="bg-white text-black hover:bg-gray-200">Log In</Button>
               </Link>
               <Link href="/authentication">
-                <Button className="btn-gradient">Sign Up</Button>
+                <Button className="btn-gradient">Start Free Trial</Button>
               </Link>
             </>
           )}
