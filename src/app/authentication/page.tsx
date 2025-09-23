@@ -29,7 +29,6 @@ export default function AuthenticationPage() {
   const [animationClass, setAnimationClass] = useState('animate-in fade-in');
   const router = useRouter();
   const { toast } = useToast();
-  const [isProcessingRedirect, setIsProcessingRedirect] = useState(true);
   
   const methods = useForm<SignUpSchema>({
     resolver: zodResolver(signUpSchema),
@@ -49,9 +48,10 @@ export default function AuthenticationPage() {
     // If a user is already logged in, redirect them to the dashboard.
     if (auth.currentUser) {
       router.push('/dashboard');
-      return; 
     }
+  }, [router]);
 
+  useEffect(() => {
     // This effect handles the result of a Google Sign-In redirect.
     const handleRedirect = async () => {
       try {
@@ -89,9 +89,6 @@ export default function AuthenticationPage() {
           }
           // Redirect to the dashboard after handling the user data.
           router.push('/dashboard');
-        } else {
-            // If there's no redirect result, stop the processing indicator.
-            setIsProcessingRedirect(false);
         }
       } catch (error: any) {
         console.error("Error processing redirect result: ", error);
@@ -100,8 +97,6 @@ export default function AuthenticationPage() {
           description: error.message || 'Could not complete sign-in with Google.',
           variant: 'destructive',
         });
-        // Stop the processing indicator even if there's an error.
-        setIsProcessingRedirect(false);
       }
     };
     
@@ -240,13 +235,16 @@ export default function AuthenticationPage() {
     return null;
   }
 
-  if (isProcessingRedirect) {
+  // If a user is logged in, this will be handled by the useEffect above.
+  // We can render the page content immediately.
+  if (auth.currentUser) {
     return (
       <div className="flex items-center justify-center min-h-screen">
-        <p>Processing sign-in...</p>
+        <p>Redirecting to dashboard...</p>
       </div>
     );
   }
+
 
   return (
     <div className="w-full lg:grid lg:min-h-screen lg:grid-cols-2 xl:min-h-screen">
@@ -327,3 +325,5 @@ export default function AuthenticationPage() {
     </div>
   );
 }
+
+    
