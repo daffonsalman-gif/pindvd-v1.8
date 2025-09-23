@@ -340,26 +340,25 @@ export default function SettingsPage() {
                                 </div>
                             </div>
                         )}
-                        <div className="space-y-6 pt-8">
-                            <div className="flex items-center justify-between">
-                                <div>
-                                    <Label htmlFor="instant-book" className="font-semibold text-base">Instant Book</Label>
-                                    <p className="text-sm text-muted-foreground">Listings you can book without waiting for host approval</p>
-                                </div>
-                                <Switch id="instant-book" />
-                            </div>
-                            <div className="flex items-center justify-between">
-                                <div>
-                                    <Label htmlFor="self-checkin" className="font-semibold text-base">Self Check-in</Label>
-                                    <p className="text-sm text-muted-foreground">Easy access to the property when you arrive</p>
-                                </div>
-                                <Switch id="self-checkin" defaultChecked />
-                            </div>
-                        </div>
                     </div>
                 </TabsContent>
                 <TabsContent value="preferences" className="p-6 space-y-8">
-                     <p className="text-muted-foreground">Preferences settings will go here.</p>
+                     <div className="space-y-6">
+                        <div className="flex items-center justify-between">
+                            <div>
+                                <Label htmlFor="instant-book" className="font-semibold text-base">Instant Book</Label>
+                                <p className="text-sm text-muted-foreground">Listings you can book without waiting for host approval</p>
+                            </div>
+                            <Switch id="instant-book" />
+                        </div>
+                        <div className="flex items-center justify-between">
+                            <div>
+                                <Label htmlFor="self-checkin" className="font-semibold text-base">Self Check-in</Label>
+                                <p className="text-sm text-muted-foreground">Easy access to the property when you arrive</p>
+                            </div>
+                            <Switch id="self-checkin" defaultChecked />
+                        </div>
+                    </div>
                 </TabsContent>
                 <TabsContent value="other" className="p-6">
                     <p className="text-muted-foreground">Other settings will go here.</p>
@@ -373,5 +372,6 @@ export default function SettingsPage() {
         </footer>
     </div>
   );
+}
 
     
