@@ -2,6 +2,7 @@
 
 'use client';
 
+import * as React from 'react';
 import { useEffect, useState, useCallback } from 'react';
 import { onAuthStateChanged, type User } from 'firebase/auth';
 import { collection, getDocs, type DocumentData, doc, updateDoc, addDoc, query, orderBy, getDoc, deleteDoc, writeBatch } from 'firebase/firestore';
@@ -77,7 +78,7 @@ const debounce = <F extends (...args: any[]) => any>(func: F, delay: number) => 
   };
 };
 
-function SortableItem({ id, children, handleProps }: { id: string, children: React.ReactNode, handleProps: any }) {
+function SortableItem({ id, children }: { id: string, children: React.ReactNode }) {
     const {
         attributes,
         listeners,
@@ -90,16 +91,15 @@ function SortableItem({ id, children, handleProps }: { id: string, children: Rea
         transform: CSS.Transform.toString(transform),
         transition,
     };
-
-    const combinedHandleProps = {
+    
+    const handleProps = {
       ...attributes,
       ...listeners,
-      ...handleProps,
     };
 
     return (
         <div ref={setNodeRef} style={style}>
-            {React.cloneElement(children as React.ReactElement, { handleProps: combinedHandleProps })}
+            {React.cloneElement(children as React.ReactElement, { handleProps: handleProps })}
         </div>
     );
 }
@@ -327,11 +327,11 @@ export default function MyPinPage() {
   
   const getBlockStyling = (blockType: string) => {
     switch (blockType) {
-        case 'text': return { icon: <Type className="h-5 w-5 text-blue-500" />, iconBg: 'bg-blue-100', glow: 'shadow-[0_0_8px_rgba(59,130,246,0.2)]' };
-        case 'link': return { icon: <LinkIcon className="h-5 w-5 text-green-500" />, iconBg: 'bg-green-100', glow: 'shadow-[0_0_8px_rgba(34,197,94,0.2)]' };
-        case 'socialConnect': return { icon: <Heart className="h-5 w-5 text-pink-500" />, iconBg: 'bg-pink-100', glow: 'shadow-[0_0_8px_rgba(236,72,153,0.2)]' };
-        case 'video': return { icon: <PlaySquare className="h-5 w-5 text-red-500" />, iconBg: 'bg-red-100', glow: 'shadow-[0_0_8px_rgba(239,68,68,0.2)]' };
-        case 'image': return { icon: <ImageIcon className="h-5 w-5 text-yellow-500" />, iconBg: 'bg-yellow-100', glow: 'shadow-[0_0_8px_rgba(234,179,8,0.2)]' };
+        case 'text': return { icon: <Type className="h-5 w-5 text-blue-500" />, iconBg: 'bg-blue-100', glow: 'shadow-[0_0_15px_rgba(59,130,246,0.3)]' };
+        case 'link': return { icon: <LinkIcon className="h-5 w-5 text-green-500" />, iconBg: 'bg-green-100', glow: 'shadow-[0_0_15px_rgba(34,197,94,0.3)]' };
+        case 'socialConnect': return { icon: <Heart className="h-5 w-5 text-pink-500" />, iconBg: 'bg-pink-100', glow: 'shadow-[0_0_15px_rgba(236,72,153,0.3)]' };
+        case 'video': return { icon: <PlaySquare className="h-5 w-5 text-red-500" />, iconBg: 'bg-red-100', glow: 'shadow-[0_0_15px_rgba(239,68,68,0.3)]' };
+        case 'image': return { icon: <ImageIcon className="h-5 w-5 text-yellow-500" />, iconBg: 'bg-yellow-100', glow: 'shadow-[0_0_15px_rgba(234,179,8,0.3)]' };
         default: return { icon: <Type className="h-5 w-5 text-gray-500" />, iconBg: 'bg-gray-100', glow: 'shadow-sm' };
     }
   }
@@ -444,7 +444,7 @@ export default function MyPinPage() {
                             const { icon, iconBg, glow } = getBlockStyling(block.type);
                             const blockIcon = block.type === 'image' ? <ImageIcon className="h-5 w-5 text-yellow-500" /> : icon;
                             return (
-                                <SortableItem key={block.id} id={block.id} handleProps={undefined}>
+                                <SortableItem key={block.id} id={block.id}>
                                     <Collapsible asChild>
                                         <Card className={cn("border rounded-xl transition-shadow", glow)}>
                                         <div className="flex items-center p-3 gap-3">
