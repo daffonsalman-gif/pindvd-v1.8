@@ -6,7 +6,7 @@ import { Label } from '@/components/ui/label';
 import { Switch } from '@/components/ui/switch';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { cn } from '@/lib/utils';
-import { X, SlidersHorizontal, Cog, Palette, Type, LayoutGrid, Sun, Moon, FontSize } from 'lucide-react';
+import { X, SlidersHorizontal, Cog, Palette, Type, LayoutGrid, Sun, Moon } from 'lucide-react';
 import React, { useState } from 'react';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { Slider } from '@/components/ui/slider';
@@ -109,21 +109,21 @@ export default function SettingsPage() {
                                     <div>
                                         <RadioGroupItem value="small" id="small" className="peer sr-only" />
                                         <Label htmlFor="small" className="flex flex-col items-center justify-center rounded-md border-2 border-muted bg-popover p-4 hover:bg-accent hover:text-accent-foreground peer-data-[state=checked]:border-primary [&:has([data-state=checked])]:border-primary cursor-pointer">
-                                            <FontSize className="h-6 w-6 mb-2" />
+                                            <Type className="h-6 w-6 mb-2" />
                                             <span className="font-semibold">Small</span>
                                         </Label>
                                     </div>
                                     <div>
                                         <RadioGroupItem value="medium" id="medium" className="peer sr-only" />
                                         <Label htmlFor="medium" className="flex flex-col items-center justify-center rounded-md border-2 border-muted bg-popover p-4 hover:bg-accent hover:text-accent-foreground peer-data-[state=checked]:border-primary [&:has([data-state=checked])]:border-primary cursor-pointer">
-                                            <FontSize className="h-8 w-8 mb-2" />
+                                            <Type className="h-8 w-8 mb-2" />
                                             <span className="font-semibold">Medium</span>
                                         </Label>
                                     </div>
                                     <div>
                                         <RadioGroupItem value="large" id="large" className="peer sr-only" />
                                         <Label htmlFor="large" className="flex flex-col items-center justify-center rounded-md border-2 border-muted bg-popover p-4 hover:bg-accent hover:text-accent-foreground peer-data-[state=checked]:border-primary [&:has([data-state=checked])]:border-primary cursor-pointer">
-                                            <FontSize className="h-10 w-10 mb-2" />
+                                            <Type className="h-10 w-10 mb-2" />
                                             <span className="font-semibold">Large</span>
                                         </Label>
                                     </div>
