@@ -467,11 +467,6 @@ export default function SettingsPage() {
                 </TabsContent>
             </Tabs>
         </main>
-
-        <footer className="sticky bottom-0 z-10 flex items-center justify-between border-t bg-background p-4 sm:p-6">
-            <Button variant="link" className="p-0 text-foreground font-semibold underline">Clear all</Button>
-            <Button className="bg-foreground text-background hover:bg-foreground/90">Show 165 homes</Button>
-        </footer>
     </div>
   );
 }
