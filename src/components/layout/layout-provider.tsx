@@ -20,12 +20,14 @@ export function LayoutProvider({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const showHeaderFooter = !pathname.startsWith('/authentication') && !pathname.startsWith('/dashboard');
   const isContactPage = pathname === '/contact';
+  const isResourcesPage = pathname.startsWith('/resources');
+
 
   return (
     <>
       {showHeaderFooter && (
         <>
-          <NotificationBar />
+          {!isResourcesPage && <NotificationBar />}
           <Header />
         </>
       )}

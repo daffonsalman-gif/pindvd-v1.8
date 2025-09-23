@@ -9,12 +9,13 @@ import { onAuthStateChanged, type User } from 'firebase/auth';
 import { doc, getDoc } from 'firebase/firestore';
 import { auth, db } from '@/lib/firebase';
 import { signOut } from 'firebase/auth';
-import { useRouter } from 'next/navigation';
+import { useRouter, usePathname } from 'next/navigation';
 
 const navItems = [
   { name: 'Explore', href: '/explore' },
-  { name: 'Service', href: '/service' },
   { name: 'Pricing', href: '/pricing' },
+  { name: 'Service', href: '/service' },
+  { name: 'Resources', href: '/resources' },
   { name: 'FAQ', href: '/faq' },
   { name: 'Contact', href: '/contact' },
 ];
@@ -27,10 +28,13 @@ export function Header() {
   const [username, setUsername] = useState('');
   const [mounted, setMounted] = useState(false);
   const router = useRouter();
+  const pathname = usePathname();
 
   useEffect(() => {
     setMounted(true);
   }, []);
+
+  const isResourcesPage = pathname.startsWith('/resources');
 
   useEffect(() => {
     if (!mounted) return;
@@ -91,32 +95,32 @@ export function Header() {
   const headerClasses = cn(
     'sticky top-0 z-50 w-full border-b transition-all duration-300',
     isHidden ? '-translate-y-full' : 'translate-y-0',
-    isScrolled ? 'bg-[#000000] border-gray-800' : 'bg-background border-border'
+    isScrolled || isResourcesPage ? 'bg-background border-border' : 'bg-transparent border-transparent'
   );
   
   const textClasses = cn(
     "transition-colors",
-    isScrolled ? 'text-gray-300 hover:text-white' : 'text-muted-foreground hover:text-foreground'
+    isScrolled || isResourcesPage ? 'text-muted-foreground hover:text-foreground' : 'text-muted-foreground hover:text-foreground'
   );
   
   const brandClasses = cn(
       "text-2xl font-bold transition-colors",
-      isScrolled ? 'text-white' : 'text-foreground'
+      isScrolled || isResourcesPage ? 'text-foreground' : 'text-foreground'
   );
 
   const navLinkInnerClasses = cn(
     "nav-link-inner",
-    isScrolled ? '[&::after]:bg-white' : '[&::after]:bg-primary'
+    isScrolled || isResourcesPage ? '[&::after]:bg-primary' : '[&::after]:bg-primary'
   );
 
   const ghostButtonClasses = cn(
     'transition-colors',
-    isScrolled ? 'text-white hover:bg-white/10 hover:text-white' : 'text-foreground hover:bg-black/5'
+    isScrolled || isResourcesPage ? 'text-foreground hover:bg-black/5' : 'text-foreground hover:bg-black/5'
   );
   
   const welcomeTextClasses = cn(
     "hidden sm:inline-block text-sm font-medium transition-colors",
-    isScrolled ? 'text-gray-300' : 'text-foreground'
+    isScrolled || isResourcesPage ? 'text-foreground' : 'text-foreground'
   );
 
 
