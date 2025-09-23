@@ -2,7 +2,7 @@
 import Image from 'next/image';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { Button } from '@/components/ui/button';
-import { Briefcase, CreditCard, CalendarDays } from 'lucide-react';
+import { Briefcase, CreditCard, CalendarDays, GraduationCap } from 'lucide-react';
 import { Card } from '@/components/ui/card';
 import Link from 'next/link';
 
@@ -50,6 +50,17 @@ const howItWorksSteps = [
                 icon: <Briefcase className="h-8 w-8 text-red-500" />,
                 title: 'Complete an Adobe Commissioned Project',
                 description: "Get experience working on a real freelance project for Adobe. You'll get mentorship and support along the way to help you succeed and grow professionally."
+            }
+        ]
+    },
+    {
+        number: 3,
+        title: 'Unlock the Creative Apprenticeship',
+        items: [
+            {
+                icon: <GraduationCap className="h-8 w-8 text-red-500" />,
+                title: 'Apply to open positions right here',
+                description: "The Adobe Creative Apprenticeship program places aspiring designers in top creative workplaces to get real-world experience and launch their careers. Once you're eligible, you'll be able to view open positions on this page."
             }
         ]
     }
