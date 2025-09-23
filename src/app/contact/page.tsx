@@ -12,15 +12,15 @@ export default function ContactPage() {
     <div className="bg-muted/20 min-h-screen">
       <div className="grid md:grid-cols-2">
           <div className="p-4 sm:p-8 md:p-16">
-              <h1 className="text-7xl md:text-8xl font-black uppercase tracking-tighter mb-12">
+              <h1 className="font-headline text-7xl md:text-8xl font-black uppercase tracking-tighter mb-12">
                   Contact
               </h1>
 
-              <p className="text-xl md:text-2xl text-muted-foreground max-w-sm">
+              <p className="font-body text-xl md:text-2xl text-muted-foreground max-w-sm">
                   For any enquiries, or just to say hello, get in touch and contact us.
               </p>
 
-              <div className="mt-24 grid grid-cols-1 sm:grid-cols-2 gap-12 text-sm">
+              <div className="mt-24 grid grid-cols-1 sm:grid-cols-2 gap-12 text-sm font-body">
                   <div>
                       <h3 className="font-bold mb-2">New projects</h3>
                       <p>Katarine Goldstein</p>
@@ -65,7 +65,7 @@ export default function ContactPage() {
              )}
           </div>
       </div>
-      <div className="bg-white py-16 px-4 sm:px-6 lg:px-8">
+      <div className="bg-white py-16 px-4 sm:px-6 lg:px-8 font-body">
         <div className="max-w-7xl mx-auto grid md:grid-cols-2 gap-16 items-start">
             <div className="relative">
                 <div className="absolute top-4 right-4">
@@ -80,16 +80,16 @@ export default function ContactPage() {
                     data-ai-hint="city map"
                 />
                 <div className="absolute inset-0 flex flex-col justify-center p-8">
-                    <h2 className="text-6xl font-bold text-black mb-8">Contact us</h2>
+                    <h2 className="text-5xl font-bold text-black mb-8">Contact us</h2>
                     <div className="grid grid-cols-2 gap-8 text-black">
                         <div>
-                            <h3 className="font-bold uppercase text-sm mb-2">Our Adres</h3>
+                            <h3 className="font-bold uppercase text-xs tracking-wider mb-2">Our Adres</h3>
                             <p>123456 Moscow</p>
                             <p>Lane Dyuzheva</p>
                             <p>building 47 office 202</p>
                         </div>
                         <div>
-                            <h3 className="font-bold uppercase text-sm mb-2">Our Contacts</h3>
+                            <h3 className="font-bold uppercase text-xs tracking-wider mb-2">Our Contacts</h3>
                             <a href="mailto:hello@name.com" className="block hover:underline">hello@name.com</a>
                             <a href="tel:+79008007060" className="block hover:underline">+7 900 800 70 60</a>
                         </div>
