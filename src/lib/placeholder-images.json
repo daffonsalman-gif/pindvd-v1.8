@@ -1,113 +1,118 @@
-
 {
   "placeholderImages": [
     {
       "id": "creator-dearaya",
       "description": "Profile picture of dearaya",
-      "imageUrl": "https://picsum.photos/seed/user1/200/200",
+      "imageUrl": "https://images.unsplash.com/photo-1598625873873-52f9aefd7d9d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHx3b21hbiUyMHNtaWxpbmd8ZW58MHx8fHwxNzU4NTUwODkzfDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "woman smiling"
     },
     {
       "id": "creator-faranov",
       "description": "Profile picture of faranov",
-      "imageUrl": "https://picsum.photos/seed/user2/200/200",
+      "imageUrl": "https://images.unsplash.com/photo-1621873982312-1f83e89a2f21?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxtYW4lMjBnbGFzc2VzfGVufDB8fHx8MTc1ODU4NDkzN3ww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "man glasses"
     },
     {
       "id": "creator-wiraz",
       "description": "Profile picture of wiraz",
-      "imageUrl": "https://picsum.photos/seed/user3/200/200",
+      "imageUrl": "https://images.unsplash.com/photo-1464746133101-a2c3f88e0dd9?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxtYW4lMjBuYXR1cmV8ZW58MHx8fHwxNzU4NjM0MDc2fDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "man nature"
     },
     {
       "id": "creator-sinta",
       "description": "Profile picture of sinta",
-      "imageUrl": "https://picsum.photos/seed/user4/200/200",
+      "imageUrl": "https://images.unsplash.com/photo-1672249720268-095a577bab89?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHx3b21hbiUyMHRlY2hub2xvZ3l8ZW58MHx8fHwxNzU4NTkwMDQ0fDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "woman technology"
     },
     {
       "id": "auth-image",
       "description": "Woman smiling at a laptop",
-      "imageUrl": "https://picsum.photos/seed/auth-woman/600/400",
+      "imageUrl": "https://images.unsplash.com/photo-1600275668999-f423597ec2a8?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHx3b21hbiUyMGxhcHRvcHxlbnwwfHx8fDE3NTg2MzQwNzZ8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "woman laptop"
     },
     {
       "id": "auth-ui-screenshot",
       "description": "Screenshot of a user interface",
-      "imageUrl": "https://picsum.photos/seed/auth-ui/600/400",
+      "imageUrl": "https://images.unsplash.com/photo-1587440871875-191322ee64b0?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHx1aSUyMGRlc2lnbnxlbnwwfHx8fDE3NTg2MDI2MjR8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "ui design"
     },
     {
       "id": "influencer-clippers",
       "description": "LA Clippers logo",
-      "imageUrl": "https://picsum.photos/seed/clippers/200/200",
+      "imageUrl": "https://images.unsplash.com/photo-1699901232384-f1646fb2a8da?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxiYXNrZXRiYWxsJTIwbG9nb3xlbnwwfHx8fDE3NTg2MzQwNzZ8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "basketball logo"
     },
     {
       "id": "influencer-selena",
       "description": "Portrait of Selena Gomez",
-      "imageUrl": "https://picsum.photos/seed/selena/200/200",
+      "imageUrl": "https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHx3b21hbiUyMHBvcnRyYWl0fGVufDB8fHx8MTc1ODU1NDA2MXww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "woman portrait"
     },
     {
       "id": "influencer-makeup",
       "description": "Woman with artistic blue makeup",
-      "imageUrl": "https://picsum.photos/seed/makeup/200/200",
+      "imageUrl": "https://images.unsplash.com/photo-1522108098940-de49801b5b40?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHx3b21hbiUyMG1ha2V1cHxlbnwwfHx8fDE3NTg2MTY1Mjh8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "woman makeup"
     },
     {
       "id": "influencer-hbo",
       "description": "HBO logo",
-      "imageUrl": "https://picsum.photos/seed/hbo/200/200",
+      "imageUrl": "https://images.unsplash.com/photo-1637489981573-e45e9297cb21?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxoYm8lMjBsb2dvfGVufDB8fHx8MTc1ODYzNDA3Nnww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "hbo logo"
     },
     {
       "id": "influencer-comedy-central",
       "description": "Comedy Central logo",
-      "imageUrl": "https://picsum.photos/seed/comedy/200/200",
+      "imageUrl": "https://images.unsplash.com/photo-1668064908587-bf3298272c4b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxjb21lZHklMjBjZW50cmFsJTIwbG9nb3xlbnwwfHx8fDE3NTg2MzQwNzd8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "comedy central logo"
     },
     {
       "id": "influencer-placeholder-1",
       "description": "Placeholder image 1",
-      "imageUrl": "https://picsum.photos/seed/placeholder1/200/200",
+      "imageUrl": "https://images.unsplash.com/photo-1486551937199-baf066858de7?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxhYnN0cmFjdCUyMHRleHR1cmV8ZW58MHx8fHwxNzU4NTkwNDUyfDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "abstract texture"
     },
     {
       "id": "influencer-placeholder-2",
       "description": "Placeholder image 2",
-      "imageUrl": "https://picsum.photos/seed/placeholder2/200/200",
+      "imageUrl": "https://images.unsplash.com/photo-1532960401447-7dd05bef20b0?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxjaXR5JTIwc2NhcGV8ZW58MHx8fHwxNzU4NjM0MDc2fDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "city scape"
     },
     {
       "id": "influencer-placeholder-3",
       "description": "Placeholder image 3",
-      "imageUrl": "https://picsum.photos/seed/placeholder3/200/200",
+      "imageUrl": "https://images.unsplash.com/photo-1580136607993-fd598cf5c4f5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxtb2Rlcm4lMjBhcnR8ZW58MHx8fHwxNzU4NTg0OTUxfDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "modern art"
     },
     {
       "id": "influencer-placeholder-4",
       "description": "Placeholder image 4",
-      "imageUrl": "https://picsum.photos/seed/placeholder4/200/200",
+      "imageUrl": "https://images.unsplash.com/photo-1682946073445-2bf6fb67fe89?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHx2aWJyYW50JTIwY29sb3JzfGVufDB8fHx8MTc1ODU4Nzc1OXww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "vibrant colors"
     },
     {
       "id": "influencer-placeholder-5",
       "description": "Placeholder image 5",
-      "imageUrl": "https://picsum.photos/seed/placeholder5/200/200",
+      "imageUrl": "https://images.unsplash.com/photo-1642254435958-570298e614be?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxuYXR1cmUlMjBkZXRhaWx8ZW58MHx8fHwxNzU4NjM0MDc2fDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "nature detail"
     },
     {
       "id": "service-digital-marketing",
       "description": "Illustration of a person on a computer screen with a megaphone, representing digital marketing.",
-      "imageUrl": "https://picsum.photos/seed/digital-marketing/600/400",
+      "imageUrl": "https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8ZGlnaXRhbCUyMG1hcmtldGluZ3xlbnwwfHx8fDE3NTg1ODc5ODd8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "digital marketing"
     },
     {
       "id": "creator-daffon",
       "description": "Profile picture of Daffon",
-      "imageUrl": "https://picsum.photos/seed/daffon/200/200",
+      "imageUrl": "https://images.unsplash.com/photo-1614023342667-6f060e9d1e04?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8bWFuJTIwc21pbGluZ3xlbnwwfHx8fDE3NTg1ODQwMjB8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "man smiling"
+    },
+    {
+      "id": "contact-image",
+      "description": "A modern interior with a view of a field.",
+      "imageUrl": "https://images.unsplash.com/photo-1631510390389-c1e4fb20ff31?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxtb2Rlcm4lMjBpbnRlcmlvcnxlbnwwfHx8fDE3NTg2MDEwNzR8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "modern interior"
     }
   ]
 }
