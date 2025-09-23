@@ -35,6 +35,7 @@ export function Header() {
   }, []);
 
   const isResourcesPage = pathname.startsWith('/resources');
+  const isHomePage = pathname === '/';
 
   useEffect(() => {
     if (!mounted) return;
@@ -49,13 +50,26 @@ export function Header() {
       }
       setLastScrollY(currentScrollY);
     };
-
-    window.addEventListener('scroll', handleScroll, { passive: true });
+    
+    if (isHomePage) {
+        window.addEventListener('scroll', handleScroll, { passive: true });
+    }
 
     return () => {
-      window.removeEventListener('scroll', handleScroll);
+      if (isHomePage) {
+        window.removeEventListener('scroll', handleScroll);
+      }
     };
-  }, [lastScrollY, mounted]);
+  }, [lastScrollY, mounted, isHomePage]);
+  
+  useEffect(() => {
+      if (!isHomePage) {
+          setIsScrolled(true);
+      } else {
+          setIsScrolled(window.scrollY > 0);
+      }
+  }, [pathname, isHomePage]);
+
 
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, async (currentUser) => {
@@ -95,32 +109,37 @@ export function Header() {
   const headerClasses = cn(
     'sticky top-0 z-50 w-full border-b transition-all duration-300',
     isHidden ? '-translate-y-full' : 'translate-y-0',
-    isScrolled || isResourcesPage ? 'bg-background border-border' : 'bg-transparent border-transparent'
+    isScrolled ? 'bg-background border-border' : 'bg-transparent border-transparent'
   );
   
   const textClasses = cn(
     "transition-colors",
-    isScrolled || isResourcesPage ? 'text-muted-foreground hover:text-foreground' : 'text-muted-foreground hover:text-foreground'
+    isScrolled ? 'text-muted-foreground hover:text-foreground' : 'text-white/80 hover:text-white'
   );
   
   const brandClasses = cn(
       "text-2xl font-bold transition-colors",
-      isScrolled || isResourcesPage ? 'text-foreground' : 'text-foreground'
+      isScrolled ? 'text-foreground' : 'text-white'
   );
 
   const navLinkInnerClasses = cn(
     "nav-link-inner",
-    isScrolled || isResourcesPage ? '[&::after]:bg-primary' : '[&::after]:bg-primary'
+    isScrolled ? '[&::after]:bg-primary' : '[&::after]:bg-white'
   );
 
   const ghostButtonClasses = cn(
     'transition-colors',
-    isScrolled || isResourcesPage ? 'text-foreground hover:bg-black/5' : 'text-foreground hover:bg-black/5'
+    isScrolled ? 'text-foreground hover:bg-black/5' : 'text-white hover:bg-white/10'
   );
+  
+  const outlineButtonClasses = cn(
+    "transition-colors",
+    isScrolled ? 'bg-white text-black hover:bg-gray-200' : 'bg-white text-black hover:bg-gray-200'
+  )
   
   const welcomeTextClasses = cn(
     "hidden sm:inline-block text-sm font-medium transition-colors",
-    isScrolled || isResourcesPage ? 'text-foreground' : 'text-foreground'
+    isScrolled ? 'text-foreground' : 'text-white'
   );
 
 
@@ -173,7 +192,7 @@ export function Header() {
           ) : (
             <>
               <Link href="/authentication">
-                <Button variant="outline" className="bg-white text-black hover:bg-gray-200">Log In</Button>
+                <Button variant="outline" className={outlineButtonClasses}>Log In</Button>
               </Link>
               <Link href="/authentication">
                 <Button className="btn-gradient">Start Free Trial</Button>
