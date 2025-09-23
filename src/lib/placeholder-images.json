@@ -119,6 +119,30 @@
       "description": "Colorful illustration of a person surrounded by creative icons.",
       "imageUrl": "https://images.unsplash.com/photo-1758613654800-26e7f2706fbf?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxjcmVhdGl2ZSUyMGNhcmVlcnxlbnwwfHx8fDE3NTg2NDI3NTF8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "creative career"
+    },
+    {
+      "id": "career-guide-price-work",
+      "description": "Woman in a striped shirt sitting at a desk.",
+      "imageUrl": "https://images.unsplash.com/photo-1676906242973-739577556387?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHx3b21hbiUyMGRlc2t8ZW58MHx8fHwxNzU4NjQzMjE3fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "woman desk"
+    },
+    {
+      "id": "career-guide-sell-own",
+      "description": "Woman with green hair in a green shirt.",
+      "imageUrl": "https://images.unsplash.com/photo-1643308973430-c895f1b5cd53?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHx3b21hbiUyMGdyZWVufGVufDB8fHx8MTc1ODY0MzIxN3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "woman green"
+    },
+    {
+      "id": "career-guide-courage-create",
+      "description": "Man with glasses and a black hat in a workshop.",
+      "imageUrl": "https://images.unsplash.com/photo-1624639944973-6c99dcddc98d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxtYW4lMjB3b3Jrc2hvcHxlbnwwfHx8fDE3NTg2NDMyMTd8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "man workshop"
+    },
+    {
+      "id": "career-guide-present-work",
+      "description": "Man in a black shirt in front of a white geometric wall.",
+      "imageUrl": "https://images.unsplash.com/photo-1542741939-ad19fc51c633?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxtYW4lMjBnZW9tZXRyaWN8ZW58MHx8fHwxNzU4NjQzMjE3fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "man geometric"
     }
   ]
 }
