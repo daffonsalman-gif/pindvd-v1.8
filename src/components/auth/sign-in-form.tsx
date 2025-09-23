@@ -3,11 +3,12 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
-import { useFormContext } from 'react-hook-form';
+import { useForm } from 'react-hook-form';
 import { useRouter } from 'next/navigation';
 import { signInWithEmailAndPassword, signInWithPopup, GoogleAuthProvider, type User } from 'firebase/auth';
 import { doc, getDoc, serverTimestamp, setDoc } from 'firebase/firestore';
 import { z } from 'zod';
+import { zodResolver } from '@hookform/resolvers/zod';
 
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -23,7 +24,7 @@ import {
 } from '@/components/ui/form';
 import { useToast } from '@/hooks/use-toast';
 import { auth, db } from '@/lib/firebase';
-import { signInSchema, type SignUpSchema } from '@/lib/validation/auth';
+import { signInSchema } from '@/lib/validation/auth';
 
 interface SignInFormProps {
   onSignUpClick: () => void;
