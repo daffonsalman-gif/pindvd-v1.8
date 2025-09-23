@@ -12,7 +12,7 @@ export default function ContactPage() {
     <div className="bg-muted/20 min-h-screen">
       <div className="grid md:grid-cols-2">
           <div className="p-4 sm:p-8 md:p-16">
-              <h1 className="font-headline text-5xl sm:text-6xl md:text-7xl font-black uppercase tracking-tighter mb-12">
+              <h1 className="font-headline text-5xl sm:text-6xl lg:text-6xl font-black uppercase tracking-tighter mb-12">
                   Our Information
               </h1>
 
