@@ -288,6 +288,34 @@ export default function CreativeApprenticeshipPage() {
                 </Accordion>
             </div>
         </div>
+
+        <div className="py-16 sm:py-24">
+            <div className="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+                <div className="relative py-20 px-6 lg:px-12 text-center text-white bg-gradient-to-r from-yellow-500 via-purple-500 to-pink-500 rounded-2xl">
+                     <h2 className="text-4xl lg:text-5xl font-bold tracking-tight">
+                        Kickstart Your Creative Career Journey
+                    </h2>
+                    <p className="mt-4 text-lg max-w-2xl mx-auto">
+                        Get the skills, mentorship, and real-world experience you need to succeed.
+                    </p>
+                    <div className="mt-8">
+                        <Button variant="secondary" size="lg" className="bg-white text-black hover:bg-gray-200">
+                            Browse Commissioned Projects
+                        </Button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div className="border-t">
+            <div className="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-4 text-center text-sm text-muted-foreground">
+                Upgrade to Behance Pro today: Get advanced analytics, a custom portfolio website, and more features to grow your creative career. 
+                <Link href="#" className="font-semibold text-blue-600 hover:underline ml-1">
+                    Start your 7 day free trial
+                </Link>
+            </div>
+        </div>
+
     </div>
   );
 }
