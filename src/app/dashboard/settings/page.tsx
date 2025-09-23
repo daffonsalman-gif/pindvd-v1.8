@@ -22,7 +22,7 @@ export default function SettingsPage() {
         </header>
 
         <main className="flex-1 overflow-y-auto">
-            <Tabs defaultValue="preferences" className="h-full">
+            <Tabs defaultValue="display" className="h-full">
                 <div className="border-b">
                     <TabsList className="h-auto p-0 bg-transparent gap-4 px-4 sm:px-6">
                         <TabsTrigger value="general" className="data-[state=active]:shadow-none data-[state=active]:border-b-2 data-[state=active]:border-foreground rounded-none text-muted-foreground p-3">
