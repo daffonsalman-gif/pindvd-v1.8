@@ -391,7 +391,7 @@ export default function MyPinPage() {
                       </div>
 
                       <CollapsibleContent>
-                        <div className="border-t">
+                        <div className="border-t p-2">
                             <Tabs defaultValue="content" className="w-full">
                                 <TabsList className="grid w-full grid-cols-2">
                                     <TabsTrigger value="content">Content</TabsTrigger>
