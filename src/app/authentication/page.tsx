@@ -8,7 +8,7 @@ import { ArrowLeft } from 'lucide-react';
 import { useForm, FormProvider } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { type User, onAuthStateChanged, createUserWithEmailAndPassword } from 'firebase/auth';
-import { doc, setDoc, serverTimestamp } from 'firebase/firestore';
+import { doc, setDoc, serverTimestamp, getDoc } from 'firebase/firestore';
 
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { SignInForm } from '@/components/auth/sign-in-form';
@@ -47,21 +47,28 @@ export default function AuthenticationPage() {
   });
   
   useEffect(() => {
-    // This effect runs once on mount to check if a user is already signed in.
-    const checkAuthState = onAuthStateChanged(auth, (user) => {
+    const checkAuthState = onAuthStateChanged(auth, async (user) => {
       if (user) {
-        // If a user is found, redirect them to the dashboard.
-        // The sign-in form logic will handle new sign-ups.
-        router.push('/dashboard');
+        const userDocRef = doc(db, 'users', user.uid);
+        const userDoc = await getDoc(userDocRef);
+
+        if (userDoc.exists()) {
+          // If user document exists, they are a returning user, redirect to dashboard.
+          router.push('/dashboard');
+        } else {
+          // If no user doc, they might be in the middle of a sign-up flow.
+          // Don't redirect, just stop loading.
+          setLoading(false);
+        }
       } else {
         // If no user is signed in, show the authentication page.
         setLoading(false);
       }
     });
-  
-    // Cleanup subscription on unmount
+
     return () => checkAuthState();
   }, [router]);
+
 
   const { trigger, setValue, getValues } = methods;
 
@@ -341,3 +348,5 @@ export default function AuthenticationPage() {
     </div>
   );
 }
+
+    
