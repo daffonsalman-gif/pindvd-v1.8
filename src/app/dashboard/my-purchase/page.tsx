@@ -113,7 +113,7 @@ export default function MyPurchasePage() {
       </div>
 
        <div className="fixed bottom-8 right-8">
-        <Button size="icon" className="rounded-full w-14 h-14 bg-green-500 hover:bg-green-600 text-white">
+        <Button size="icon" className="rounded-full w-14 h-14 bg-black text-white hover:bg-gray-800">
             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M12 22a7 7 0 0 0 7-7c0-2-1-3-3-3h-1a1 1 0 0 1-1-1v-2c0-1.7-1.3-3-3-3H9c-1.7 0-3 1.3-3 3v2a1 1 0 0 1-1 1H4c-2 0-3 1-3 3a7 7 0 0 0 7 7Z"/><path d="M12 2v4"/><path d="m16 4-3 3"/><path d="m8 4 3 3"/></svg>
         </Button>

@@ -226,7 +226,7 @@ export default function DashboardPage() {
       <div className="fixed bottom-8 right-8">
         <Button
           size="icon"
-          className="rounded-full w-14 h-14 bg-green-500 hover:bg-green-600"
+          className="rounded-full w-14 h-14 bg-black text-white hover:bg-gray-800"
         >
           <svg
             xmlns="http://www.w3.org/2000/svg"
@@ -247,5 +247,3 @@ export default function DashboardPage() {
     </div>
   );
 }
-
-    
