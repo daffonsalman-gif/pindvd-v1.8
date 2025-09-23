@@ -74,11 +74,11 @@ const iconMap: Record<string, React.ReactNode> = {
 };
 
 const blockDisplayMap: Record<string, { icon: React.ReactNode, name: string, description: string }> = {
-    'TextBlock': { icon: <Type className="h-6 w-6" />, name: 'Text', description: 'Add headlines and descriptions' },
-    'LinkBlock': { icon: <LinkIcon className="h-6 w-6" />, name: 'Link', description: 'Add a link shortcut' },
-    'ImageBlock': { icon: <ImageIcon className="h-6 w-6" />, name: 'Image', description: 'Add images' },
-    'SocialConnectBlock': { icon: <Heart className="h-6 w-6" />, name: 'Social Connect', description: 'Link to your social profiles' },
-    'VideoBlock': { icon: <PlaySquare className="h-6 w-6" />, name: 'Video', description: 'Embed a video' },
+    'TextBlock': { icon: <Type className="h-6 w-6 text-foreground" />, name: 'Text', description: 'Add headlines and descriptions' },
+    'LinkBlock': { icon: <LinkIcon className="h-6 w-6 text-foreground" />, name: 'Link', description: 'Add a link shortcut' },
+    'ImageBlock': { icon: <ImageIcon className="h-6 w-6 text-foreground" />, name: 'Image', description: 'Add images' },
+    'SocialConnectBlock': { icon: <Heart className="h-6 w-6 text-foreground" />, name: 'Social Connect', description: 'Link to your social profiles' },
+    'VideoBlock': { icon: <PlaySquare className="h-6 w-6 text-foreground" />, name: 'Video', description: 'Embed a video' },
 };
   
 const availableBlocks = Object.keys(Subclasses)
@@ -113,22 +113,22 @@ const socialBlocks = [
 ];
 
 const monetizationBlocks = [
-    { type: 'digitalProduct', name: 'Digital Product', description: 'Sell digital products', icon: <ShoppingBag className="h-6 w-6" /> },
-    { type: 'blog', name: 'Blog', description: 'Create paywall or free story contents', icon: <BookOpen className="h-6 w-6" />, new: true },
-    { type: 'appointment', name: 'Appointment', description: 'Create paid calendar booking', icon: <Calendar className="h-6 w-6" /> },
-    { type: 'courseVideo', name: 'Course Video', description: 'Share your skills and knowledge', icon: <GraduationCap className="h-6 w-6" /> },
-    { type: 'event', name: 'Event', description: 'Create events for your fans', icon: <Ticket className="h-6 w-6" /> },
-    { type: 'supports', name: 'Supports', description: 'Accept gift from your followers', icon: <Gift className="h-6 w-6" /> },
-    { type: 'affiliateProducts', name: 'Affiliate Products', description: 'Get commission from selling products', icon: <Store className="h-6 w-6" /> },
-    { type: 'emailAndPhone', name: 'Email & Phone Number', description: 'Collect followers contact', icon: <ContactIcon className="h-6 w-6" /> },
-    { type: 'physicalProduct', name: 'Physical Product', description: 'Sell physical products', icon: <Box className="h-6 w-6" /> },
+    { type: 'digitalProduct', name: 'Digital Product', description: 'Sell digital products', icon: <ShoppingBag className="h-6 w-6 text-foreground" /> },
+    { type: 'blog', name: 'Blog', description: 'Create paywall or free story contents', icon: <BookOpen className="h-6 w-6 text-foreground" />, new: true },
+    { type: 'appointment', name: 'Appointment', description: 'Create paid calendar booking', icon: <Calendar className="h-6 w-6 text-foreground" /> },
+    { type: 'courseVideo', name: 'Course Video', description: 'Share your skills and knowledge', icon: <GraduationCap className="h-6 w-6 text-foreground" /> },
+    { type: 'event', name: 'Event', description: 'Create events for your fans', icon: <Ticket className="h-6 w-6 text-foreground" /> },
+    { type: 'supports', name: 'Supports', description: 'Accept gift from your followers', icon: <Gift className="h-6 w-6 text-foreground" /> },
+    { type: 'affiliateProducts', name: 'Affiliate Products', description: 'Get commission from selling products', icon: <Store className="h-6 w-6 text-foreground" /> },
+    { type: 'emailAndPhone', name: 'Email & Phone Number', description: 'Collect followers contact', icon: <ContactIcon className="h-6 w-6 text-foreground" /> },
+    { type: 'physicalProduct', name: 'Physical Product', description: 'Sell physical products', icon: <Box className="h-6 w-6 text-foreground" /> },
 ];
 
 const contactBlocks = [
-    { type: 'form', name: 'Form', description: 'Add a Contact Form so visitors can send you their contact details ...', icon: <FileText className="h-6 w-6" /> },
-    { type: 'contactForm', name: 'Contact form', description: 'Collect info with a form customized to your needs Add your own f...', icon: <MessageSquareText className="h-6 w-6" /> },
-    { type: 'emailSignUp', name: 'Email sign up', description: 'Collect emails for a direct line to your audience Add your own for...', icon: <Mail className="h-6 w-6" /> },
-    { type: 'smsSignUp', name: 'SMS sign up', description: 'Collect phone numbers to connect with followers Add your own f...', icon: <MessagesSquare className="h-6 w-6" /> },
+    { type: 'form', name: 'Form', description: 'Add a Contact Form so visitors can send you their contact details ...', icon: <FileText className="h-6 w-6 text-foreground" /> },
+    { type: 'contactForm', name: 'Contact form', description: 'Collect info with a form customized to your needs Add your own f...', icon: <MessageSquareText className="h-6 w-6 text-foreground" /> },
+    { type: 'emailSignUp', name: 'Email sign up', description: 'Collect emails for a direct line to your audience Add your own for...', icon: <Mail className="h-6 w-6 text-foreground" /> },
+    { type: 'smsSignUp', name: 'SMS sign up', description: 'Collect phone numbers to connect with followers Add your own f...', icon: <MessagesSquare className="h-6 w-6 text-foreground" /> },
 ];
 
 export function AddBlockSheet({ isOpen, setIsOpen, onAddBlock, mostUsedBlocks = [] }: AddBlockSheetProps) {
@@ -245,7 +245,7 @@ export function AddBlockSheet({ isOpen, setIsOpen, onAddBlock, mostUsedBlocks = 
                                             className="flex items-center p-4 bg-muted/50 rounded-lg hover:bg-muted cursor-pointer transition-colors"
                                             onClick={() => onAddBlock(block.type)}
                                         >
-                                            <div className="p-2 bg-green-200/50 rounded-lg text-green-600 mr-4">
+                                            <div className="p-2 bg-muted rounded-lg mr-4">
                                                 {block.icon}
                                             </div>
                                             <div>
@@ -308,7 +308,7 @@ export function AddBlockSheet({ isOpen, setIsOpen, onAddBlock, mostUsedBlocks = 
                                 className="flex items-center p-4 bg-muted/50 rounded-lg hover:bg-muted cursor-pointer transition-colors"
                                 onClick={() => onAddBlock(block.type)}
                             >
-                                <div className="p-2 bg-orange-200/50 rounded-lg text-orange-600 mr-4">
+                                <div className="p-2 bg-muted rounded-lg mr-4">
                                     {block.icon}
                                 </div>
                                 <div>
@@ -331,7 +331,7 @@ export function AddBlockSheet({ isOpen, setIsOpen, onAddBlock, mostUsedBlocks = 
                                 className="flex items-center p-3 rounded-lg hover:bg-muted cursor-pointer transition-colors"
                                 onClick={() => onAddBlock(block.type)}
                             >
-                                <div className="p-2 rounded-lg mr-4 flex items-center justify-center h-10 w-10 bg-purple-100 text-purple-600">
+                                <div className="p-2 rounded-lg mr-4 flex items-center justify-center h-10 w-10 bg-muted text-foreground">
                                     {block.icon}
                                 </div>
                                 <div className="flex-grow">
@@ -352,7 +352,7 @@ export function AddBlockSheet({ isOpen, setIsOpen, onAddBlock, mostUsedBlocks = 
                                     className="flex items-center p-4 bg-muted/50 rounded-lg hover:bg-muted cursor-pointer transition-colors"
                                     onClick={() => onAddBlock(block.type)}
                                 >
-                                    <div className="p-2 bg-green-200/50 rounded-lg text-green-600 mr-4">
+                                    <div className="p-2 bg-muted rounded-lg mr-4">
                                         {block.icon}
                                     </div>
                                     <div>
