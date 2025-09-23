@@ -41,7 +41,7 @@ export default function AffiliatesPage() {
                   URL link.
                 </p>
               </div>
-              <Button className="w-full mt-6 bg-green-600 hover:bg-green-700">
+              <Button className="w-full mt-6 bg-black text-white hover:bg-gray-800">
                 Set Up Private Affiliate
               </Button>
             </CardContent>
@@ -59,7 +59,7 @@ export default function AffiliatesPage() {
                   list. Subject to approval.
                 </p>
               </div>
-              <Button className="w-full mt-6 bg-green-600 hover:bg-green-700">
+              <Button className="w-full mt-6 bg-black text-white hover:bg-gray-800">
                 Set Up Public Affiliate
               </Button>
             </CardContent>
