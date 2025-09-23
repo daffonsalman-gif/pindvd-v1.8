@@ -102,27 +102,6 @@ export default function SettingsPage() {
                     </div>
                     <Separator />
                     <div>
-                        <h3 className="text-lg font-semibold mb-1">Amenities</h3>
-                        <p className="text-sm text-muted-foreground mb-4">Essentials</p>
-                        <div className="flex flex-wrap gap-3">
-                            {amenities.map(amenity => (
-                                <Button
-                                    key={amenity.name}
-                                    variant={selectedAmenities.includes(amenity.name) ? 'default' : 'outline'}
-                                    className={cn('rounded-full px-5 h-9', selectedAmenities.includes(amenity.name) && 'bg-foreground text-background hover:bg-foreground/90')}
-                                    onClick={() => toggleAmenity(amenity.name)}
-                                >
-                                    {selectedAmenities.includes(amenity.name) && React.cloneElement(amenity.icon, {className: "h-4 w-4 mr-2"})}
-                                    {amenity.name}
-                                </Button>
-                            ))}
-                        </div>
-                        <Button variant="link" className="p-0 mt-4 text-foreground font-semibold underline">
-                            Show more...
-                        </Button>
-                    </div>
-                    <Separator />
-                    <div>
                         <h3 className="text-lg font-semibold mb-4">Booking Options</h3>
                         <div className="space-y-6">
                             <div className="flex items-center justify-between">
