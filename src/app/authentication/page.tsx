@@ -7,7 +7,7 @@ import { useRouter } from 'next/navigation';
 import { ArrowLeft } from 'lucide-react';
 import { useForm, FormProvider } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { createUserWithEmailAndPassword, getRedirectResult, GoogleAuthProvider } from 'firebase/auth';
+import { createUserWithEmailAndPassword, onAuthStateChanged, type User } from 'firebase/auth';
 import { doc, setDoc, getDoc, serverTimestamp, updateDoc } from 'firebase/firestore';
 
 import { PlaceHolderImages } from '@/lib/placeholder-images';
@@ -29,6 +29,7 @@ export default function AuthenticationPage() {
   const [animationClass, setAnimationClass] = useState('animate-in fade-in');
   const router = useRouter();
   const { toast } = useToast();
+  const [loading, setLoading] = useState(true);
   
   const methods = useForm<SignUpSchema>({
     resolver: zodResolver(signUpSchema),
@@ -45,68 +46,68 @@ export default function AuthenticationPage() {
   });
 
   useEffect(() => {
-    // If a user is already logged in, redirect them to the dashboard.
-    if (auth.currentUser) {
-      router.push('/dashboard');
-    }
-  }, [router]);
-
-  useEffect(() => {
-    // This effect handles the result of a Google Sign-In redirect.
-    const handleRedirect = async () => {
-      toast({
-          title: 'Debug Notification',
-          description: 'Returned from Google redirect. Checking for result...',
+    const unsubscribe = onAuthStateChanged(auth, async (user) => {
+      if (user) {
+        // User is signed in.
+        setLoading(true);
+        toast({
+          title: "Authentication Detected",
+          description: "Processing user data...",
         });
 
-      try {
-        const result = await getRedirectResult(auth);
+        const userDocRef = doc(db, 'users', user.uid);
+        const userDoc = await getDoc(userDocRef);
+        const isNewUser = !userDoc.exists();
         
-        // If a redirect result exists, it means the user just signed in with Google.
-        if (result && result.user) {
-          toast({
-            title: 'Debug Notification',
-            description: 'Redirect from Google successful. Processing user data.',
-          });
-          const user = result.user;
-          const userDocRef = doc(db, 'users', user.uid);
-          const userDoc = await getDoc(userDocRef);
-          
-          // Check if the user document already exists in Firestore.
-          if (!userDoc.exists()) {
-            // If it doesn't exist, create a new user document.
+        try {
+          if (isNewUser) {
+            // New user, create document in Firestore
             const username = user.email?.split('@')[0] || `user${Date.now()}`;
             await setDoc(userDocRef, {
               email: user.email,
               username: username,
-              name: user.displayName,
+              name: user.displayName || 'New User',
               photoURL: user.photoURL,
               createdAt: serverTimestamp(),
               lastLogin: serverTimestamp(),
               darkMode: false,
             });
+             toast({
+              title: "Welcome!",
+              description: "Your profile has been created.",
+            });
           } else {
-             // If it exists, update the last login time and photo URL.
-             await updateDoc(userDocRef, {
-                lastLogin: serverTimestamp(),
-                photoURL: user.photoURL
-             });
+            // Existing user, update last login
+            await updateDoc(userDocRef, {
+              lastLogin: serverTimestamp(),
+              photoURL: user.photoURL, // Also update photo URL in case it changed
+            });
+             toast({
+              title: "Welcome Back!",
+              description: "You have been signed in.",
+            });
           }
-          // Redirect to the dashboard after handling the user data.
+          // Redirect to dashboard after handling user data.
           router.push('/dashboard');
+        } catch (error: any) {
+            console.error("Error handling user data: ", error);
+            toast({
+              title: 'Error',
+              description: 'Could not save user data. ' + error.message,
+              variant: 'destructive',
+            });
+            setLoading(false);
         }
-      } catch (error: any) {
-        console.error("Error processing redirect result: ", error);
-        toast({
-          title: 'Sign-in failed',
-          description: error.message || 'Could not complete sign-in with Google.',
-          variant: 'destructive',
-        });
+      } else {
+        // User is signed out.
+        setLoading(false);
       }
-    };
-    
-    handleRedirect();
+    });
+
+    // Cleanup subscription on unmount
+    return () => unsubscribe();
   }, [router, toast]);
+
 
   const { trigger } = methods;
 
@@ -181,20 +182,7 @@ export default function AuthenticationPage() {
   const handleFinishSignUp = async (data: SignUpSchema) => {
     try {
       const userCredential = await createUserWithEmailAndPassword(auth, data.email, data.password);
-      const user = userCredential.user;
-
-      await setDoc(doc(db, 'users', user.uid), {
-        email: data.email,
-        username: data.username,
-        name: data.name,
-        phone: data.phone,
-        interest: data.interests,
-        createdAt: serverTimestamp(),
-        lastLogin: serverTimestamp(),
-        darkMode: false,
-      });
-      
-      router.push('/dashboard');
+      // onAuthStateChanged will handle the rest
     } catch (error: any) {
       console.error("Error signing up: ", error);
       toast({
@@ -240,12 +228,10 @@ export default function AuthenticationPage() {
     return null;
   }
 
-  // If a user is logged in, this will be handled by the useEffect above.
-  // We can render the page content immediately.
-  if (auth.currentUser) {
+  if (loading) {
     return (
       <div className="flex items-center justify-center min-h-screen">
-        <p>Redirecting to dashboard...</p>
+        <p>Loading authentication...</p>
       </div>
     );
   }
