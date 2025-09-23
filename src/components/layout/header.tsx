@@ -34,7 +34,6 @@ export function Header() {
     setMounted(true);
   }, []);
 
-  const isResourcesPage = pathname.startsWith('/resources');
   const isHomePage = pathname === '/';
 
   useEffect(() => {
@@ -42,7 +41,7 @@ export function Header() {
 
     const handleScroll = () => {
       const currentScrollY = window.scrollY;
-      setIsScrolled(currentScrollY > 0);
+      setIsScrolled(currentScrollY > 50); // a bit of threshold
       if (currentScrollY > lastScrollY && currentScrollY > 100) {
         setIsHidden(true);
       } else {
@@ -51,8 +50,15 @@ export function Header() {
       setLastScrollY(currentScrollY);
     };
     
+    // Only apply scroll effects on the homepage
     if (isHomePage) {
         window.addEventListener('scroll', handleScroll, { passive: true });
+        // Set initial state
+        handleScroll();
+    } else {
+        // For other pages, always use the scrolled state (black header)
+        setIsScrolled(true);
+        setIsHidden(false);
     }
 
     return () => {
@@ -60,15 +66,7 @@ export function Header() {
         window.removeEventListener('scroll', handleScroll);
       }
     };
-  }, [lastScrollY, mounted, isHomePage]);
-  
-  useEffect(() => {
-      if (!isHomePage) {
-          setIsScrolled(true);
-      } else {
-          setIsScrolled(window.scrollY > 0);
-      }
-  }, [pathname, isHomePage]);
+  }, [lastScrollY, mounted, isHomePage, pathname]);
 
 
   useEffect(() => {
@@ -109,43 +107,38 @@ export function Header() {
   const headerClasses = cn(
     'sticky top-0 z-50 w-full border-b transition-all duration-300',
     isHidden ? '-translate-y-full' : 'translate-y-0',
-    isScrolled ? 'bg-background border-border' : 'bg-transparent border-transparent'
+    isScrolled ? 'bg-black border-gray-800' : 'bg-white border-gray-200'
   );
   
   const textClasses = cn(
-    "transition-colors",
-    isScrolled ? 'text-muted-foreground hover:text-foreground' : 'text-white/80 hover:text-white'
+    "transition-colors nav-link text-xs font-medium uppercase tracking-wider",
+    isScrolled ? 'text-gray-300 hover:text-white' : 'text-gray-600 hover:text-black'
   );
   
   const brandClasses = cn(
       "text-2xl font-bold transition-colors",
-      isScrolled ? 'text-foreground' : 'text-white'
+      isScrolled ? 'text-white' : 'text-black'
   );
 
   const navLinkInnerClasses = cn(
     "nav-link-inner",
-    isScrolled ? '[&::after]:bg-primary' : '[&::after]:bg-white'
+    isScrolled ? '[&::after]:bg-white' : '[&::after]:bg-black'
   );
 
-  const ghostButtonClasses = cn(
-    'transition-colors',
-    isScrolled ? 'text-foreground hover:bg-black/5' : 'text-white hover:bg-white/10'
-  );
-  
   const outlineButtonClasses = cn(
     "transition-colors",
-    isScrolled ? 'bg-white text-black hover:bg-gray-200' : 'bg-white text-black hover:bg-gray-200'
+    isScrolled ? 'bg-transparent text-white border-white hover:bg-white hover:text-black' : 'bg-white text-black border-gray-300 hover:bg-gray-100'
   )
   
   const welcomeTextClasses = cn(
     "hidden sm:inline-block text-sm font-medium transition-colors",
-    isScrolled ? 'text-foreground' : 'text-white'
+    isScrolled ? 'text-white' : 'text-black'
   );
 
 
   if (!mounted) {
     return (
-        <header className="sticky top-0 z-50 w-full border-b bg-background h-16" />
+        <header className="sticky top-0 z-50 w-full border-b bg-white h-16" />
     );
   }
 
@@ -164,10 +157,7 @@ export function Header() {
                 <li key={item.name}>
                   <Link
                     href={item.href}
-                    className={cn(
-                      "nav-link text-xs font-medium uppercase tracking-wider",
-                      textClasses
-                    )}
+                    className={textClasses}
                   >
                     <span className={navLinkInnerClasses}>{item.name}</span>
                   </Link>
@@ -185,7 +175,7 @@ export function Header() {
               <Link href="/dashboard">
                 <Button>Go to Dashboard</Button>
               </Link>
-              <Button variant="ghost" onClick={handleSignOut} className={ghostButtonClasses}>
+              <Button variant="ghost" onClick={handleSignOut} className={cn('transition-colors', isScrolled ? 'text-white hover:bg-white/10' : 'text-black hover:bg-black/5')}>
                 Sign Out
               </Button>
             </>
