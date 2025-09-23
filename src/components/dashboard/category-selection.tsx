@@ -1,8 +1,12 @@
 
 "use client";
 
-import type { Interest } from './create-page-dialog';
 import { Button } from '@/components/ui/button';
+
+export interface Interest {
+    id: string;
+    name: string;
+}
 
 interface CategorySelectionProps {
   categories: Interest[];
@@ -12,7 +16,7 @@ interface CategorySelectionProps {
 
 export function CategorySelection({ categories, selectedCategories, onSelectCategory }: CategorySelectionProps) {
   return (
-    <div className="mt-24 flex flex-wrap gap-2">
+    <div className="mt-4 flex flex-wrap gap-2">
       {categories.map((category) => (
         <Button
           key={category.id}

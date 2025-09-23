@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
@@ -18,9 +18,9 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { useToast } from '@/hooks/use-toast';
 import { db } from '@/lib/firebase';
-import { doc, updateDoc, deleteDoc, type DocumentData } from 'firebase/firestore';
+import { doc, updateDoc, deleteDoc, type DocumentData, collection, getDocs } from 'firebase/firestore';
 import { ScrollArea } from '@/components/ui/scroll-area';
-import { Trash2, Edit } from 'lucide-react';
+import { Trash2, Edit, X } from 'lucide-react';
 import {
   AlertDialog,
   AlertDialogAction,
@@ -33,9 +33,12 @@ import {
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog"
 import { Label } from '../ui/label';
+import { Badge } from '../ui/badge';
+import { CategorySelection, type Interest } from './category-selection';
 
 const pageSchema = z.object({
   name: z.string().min(1, 'Page name is required'),
+  categories: z.array(z.string()),
 });
 
 type PageFormValues = z.infer<typeof pageSchema>;
@@ -52,19 +55,60 @@ interface ManagePagesDialogProps {
 export function ManagePagesDialog({ isOpen, setIsOpen, userId, pages, onPageUpdated, onPageDeleted }: ManagePagesDialogProps) {
   const { toast } = useToast();
   const [editingPage, setEditingPage] = useState<DocumentData | null>(null);
+  const [isBrowsingCategories, setIsBrowsingCategories] = useState(false);
+  const [categories, setCategories] = useState<Interest[]>([]);
   
-  const { register, handleSubmit, setValue, formState: { errors }, reset } = useForm<PageFormValues>({
+  const { 
+      register, 
+      handleSubmit, 
+      setValue, 
+      watch, 
+      control,
+      formState: { errors }, 
+      reset 
+    } = useForm<PageFormValues>({
     resolver: zodResolver(pageSchema),
+    defaultValues: { name: '', categories: [] },
   });
+
+  const selectedCategories = watch('categories');
+
+  useEffect(() => {
+    const fetchCategories = async () => {
+      try {
+        const categoriesCollection = collection(db, 'interests');
+        const categoriesSnapshot = await getDocs(categoriesCollection);
+        const categoriesList = categoriesSnapshot.docs.map(doc => ({ id: doc.id, name: doc.data().name as string }));
+        setCategories(categoriesList);
+      } catch (error) {
+        console.error("Error fetching categories: ", error);
+      }
+    };
+
+    fetchCategories();
+  }, []);
 
   const handleEditClick = (page: DocumentData) => {
     setEditingPage(page);
     setValue('name', page.name);
+    setValue('categories', page.categories || []);
   };
 
   const handleCloseEditDialog = () => {
     setEditingPage(null);
+    setIsBrowsingCategories(false);
     reset();
+  }
+  
+  const toggleCategory = (categoryName: string) => {
+    const newCategories = selectedCategories.includes(categoryName)
+      ? selectedCategories.filter((c) => c !== categoryName)
+      : [...selectedCategories, categoryName];
+    setValue('categories', newCategories, { shouldValidate: true });
+  };
+  
+  const clearCategories = () => {
+    setValue('categories', [], { shouldValidate: true });
   }
 
   const handleUpdatePage = async (data: PageFormValues) => {
@@ -72,8 +116,11 @@ export function ManagePagesDialog({ isOpen, setIsOpen, userId, pages, onPageUpda
 
     try {
       const pageRef = doc(db, `users/${userId}/createdPages`, editingPage.id);
-      await updateDoc(pageRef, { name: data.name });
-      toast({ title: 'Success', description: 'Page name updated.' });
+      await updateDoc(pageRef, { 
+        name: data.name,
+        categories: data.categories,
+      });
+      toast({ title: 'Success', description: 'Page details updated.' });
       onPageUpdated();
       handleCloseEditDialog();
     } catch (error) {
@@ -153,22 +200,61 @@ export function ManagePagesDialog({ isOpen, setIsOpen, userId, pages, onPageUpda
             <DialogHeader>
                 <DialogTitle>Edit Page</DialogTitle>
                 <DialogDescription>
-                    Update the name of your page. Click save when you're done.
+                    Update the details of your page. Click save when you're done.
                 </DialogDescription>
             </DialogHeader>
-            <form onSubmit={handleSubmit(handleUpdatePage)}>
-                <div className="grid gap-4 py-4">
-                    <div className="grid grid-cols-4 items-center gap-4">
-                        <Label htmlFor="name-edit" className="text-right">
-                            Name
-                        </Label>
-                        <Input id="name-edit" {...register('name')} className="col-span-3" />
-                         {errors.name && <p className="col-span-4 text-red-500 text-sm text-right">{errors.name.message}</p>}
-                    </div>
+            <form onSubmit={handleSubmit(handleUpdatePage)} className="space-y-4 py-4">
+                <div className="space-y-2">
+                    <Label htmlFor="name-edit">Name</Label>
+                    <Input id="name-edit" {...register('name')} />
+                     {errors.name && <p className="text-red-500 text-sm">{errors.name.message}</p>}
                 </div>
+
+                <div className="space-y-2">
+                    <div className="flex items-center justify-between">
+                        <Label>Category</Label>
+                        {selectedCategories.length > 0 ? (
+                          <Button variant="ghost" size="icon" type="button" className="p-0 h-auto" onClick={clearCategories}>
+                            <Trash2 className="h-4 w-4 text-destructive" />
+                          </Button>
+                        ) : (
+                          <Button variant="link" type="button" className="p-0 h-auto" onClick={() => setIsBrowsingCategories(!isBrowsingCategories)}>
+                            Browse Category
+                          </Button>
+                        )}
+                    </div>
+                    <div className="flex items-center min-h-[40px] rounded-md border border-input p-2">
+                      {selectedCategories.length === 0 ? (
+                        <p className="text-sm text-muted-foreground">Any</p>
+                      ) : (
+                        <ScrollArea className="w-full whitespace-nowrap">
+                            <div className="flex space-x-2">
+                                {selectedCategories.map((category) => (
+                                <Badge key={category} variant="secondary" className="flex items-center gap-1.5">
+                                    {category}
+                                    <button type="button" onClick={() => toggleCategory(category)} className="rounded-full hover:bg-black/10">
+                                        <X className="h-3 w-3" />
+                                    </button>
+                                </Badge>
+                                ))}
+                            </div>
+                            <div className="pointer-events-none absolute right-0 top-0 h-full w-8 bg-gradient-to-l from-white dark:from-zinc-950"></div>
+                        </ScrollArea>
+                      )}
+                    </div>
+                 </div>
+
+                 {isBrowsingCategories && (
+                    <CategorySelection 
+                        categories={categories}
+                        selectedCategories={selectedCategories}
+                        onSelectCategory={toggleCategory}
+                    />
+                 )}
+                
                  <DialogFooter>
                     <DialogClose asChild>
-                        <Button type="button" variant="secondary">
+                        <Button type="button" variant="secondary" onClick={handleCloseEditDialog}>
                             Cancel
                         </Button>
                     </DialogClose>
@@ -180,4 +266,3 @@ export function ManagePagesDialog({ isOpen, setIsOpen, userId, pages, onPageUpda
     </>
   );
 }
-
