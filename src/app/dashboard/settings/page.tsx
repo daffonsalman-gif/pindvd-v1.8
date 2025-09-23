@@ -50,26 +50,26 @@ export default function SettingsPage() {
                 <TabsContent value="display" className="p-6 space-y-8">
                     <div>
                         <h3 className="text-lg font-semibold mb-4">Display Settings</h3>
-                        <RadioGroup defaultValue="guesthouse" className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                            <RadioGroupItem value="house" id="house" className="peer sr-only" />
-                            <Label htmlFor="house" className="flex flex-col items-center justify-center p-4 rounded-lg border-2 border-gray-200 cursor-pointer peer-data-[state=checked]:border-foreground peer-data-[state=checked]:bg-muted/50 hover:bg-muted/50 transition-colors h-24">
-                                <Home className="h-7 w-7 mb-1" />
-                                <span className="text-sm font-medium">House</span>
+                        <RadioGroup defaultValue="theme" className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                            <RadioGroupItem value="theme" id="theme" className="peer sr-only" />
+                            <Label htmlFor="theme" className="flex flex-col items-center justify-center p-4 rounded-lg border-2 border-gray-200 cursor-pointer peer-data-[state=checked]:border-foreground peer-data-[state=checked]:bg-muted/50 hover:bg-muted/50 transition-colors h-24">
+                                <Palette className="h-7 w-7 mb-1" />
+                                <span className="text-sm font-medium">Theme</span>
                             </Label>
-                            <RadioGroupItem value="apartment" id="apartment" className="peer sr-only" />
-                            <Label htmlFor="apartment" className="flex flex-col items-center justify-center p-4 rounded-lg border-2 border-gray-200 cursor-pointer peer-data-[state=checked]:border-foreground peer-data-[state=checked]:bg-muted/50 hover:bg-muted/50 transition-colors h-24">
-                                <Building className="h-7 w-7 mb-1" />
-                                <span className="text-sm font-medium">Apartment</span>
+                            <RadioGroupItem value="brightness" id="brightness" className="peer sr-only" />
+                            <Label htmlFor="brightness" className="flex flex-col items-center justify-center p-4 rounded-lg border-2 border-gray-200 cursor-pointer peer-data-[state=checked]:border-foreground peer-data-[state=checked]:bg-muted/50 hover:bg-muted/50 transition-colors h-24">
+                                <Sun className="h-7 w-7 mb-1" />
+                                <span className="text-sm font-medium">Brightness</span>
                             </Label>
-                            <RadioGroupItem value="guesthouse" id="guesthouse" className="peer sr-only" />
-                            <Label htmlFor="guesthouse" className="flex flex-col items-center justify-center p-4 rounded-lg border-2 border-foreground bg-muted/50 cursor-pointer h-24">
-                                <BedDouble className="h-7 w-7 mb-1" />
-                                <span className="text-sm font-medium">Guesthouse</span>
+                            <RadioGroupItem value="fonts" id="fonts" className="peer sr-only" />
+                            <Label htmlFor="fonts" className="flex flex-col items-center justify-center p-4 rounded-lg border-2 border-foreground bg-muted/50 cursor-pointer h-24">
+                                <Type className="h-7 w-7 mb-1" />
+                                <span className="text-sm font-medium">Fonts</span>
                             </Label>
-                            <RadioGroupItem value="hotel" id="hotel" className="peer sr-only" />
-                            <Label htmlFor="hotel" className="flex flex-col items-center justify-center p-4 rounded-lg border-2 border-gray-200 cursor-pointer peer-data-[state=checked]:border-foreground peer-data-[state=checked]:bg-muted/50 hover:bg-muted/50 transition-colors h-24">
-                                <Hotel className="h-7 w-7 mb-1" />
-                                <span className="text-sm font-medium">Hotel</span>
+                            <RadioGroupItem value="layout" id="layout" className="peer sr-only" />
+                            <Label htmlFor="layout" className="flex flex-col items-center justify-center p-4 rounded-lg border-2 border-gray-200 cursor-pointer peer-data-[state=checked]:border-foreground peer-data-[state=checked]:bg-muted/50 hover:bg-muted/50 transition-colors h-24">
+                                <LayoutGrid className="h-7 w-7 mb-1" />
+                                <span className="text-sm font-medium">Layout</span>
                             </Label>
                         </RadioGroup>
                     </div>
