@@ -10,7 +10,7 @@ import { doc, getDoc } from 'firebase/firestore';
 import { auth, db } from '@/lib/firebase';
 import { signOut } from 'firebase/auth';
 import { useRouter, usePathname } from 'next/navigation';
-import { ChevronDown, Lightbulb, User as UserIcon, BookOpen, Star, Code, LayoutTemplate, PenTool } from 'lucide-react';
+import { ChevronDown, Search, AppWindow, Puzzle, User as UserIcon, Code, LayoutTemplate, PenTool } from 'lucide-react';
 
 const navItems = [
   // Explore is now handled separately
@@ -22,10 +22,9 @@ const navItems = [
 ];
 
 const exploreTabs = [
-    { name: 'Suggested', icon: Lightbulb },
-    { name: 'Creators', icon: UserIcon },
-    { name: 'Resources', icon: BookOpen },
-    { name: 'Examples', icon: Star },
+    { name: 'Browse', icon: Search },
+    { name: 'Link Apps', icon: AppWindow },
+    { name: 'Integration', icon: Puzzle },
 ];
 
 const suggestedItems = [
@@ -43,7 +42,7 @@ export function Header() {
   const [username, setUsername] = useState('');
   const [mounted, setMounted] = useState(false);
   const [isExploreMenuOpen, setIsExploreMenuOpen] = useState(false);
-  const [activeExploreTab, setActiveExploreTab] = useState('Suggested');
+  const [activeExploreTab, setActiveExploreTab] = useState('Browse');
   const router = useRouter();
   const pathname = usePathname();
   const headerRef = useRef<HTMLElement>(null);
@@ -247,9 +246,9 @@ export function Header() {
                     </nav>
                 </aside>
                 <main className="w-3/4 pl-8 border-l">
-                     {activeExploreTab === 'Suggested' && (
+                     {activeExploreTab === 'Browse' && (
                         <div>
-                            <h3 className={cn("text-lg font-semibold mb-4", isScrolled ? 'text-white' : 'text-black')}>Most Used</h3>
+                            <h3 className={cn("text-lg font-semibold mb-4", isScrolled ? 'text-white' : 'text-black')}>Suggested for you</h3>
                             <div className="grid grid-cols-2 gap-4">
                                 {suggestedItems.map((item) => {
                                     const Icon = item.icon;
@@ -270,7 +269,7 @@ export function Header() {
                             </div>
                         </div>
                     )}
-                    {activeExploreTab !== 'Suggested' && (
+                    {activeExploreTab !== 'Browse' && (
                         <div className={cn("flex items-center justify-center h-full", isScrolled ? 'text-gray-400' : 'text-muted-foreground')}>
                             <p>Content for {activeExploreTab}</p>
                         </div>
@@ -282,5 +281,3 @@ export function Header() {
     </header>
   );
 }
-
-    
