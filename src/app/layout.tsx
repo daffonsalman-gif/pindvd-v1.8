@@ -1,8 +1,9 @@
 
 import type { Metadata } from 'next';
 import { Toaster } from '@/components/ui/toaster';
-import './globals.css';
 import { LayoutProvider } from '@/components/layout/layout-provider';
+import { app } from '@/lib/firebase';
+import './globals.css';
 
 export const metadata: Metadata = {
   title: 'PINDVD | Global Branding Agency',
@@ -30,9 +31,7 @@ export default function RootLayout({
         />
       </head>
       <body className="font-body antialiased">
-        <LayoutProvider>
-          {children}
-        </LayoutProvider>
+        <LayoutProvider>{children}</LayoutProvider>
         <Toaster />
       </body>
     </html>
