@@ -89,10 +89,10 @@ export function Header() {
   };
 
   const headerClasses = cn(
-    'sticky top-0 z-50 w-full border-b supports-[backdrop-filter]:bg-background/60 transition-all duration-300',
+    'sticky top-0 z-50 w-full border-b transition-all duration-300',
     isHidden && '-translate-y-full',
     mounted && isScrolled
-      ? 'border-transparent bg-black/95 backdrop-blur-sm'
+      ? 'border-border bg-background'
       : 'border-border/40 bg-background'
   );
 
@@ -112,10 +112,12 @@ export function Header() {
   );
 
   const ghostButtonClasses = cn(
+    'transition-colors',
     mounted && isScrolled ? 'text-white hover:bg-white/10 hover:text-white' : ''
   );
   
   const primaryButtonClasses = cn(
+    'transition-colors',
     mounted && isScrolled ? 'bg-white text-primary hover:bg-gray-200' : ''
   );
 
