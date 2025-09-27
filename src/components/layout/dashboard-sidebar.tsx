@@ -27,6 +27,8 @@ import { useState, useEffect } from 'react';
 import {
   Sheet,
   SheetContent,
+  SheetHeader,
+  SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet"
 
@@ -137,11 +139,12 @@ export function DashboardSidebar() {
                     </Button>
                 </SheetTrigger>
                 <SheetContent side="left" className="flex flex-col p-0">
-                    <div className="p-4 border-b">
-                      <Link href="/" className="text-2xl font-bold text-primary">
-                          PINDVD
-                      </Link>
-                    </div>
+                    <SheetHeader className="p-4 border-b">
+                        <SheetTitle className="sr-only">Dashboard Menu</SheetTitle>
+                        <Link href="/" className="text-2xl font-bold text-primary">
+                            PINDVD
+                        </Link>
+                    </SheetHeader>
                     <SidebarContent onLinkClick={() => setSheetOpen(false)} />
                 </SheetContent>
             </Sheet>
