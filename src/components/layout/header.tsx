@@ -194,6 +194,12 @@ export function Header() {
     isScrolled ? 'text-white' : 'text-black'
   );
 
+  const mobileNavClasses = cn(
+    "flex flex-col p-0 w-full",
+    isScrolled ? "bg-black border-gray-800 text-white" : "bg-white border-gray-200 text-black"
+  );
+  
+  const mobileHeaderClasses = cn("p-4 border-b", isScrolled ? "border-gray-800" : "border-gray-200");
 
   if (!mounted) {
     return (
@@ -210,7 +216,7 @@ export function Header() {
             title = 'Browse';
             content = (
                 <ScrollArea className="h-full">
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div className="grid grid-cols-1 gap-4">
                         {browseItems.map((item) => (
                             <div key={item.name} className="flex items-start p-2 rounded-lg cursor-pointer">
                                 <div className={cn("rounded-lg mr-3 flex items-center justify-center h-10 w-10", isScrolled ? 'bg-gray-800/50 text-gray-300' : 'bg-gray-100 text-gray-600')}>
@@ -228,21 +234,24 @@ export function Header() {
             break;
         case 'apps':
             title = 'Link Apps';
-            content = <p>Content for Link Apps...</p>;
+            content = <p className={isScrolled ? 'text-gray-400' : 'text-muted-foreground'}>Content for Link Apps...</p>;
             break;
         case 'integrations':
             title = 'Integrations';
-            content = <p>Content for Integrations...</p>;
+            content = <p className={isScrolled ? 'text-gray-400' : 'text-muted-foreground'}>Content for Integrations...</p>;
             break;
         default:
             return null;
     }
 
     return (
-        <div className="absolute inset-0 bg-background z-10 flex flex-col transition-transform duration-300"
-            style={{ transform: mobileSubView ? 'translateX(0%)' : 'translateX(100%)' }}>
-             <SheetHeader className={cn("p-4 border-b flex flex-row items-center", isScrolled ? "border-gray-800" : "border-gray-200")}>
-                <Button variant="ghost" size="icon" onClick={() => setMobileSubView(null)}>
+        <div className={cn(
+            "absolute inset-0 z-10 flex flex-col transition-transform duration-300",
+            mobileNavClasses,
+            mobileSubView ? 'translate-x-0' : 'translate-x-full'
+        )}>
+             <SheetHeader className={cn(mobileHeaderClasses, "flex flex-row items-center")}>
+                <Button variant="ghost" size="icon" onClick={() => setMobileSubView(null)} className={cn(isScrolled ? "text-white hover:bg-white/10" : "text-black hover:bg-black/5")}>
                     <ChevronLeft className="h-6 w-6" />
                 </Button>
                 <SheetTitle className="text-lg">{title}</SheetTitle>
@@ -266,15 +275,15 @@ export function Header() {
                         <span className="sr-only">Toggle navigation menu</span>
                     </Button>
                 </SheetTrigger>
-                <SheetContent side="left" className={cn("flex flex-col p-0 w-full", isScrolled ? "bg-black border-gray-800 text-white" : "bg-white border-gray-200 text-black")}>
-                    <SheetHeader className={cn("p-4 border-b", isScrolled ? "border-gray-800" : "border-gray-200")}>
+                <SheetContent side="left" className={mobileNavClasses}>
+                    <SheetHeader className={mobileHeaderClasses}>
                          <SheetTitle className="sr-only">Mobile Menu</SheetTitle>
                          <Link href="/" className={brandClasses}>
                               PINDVD
                           </Link>
                     </SheetHeader>
                     <div className="relative flex-1 overflow-hidden">
-                        <div className={cn("absolute inset-0 transition-transform duration-300", mobileSubView ? 'transform -translate-x-full' : 'transform translate-x-0')}>
+                        <div className={cn("absolute inset-0 transition-transform duration-500 ease-in-out", mobileSubView ? '-translate-x-full' : 'translate-x-0')}>
                             <ScrollArea className="h-full">
                                <nav className="flex flex-col gap-y-4 p-4">
                                     <Accordion type="single" collapsible className="w-full">
@@ -468,4 +477,3 @@ export function Header() {
   );
 }
 
-    
