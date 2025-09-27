@@ -15,7 +15,7 @@ import {
     Search, 
     AppWindow, 
     Puzzle,
-    PanelLeft
+    Menu
 } from 'lucide-react';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import Image from 'next/image';
@@ -201,7 +201,7 @@ export function Header() {
             <Sheet>
                 <SheetTrigger asChild>
                     <Button variant="ghost" size="icon" className={cn("md:hidden", isScrolled ? "text-white hover:bg-white/10" : "text-black hover:bg-black/5")}>
-                        <PanelLeft className="h-6 w-6" />
+                        <Menu className="h-6 w-6" />
                         <span className="sr-only">Toggle navigation menu</span>
                     </Button>
                 </SheetTrigger>

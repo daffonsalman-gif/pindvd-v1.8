@@ -16,7 +16,7 @@ import {
   MessageSquare,
   Ticket,
   LogOut,
-  PanelLeft,
+  Menu,
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { Badge } from '@/components/ui/badge';
@@ -134,16 +134,16 @@ export function DashboardSidebar() {
             <Sheet open={isSheetOpen} onOpenChange={setSheetOpen}>
                 <SheetTrigger asChild>
                     <Button variant="outline" size="icon" className="shrink-0">
-                        <PanelLeft className="h-5 w-5" />
+                        <Menu className="h-5 w-5" />
                         <span className="sr-only">Toggle navigation menu</span>
                     </Button>
                 </SheetTrigger>
                 <SheetContent side="left" className="flex flex-col p-0">
                     <SheetHeader className="p-4 border-b">
                         <SheetTitle className="sr-only">Dashboard Menu</SheetTitle>
-                        <Link href="/" className="text-2xl font-bold text-primary">
+                         <Link href="/" className="text-2xl font-bold text-primary">
                             PINDVD
-                        </Link>
+                          </Link>
                     </SheetHeader>
                     <SidebarContent onLinkClick={() => setSheetOpen(false)} />
                 </SheetContent>
