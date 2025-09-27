@@ -15,7 +15,7 @@ import {
     Search, 
     AppWindow, 
     Puzzle,
-    AlignJustify
+    PanelLeft
 } from 'lucide-react';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import Image from 'next/image';
@@ -57,8 +57,8 @@ const browseItems = [
     { name: 'Tumblr', description: 'A microblogging and social networking platform that allows users to share...', icon: <Image src="https://upload.wikimedia.org/wikipedia/commons/4/43/Tumblr.svg" alt="Tumblr" width={24} height={24} className="w-full h-full object-contain p-1" /> },
     { name: 'Flickr', description: 'A popular platform for sharing photos and videos. It is popular among...', icon: <Image src="https://upload.wikimedia.org/wikipedia/commons/e/e3/Flickr_logo.svg" alt="Flickr" width={24} height={24} className="w-full h-full object-contain" /> },
     { name: 'LINE', description: 'A Japanese messaging app that combines messaging with e-commerc...', icon: <Image src="https://upload.wikimedia.org/wikipedia/commons/4/41/LINE_logo.svg" alt="LINE" width={24} height={24} className="w-full h-full object-contain" /> },
-    { name: 'Douyin', description: 'One of the most popular short-form video content-sharing platforms in...', icon: <AlignJustify /> },
-    { name: 'Messenger', description: 'A messaging app integrated with Facebook that allows users to send...', icon: <AlignJustify /> },
+    { name: 'Douyin', description: 'One of the most popular short-form video content-sharing platforms in...', icon: <Image src="https://upload.wikimedia.org/wikipedia/commons/e/e3/Tencent_QQ.svg" alt="Douyin" width={24} height={24} className="w-full h-full object-contain" /> },
+    { name: 'Messenger', description: 'A messaging app integrated with Facebook that allows users to send...', icon: <Image src="https://upload.wikimedia.org/wikipedia/commons/b/be/Facebook_Messenger_logo_2020.svg" alt="Messenger" width={24} height={24} className="w-full h-full object-contain" /> },
 ];
 
 
@@ -196,69 +196,22 @@ export function Header() {
       ref={headerRef}
       className={headerClasses}
     >
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-2 sm:px-3 lg:px-4">
-        <div className="flex items-center space-x-8">
-          <Link href="/" className={brandClasses}>
-            PINDVD
-          </Link>
-          <nav className="hidden md:flex">
-            <ul className="flex items-center space-x-6">
-               <li>
-                  <button onClick={() => setIsExploreMenuOpen(!isExploreMenuOpen)} className={cn(textClasses, 'flex items-center gap-1')}>
-                    <span className={navLinkInnerClasses}>Explore</span>
-                    <ChevronDown className={cn('h-4 w-4 transition-transform', isExploreMenuOpen && 'rotate-180')} />
-                  </button>
-               </li>
-              {navItems.map((item) => (
-                <li key={item.name}>
-                  <Link
-                    href={item.href}
-                    className={textClasses}
-                  >
-                    <span className={navLinkInnerClasses}>{item.name}</span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
-        </div>
-        <div className="flex items-center space-x-4">
-          <div className="hidden md:flex items-center space-x-4">
-            {user ? (
-              <>
-                <span className={welcomeTextClasses}>
-                  Welcome, {username}
-                </span>
-                <Link href="/dashboard">
-                  <Button>Go to Dashboard</Button>
-                </Link>
-                <Button variant="ghost" onClick={handleSignOut} className={cn('transition-colors', isScrolled ? 'text-white hover:bg-white/10' : 'text-black hover:bg-black/5')}>
-                  Sign Out
-                </Button>
-              </>
-            ) : (
-              <>
-                <Link href="/authentication">
-                  <Button variant="outline" className={outlineButtonClasses}>Log In</Button>
-                </Link>
-                <Link href="/authentication">
-                  <Button className="btn-gradient">Start Free Trial</Button>
-                </Link>
-              </>
-            )}
-          </div>
-           <Sheet>
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+        <div className="flex items-center gap-4">
+          <Sheet>
               <SheetTrigger asChild>
-                <Button variant="ghost" className={cn("md:hidden", isScrolled ? "text-white hover:bg-white/10" : "text-black hover:bg-black/5")}>
-                    <AlignJustify className="h-6 w-6" />
+                <Button variant="ghost" size="icon" className={cn("md:hidden", isScrolled ? "text-white hover:bg-white/10" : "text-black hover:bg-black/5")}>
+                    <PanelLeft className="h-6 w-6" />
                     <span className="sr-only">Toggle navigation menu</span>
                 </Button>
               </SheetTrigger>
-              <SheetContent side="left" className={cn("flex flex-col", isScrolled ? "bg-black border-gray-800 text-white" : "bg-white border-gray-200 text-black")}>
-                <nav className="grid gap-y-8 pt-6">
+              <SheetContent side="left" className={cn("flex flex-col p-0", isScrolled ? "bg-black border-gray-800 text-white" : "bg-white border-gray-200 text-black")}>
+                <div className="p-4 border-b">
                    <Link href="/" className={brandClasses}>
                         PINDVD
                     </Link>
+                </div>
+                <nav className="flex flex-col gap-y-4 p-4">
                     <ul className="flex flex-col gap-y-4">
                         {navItems.map((item) => (
                             <li key={`mobile-${item.name}`}>
@@ -273,7 +226,7 @@ export function Header() {
                             </li>
                         ))}
                     </ul>
-                     <div className="flex flex-col gap-y-4">
+                     <div className="flex flex-col gap-y-4 pt-4 border-t">
                         {user ? (
                             <>
                             <SheetClose asChild>
@@ -303,6 +256,53 @@ export function Header() {
                 </nav>
               </SheetContent>
             </Sheet>
+          <Link href="/" className={cn(brandClasses, "md:mr-4")}>
+            PINDVD
+          </Link>
+          <nav className="hidden md:flex">
+            <ul className="flex items-center space-x-6">
+               <li>
+                  <button onClick={() => setIsExploreMenuOpen(!isExploreMenuOpen)} className={cn(textClasses, 'flex items-center gap-1')}>
+                    <span className={navLinkInnerClasses}>Explore</span>
+                    <ChevronDown className={cn('h-4 w-4 transition-transform', isExploreMenuOpen && 'rotate-180')} />
+                  </button>
+               </li>
+              {navItems.map((item) => (
+                <li key={item.name}>
+                  <Link
+                    href={item.href}
+                    className={textClasses}
+                  >
+                    <span className={navLinkInnerClasses}>{item.name}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        </div>
+        <div className="hidden md:flex items-center space-x-4">
+            {user ? (
+              <>
+                <span className={welcomeTextClasses}>
+                  Welcome, {username}
+                </span>
+                <Link href="/dashboard">
+                  <Button>Go to Dashboard</Button>
+                </Link>
+                <Button variant="ghost" onClick={handleSignOut} className={cn('transition-colors', isScrolled ? 'text-white hover:bg-white/10' : 'text-black hover:bg-black/5')}>
+                  Sign Out
+                </Button>
+              </>
+            ) : (
+              <>
+                <Link href="/authentication">
+                  <Button variant="outline" className={outlineButtonClasses}>Log In</Button>
+                </Link>
+                <Link href="/authentication">
+                  <Button className="btn-gradient">Start Free Trial</Button>
+                </Link>
+              </>
+            )}
         </div>
       </div>
        <div className={cn(

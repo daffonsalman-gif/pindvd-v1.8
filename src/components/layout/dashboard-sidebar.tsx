@@ -71,35 +71,39 @@ const SidebarContent = ({ onLinkClick }: { onLinkClick?: () => void }) => {
   return (
      <div className="flex-1 space-y-2 overflow-y-auto">
         <p className="text-xs text-muted-foreground px-4 mb-2">MENU</p>
-        {menuItems.map((item) => (
-          <Button
-            key={item.name}
-            variant={pathname === item.href ? 'secondary' : 'ghost'}
-            className="w-full justify-start text-sm font-medium"
-            onClick={() => handleLinkClick(item.href)}
-          >
-            <item.icon className="h-5 w-5 mr-3" />
-            <span className="flex-1">{item.name}</span>
-            {item.badge !== undefined && (
-              <Badge variant="destructive" className="h-5 w-5 flex items-center justify-center p-0">{item.badge}</Badge>
-            )}
-          </Button>
-        ))}
+        <nav className="flex-1 space-y-2 px-2">
+            {menuItems.map((item) => (
+            <Button
+                key={item.name}
+                variant={pathname === item.href ? 'secondary' : 'ghost'}
+                className="w-full justify-start text-sm font-medium"
+                onClick={() => handleLinkClick(item.href)}
+            >
+                <item.icon className="h-5 w-5 mr-3" />
+                <span className="flex-1">{item.name}</span>
+                {item.badge !== undefined && (
+                <Badge variant="destructive" className="h-5 w-5 flex items-center justify-center p-0">{item.badge}</Badge>
+                )}
+            </Button>
+            ))}
+        </nav>
         <p className="text-xs text-muted-foreground px-4 pt-4 mb-2">
           MARKETING TOOLS
         </p>
-        {marketingTools.map((item) => (
-          <Button
-            key={item.name}
-            variant={pathname === item.href ? 'secondary' : 'ghost'}
-            className="w-full justify-start text-sm font-medium"
-            onClick={() => handleLinkClick(item.href)}
-          >
-            <item.icon className="h-5 w-5 mr-3" />
-            <span className='flex-1'>{item.name}</span>
-          </Button>
-        ))}
-        <div className="pt-4">
+        <nav className="flex-1 space-y-2 px-2">
+            {marketingTools.map((item) => (
+            <Button
+                key={item.name}
+                variant={pathname === item.href ? 'secondary' : 'ghost'}
+                className="w-full justify-start text-sm font-medium"
+                onClick={() => handleLinkClick(item.href)}
+            >
+                <item.icon className="h-5 w-5 mr-3" />
+                <span className='flex-1'>{item.name}</span>
+            </Button>
+            ))}
+        </nav>
+        <div className="pt-4 px-2">
             <Button variant="ghost" className="w-full justify-start" onClick={handleSignOut}>
             <LogOut className="h-5 w-5 mr-3" />
             Logout
@@ -132,10 +136,12 @@ export function DashboardSidebar() {
                         <span className="sr-only">Toggle navigation menu</span>
                     </Button>
                 </SheetTrigger>
-                <SheetContent side="left" className="flex flex-col">
-                    <Link href="/" className="text-2xl font-bold mb-4 text-primary">
-                        PINDVD
-                    </Link>
+                <SheetContent side="left" className="flex flex-col p-0">
+                    <div className="p-4 border-b">
+                      <Link href="/" className="text-2xl font-bold text-primary">
+                          PINDVD
+                      </Link>
+                    </div>
                     <SidebarContent onLinkClick={() => setSheetOpen(false)} />
                 </SheetContent>
             </Sheet>
@@ -151,12 +157,12 @@ export function DashboardSidebar() {
 
   return (
     <aside className="hidden md:flex w-64 bg-sidebar text-sidebar-foreground p-4 flex-col border-r h-screen sticky top-0">
-      <Link href="/" className="text-3xl font-bold mb-8 text-primary">
-        PINDVD
-      </Link>
-      <nav className="flex-1 space-y-2 overflow-y-auto">
-        <SidebarContent />
-      </nav>
+      <div className="p-2">
+        <Link href="/" className="text-3xl font-bold text-primary">
+          PINDVD
+        </Link>
+      </div>
+      <SidebarContent />
     </aside>
   );
 }
