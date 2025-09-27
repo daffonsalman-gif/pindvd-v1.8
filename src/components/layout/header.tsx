@@ -15,7 +15,8 @@ import {
     Search, 
     AppWindow, 
     Puzzle,
-    Menu
+    Menu,
+    ChevronLeft
 } from 'lucide-react';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import Image from 'next/image';
@@ -67,6 +68,7 @@ const browseItems = [
     { name: 'Messenger', description: 'A messaging app integrated with Facebook that allows users to send...', icon: <Image src="https://upload.wikimedia.org/wikipedia/commons/b/be/Facebook_Messenger_logo_2020.svg" alt="Messenger" width={24} height={24} className="w-full h-full object-contain" /> },
 ];
 
+type MobileSubView = 'browse' | 'apps' | 'integrations' | null;
 
 export function Header() {
   const [isHidden, setIsHidden] = useState(false);
@@ -77,6 +79,7 @@ export function Header() {
   const [mounted, setMounted] = useState(false);
   const [isExploreMenuOpen, setIsExploreMenuOpen] = useState(false);
   const [activeExploreTab, setActiveExploreTab] = useState('Browse');
+  const [mobileSubView, setMobileSubView] = useState<MobileSubView>(null);
   const router = useRouter();
   const pathname = usePathname();
   const headerRef = useRef<HTMLElement>(null);
@@ -148,6 +151,7 @@ export function Header() {
   useEffect(() => {
     // Close explore menu on route change
     setIsExploreMenuOpen(false);
+    setMobileSubView(null);
   }, [pathname]);
 
   const handleSignOut = async () => {
@@ -197,6 +201,57 @@ export function Header() {
     );
   }
 
+  const renderMobileSubView = () => {
+    let title = '';
+    let content;
+
+    switch (mobileSubView) {
+        case 'browse':
+            title = 'Browse';
+            content = (
+                <ScrollArea className="h-full">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        {browseItems.map((item) => (
+                            <div key={item.name} className="flex items-start p-2 rounded-lg cursor-pointer">
+                                <div className={cn("rounded-lg mr-3 flex items-center justify-center h-10 w-10", isScrolled ? 'bg-gray-800/50 text-gray-300' : 'bg-gray-100 text-gray-600')}>
+                                    {item.icon}
+                                </div>
+                                <div>
+                                    <p className={cn("font-semibold text-sm", isScrolled ? 'text-white' : 'text-black')}>{item.name}</p>
+                                    <p className={cn("text-xs", isScrolled ? 'text-gray-400' : 'text-muted-foreground')}>{item.description}</p>
+                                </div>
+                            </div>
+                        ))}
+                    </div>
+                </ScrollArea>
+            );
+            break;
+        case 'apps':
+            title = 'Link Apps';
+            content = <p>Content for Link Apps...</p>;
+            break;
+        case 'integrations':
+            title = 'Integrations';
+            content = <p>Content for Integrations...</p>;
+            break;
+        default:
+            return null;
+    }
+
+    return (
+        <div className="absolute inset-0 bg-background z-10 flex flex-col transition-transform duration-300"
+            style={{ transform: mobileSubView ? 'translateX(0%)' : 'translateX(100%)' }}>
+             <SheetHeader className={cn("p-4 border-b flex flex-row items-center", isScrolled ? "border-gray-800" : "border-gray-200")}>
+                <Button variant="ghost" size="icon" onClick={() => setMobileSubView(null)}>
+                    <ChevronLeft className="h-6 w-6" />
+                </Button>
+                <SheetTitle className="text-lg">{title}</SheetTitle>
+            </SheetHeader>
+            <div className="p-4 flex-1 overflow-y-auto">{content}</div>
+        </div>
+    );
+  }
+
   return (
     <header
       ref={headerRef}
@@ -204,85 +259,97 @@ export function Header() {
     >
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         <div className="flex items-center gap-4">
-            <Sheet>
+            <Sheet onOpenChange={(open) => !open && setMobileSubView(null)}>
                 <SheetTrigger asChild>
-                    <Button variant="ghost" size="icon" className={cn("md:hidden", isScrolled ? "text-white hover:bg-white/10" : "text-black hover:bg-black/5")}>
-                        <Menu className="h-6 w-6" />
+                    <Button variant="outline" size="icon" className={cn("shrink-0 md:hidden", isScrolled ? "border-gray-700 text-white hover:bg-white/10" : "border-gray-200 text-black hover:bg-black/5")}>
+                        <Menu className="h-5 w-5" />
                         <span className="sr-only">Toggle navigation menu</span>
                     </Button>
                 </SheetTrigger>
-                <SheetContent side="left" className={cn("flex flex-col p-0", isScrolled ? "bg-black border-gray-800 text-white" : "bg-white border-gray-200 text-black")}>
-                    <SheetHeader className="p-4 border-b">
+                <SheetContent side="left" className={cn("flex flex-col p-0 w-full", isScrolled ? "bg-black border-gray-800 text-white" : "bg-white border-gray-200 text-black")}>
+                    <SheetHeader className={cn("p-4 border-b", isScrolled ? "border-gray-800" : "border-gray-200")}>
                          <SheetTitle className="sr-only">Mobile Menu</SheetTitle>
                          <Link href="/" className={brandClasses}>
                               PINDVD
                           </Link>
                     </SheetHeader>
-                    <nav className="flex flex-col gap-y-4 p-4">
-                        <Accordion type="single" collapsible className="w-full">
-                            <AccordionItem value="explore" className="border-b-0">
-                                <AccordionTrigger className="text-lg font-medium hover:no-underline py-2">Explore</AccordionTrigger>
-                                <AccordionContent className="pl-4">
-                                    <ul className="flex flex-col gap-y-2 pt-2">
-                                        {exploreTabs.map((tab) => (
-                                            <li key={`mobile-explore-${tab.name}`}>
-                                                <SheetClose asChild>
-                                                    <Link
-                                                        href={tab.href}
-                                                        className="flex items-center gap-3 text-base font-normal text-muted-foreground"
-                                                    >
-                                                        <tab.icon className="h-5 w-5" />
-                                                        {tab.name}
-                                                    </Link>
-                                                </SheetClose>
+                    <div className="relative flex-1 overflow-hidden">
+                        <div className={cn("absolute inset-0 transition-transform duration-300", mobileSubView ? 'transform -translate-x-full' : 'transform translate-x-0')}>
+                            <ScrollArea className="h-full">
+                               <nav className="flex flex-col gap-y-4 p-4">
+                                    <Accordion type="single" collapsible className="w-full">
+                                        <AccordionItem value="explore" className="border-b-0">
+                                            <AccordionTrigger className="text-lg font-medium hover:no-underline py-2">Explore</AccordionTrigger>
+                                            <AccordionContent className="pl-4">
+                                                <ul className="flex flex-col gap-y-2 pt-2">
+                                                    <li>
+                                                        <button onClick={() => setMobileSubView('browse')} className="flex items-center gap-3 text-base font-normal text-muted-foreground w-full">
+                                                            <Search className="h-5 w-5" />
+                                                            Browse
+                                                        </button>
+                                                    </li>
+                                                    <li>
+                                                        <button onClick={() => setMobileSubView('apps')} className="flex items-center gap-3 text-base font-normal text-muted-foreground w-full">
+                                                            <AppWindow className="h-5 w-5" />
+                                                            Link Apps
+                                                        </button>
+                                                    </li>
+                                                    <li>
+                                                         <button onClick={() => setMobileSubView('integrations')} className="flex items-center gap-3 text-base font-normal text-muted-foreground w-full">
+                                                            <Puzzle className="h-5 w-5" />
+                                                            Integration
+                                                        </button>
+                                                    </li>
+                                                </ul>
+                                            </AccordionContent>
+                                        </AccordionItem>
+                                    </Accordion>
+                                    <ul className="flex flex-col gap-y-4">
+                                        {navItems.map((item) => (
+                                            <li key={`mobile-${item.name}`}>
+                                            <SheetClose asChild>
+                                                <Link
+                                                    href={item.href}
+                                                    className="text-lg font-medium"
+                                                >
+                                                    {item.name}
+                                                </Link>
+                                            </SheetClose>
                                             </li>
                                         ))}
                                     </ul>
-                                </AccordionContent>
-                            </AccordionItem>
-                        </Accordion>
-                        <ul className="flex flex-col gap-y-4">
-                            {navItems.map((item) => (
-                                <li key={`mobile-${item.name}`}>
-                                <SheetClose asChild>
-                                    <Link
-                                        href={item.href}
-                                        className="text-lg font-medium"
-                                    >
-                                        {item.name}
-                                    </Link>
-                                </SheetClose>
-                                </li>
-                            ))}
-                        </ul>
-                        <div className="flex flex-col gap-y-4 pt-4 border-t">
-                            {user ? (
-                                <>
-                                <SheetClose asChild>
-                                    <Link href="/dashboard">
-                                        <Button className="w-full">Go to Dashboard</Button>
-                                    </Link>
-                                </SheetClose>
-                                <Button variant="ghost" onClick={handleSignOut} className="w-full">
-                                    Sign Out
-                                </Button>
-                                </>
-                            ) : (
-                                <>
-                                <SheetClose asChild>
-                                    <Link href="/authentication">
-                                        <Button variant="outline" className={cn("w-full", outlineButtonClasses)}>Log In</Button>
-                                    </Link>
-                                </SheetClose>
-                                <SheetClose asChild>
-                                    <Link href="/authentication">
-                                        <Button className="w-full btn-gradient">Start Free Trial</Button>
-                                    </Link>
-                                </SheetClose>
-                                </>
-                            )}
+                                    <div className="flex flex-col gap-y-4 pt-4 border-t">
+                                        {user ? (
+                                            <>
+                                            <SheetClose asChild>
+                                                <Link href="/dashboard">
+                                                    <Button className="w-full">Go to Dashboard</Button>
+                                                </Link>
+                                            </SheetClose>
+                                            <Button variant="ghost" onClick={handleSignOut} className="w-full">
+                                                Sign Out
+                                            </Button>
+                                            </>
+                                        ) : (
+                                            <>
+                                            <SheetClose asChild>
+                                                <Link href="/authentication">
+                                                    <Button variant="outline" className={cn("w-full", outlineButtonClasses)}>Log In</Button>
+                                                </Link>
+                                            </SheetClose>
+                                            <SheetClose asChild>
+                                                <Link href="/authentication">
+                                                    <Button className="w-full btn-gradient">Start Free Trial</Button>
+                                                </Link>
+                                            </SheetClose>
+                                            </>
+                                        )}
+                                    </div>
+                                </nav>
+                            </ScrollArea>
                         </div>
-                    </nav>
+                        {renderMobileSubView()}
+                    </div>
                 </SheetContent>
             </Sheet>
           <Link href="/" className={cn(brandClasses, "md:mr-4")}>
