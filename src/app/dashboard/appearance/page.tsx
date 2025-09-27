@@ -1,5 +1,3 @@
-
-
 'use client';
 
 import { Badge } from '@/components/ui/badge';
@@ -67,8 +65,8 @@ export default function AppearancePage() {
         </div>
 
         <Card>
-          <CardContent className="p-4 flex items-center gap-2">
-            <div className="flex-grow flex items-center gap-2 bg-muted/50 rounded-lg p-2">
+          <CardContent className="p-4 flex flex-col sm:flex-row items-center gap-2">
+            <div className="flex-grow flex items-center gap-2 bg-muted/50 rounded-lg p-2 w-full">
               <p className="text-muted-foreground text-sm font-medium pl-2">
                 My Pin:
               </p>
@@ -77,14 +75,16 @@ export default function AppearancePage() {
                 className="bg-transparent border-none focus-visible:ring-0 text-sm"
               />
             </div>
-            <Button variant="outline" size="sm">
-              <Share2 className="mr-2 h-4 w-4" />
-              Share
-            </Button>
-            <Button size="sm">
-              <Wand2 className="mr-2 h-4 w-4" />
-              Customize URL
-            </Button>
+            <div className="flex gap-2 w-full sm:w-auto">
+                <Button variant="outline" size="sm" className="flex-1 sm:flex-none">
+                <Share2 className="mr-2 h-4 w-4" />
+                Share
+                </Button>
+                <Button size="sm" className="flex-1 sm:flex-none">
+                <Wand2 className="mr-2 h-4 w-4" />
+                Customize URL
+                </Button>
+            </div>
           </CardContent>
         </Card>
 
@@ -97,7 +97,7 @@ export default function AppearancePage() {
             This change will affect your product detail page as well
           </p>
 
-          <RadioGroup defaultValue="classic" className="grid grid-cols-3 gap-4">
+          <RadioGroup defaultValue="classic" className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div>
               <RadioGroupItem
                 value="classic"
@@ -165,7 +165,7 @@ export default function AppearancePage() {
           </RadioGroup>
         </div>
 
-        <div className="grid grid-cols-2 gap-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
           <div className="space-y-2">
             <h3 className="font-medium">Banner</h3>
             <Card className="aspect-[1200/628] w-full flex flex-col items-center justify-center bg-muted/50 border-dashed relative">
@@ -242,7 +242,7 @@ export default function AppearancePage() {
           <div className="flex items-center gap-2">
             <h3 className="font-medium text-lg">Template</h3>
           </div>
-          <RadioGroup defaultValue="classic" className="grid grid-cols-4 gap-4">
+          <RadioGroup defaultValue="classic" className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
             {templates.map((template) => (
               <div key={template.id}>
                 <RadioGroupItem
@@ -294,7 +294,7 @@ export default function AppearancePage() {
 
         <Card className="p-6">
           <h3 className="font-medium text-lg mb-4">Background</h3>
-          <div className="grid grid-cols-3 gap-4 mb-4">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-4">
             <div className="flex flex-col items-center">
               <div className="w-full h-24 rounded-lg bg-teal-500 mb-2"></div>
               <p className="text-sm font-semibold">Flat Color</p>
@@ -345,7 +345,7 @@ export default function AppearancePage() {
           <div className="space-y-6">
             <div>
               <Label className="text-sm font-medium">Button Style</Label>
-              <RadioGroup defaultValue="fill" className="grid grid-cols-2 gap-4 mt-2">
+              <RadioGroup defaultValue="fill" className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-2">
                 <div>
                   <RadioGroupItem value="fill" id="fill" className="peer sr-only" />
                   <Label htmlFor="fill" className="flex flex-col items-center justify-center rounded-md border-2 border-muted bg-popover p-4 hover:bg-accent hover:text-accent-foreground peer-data-[state=checked]:border-primary [&:has([data-state=checked])]:border-primary cursor-pointer">
@@ -365,14 +365,14 @@ export default function AppearancePage() {
             
             <div>
               <Label className="text-sm font-medium">Button Shape</Label>
-              <div className="grid grid-cols-3 gap-4 mt-2">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-2">
                  <Button variant="outline" className="h-12 rounded-md">Call to Action</Button>
                  <Button variant="outline" className="h-12 rounded-lg">Call to Action</Button>
                  <Button variant="outline" className="h-12 rounded-full">Call to Action</Button>
               </div>
             </div>
             
-            <div className="grid grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                     <Label htmlFor="blockColor" className="text-sm font-medium">Block Color</Label>
                     <div className="flex items-center gap-2 mt-1">
@@ -398,7 +398,9 @@ export default function AppearancePage() {
         </Card>
 
       </div>
-      <PhonePreview />
+      <div className="hidden lg:block">
+        <PhonePreview />
+      </div>
     </div>
   );
 }

@@ -52,8 +52,8 @@ export default function StatisticsPage() {
         </div>
 
         <Card>
-          <CardContent className="p-4 flex items-center gap-2">
-            <div className="flex-grow flex items-center gap-2 bg-muted/50 rounded-lg p-2">
+          <CardContent className="p-4 flex flex-col sm:flex-row items-center gap-2">
+            <div className="flex-grow flex items-center gap-2 bg-muted/50 rounded-lg p-2 w-full">
               <p className="text-muted-foreground text-sm font-medium pl-2">
                 My PINDVD:
               </p>
@@ -62,14 +62,16 @@ export default function StatisticsPage() {
                 className="bg-transparent border-none focus-visible:ring-0 text-sm"
               />
             </div>
-            <Button variant="outline" size="sm">
-              <Share2 className="mr-2 h-4 w-4" />
-              Share
-            </Button>
-            <Button size="sm">
-              <Wand2 className="mr-2 h-4 w-4" />
-              Customize URL
-            </Button>
+            <div className="flex gap-2 w-full sm:w-auto">
+                <Button variant="outline" size="sm" className="flex-1 sm:flex-none">
+                <Share2 className="mr-2 h-4 w-4" />
+                Share
+                </Button>
+                <Button size="sm" className="flex-1 sm:flex-none">
+                <Wand2 className="mr-2 h-4 w-4" />
+                Customize URL
+                </Button>
+            </div>
           </CardContent>
         </Card>
 
@@ -86,7 +88,7 @@ export default function StatisticsPage() {
 
         <Card>
           <CardHeader>
-            <div className="flex justify-between items-center">
+            <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
               <CardTitle>Total Views & Clicks</CardTitle>
               <Button variant="outline" size="sm">
                 <Calendar className="mr-2 h-4 w-4" />
@@ -177,7 +179,7 @@ export default function StatisticsPage() {
 
         <Card>
           <CardHeader>
-            <div className="flex justify-between items-center">
+            <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
               <CardTitle>Total Sales</CardTitle>
               <Button variant="outline" size="sm">
                 <Calendar className="mr-2 h-4 w-4" />
@@ -245,7 +247,7 @@ export default function StatisticsPage() {
         
         <Card>
           <CardHeader>
-            <div className="flex justify-between items-center">
+            <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
               <CardTitle>Page Views</CardTitle>
               <Button variant="outline" size="sm">
                 <Calendar className="mr-2 h-4 w-4" />
@@ -267,7 +269,7 @@ export default function StatisticsPage() {
         
         <Card>
           <CardHeader>
-            <div className="flex justify-between items-center">
+            <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
               <CardTitle>Social Icon Clicks</CardTitle>
               <Button variant="outline" size="sm">
                 <Calendar className="mr-2 h-4 w-4" />
@@ -285,11 +287,3 @@ export default function StatisticsPage() {
               </Button>
             </div>
           </CardContent>
-        </Card>
-      </div>
-      <PhonePreview />
-    </div>
-  );
-}
-
-    

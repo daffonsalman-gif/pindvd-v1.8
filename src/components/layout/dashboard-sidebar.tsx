@@ -16,12 +16,20 @@ import {
   MessageSquare,
   Ticket,
   LogOut,
+  PanelLeft,
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { signOut } from 'firebase/auth';
 import { auth } from '@/lib/firebase';
+import { useState, useEffect } from 'react';
+import {
+  Sheet,
+  SheetContent,
+  SheetTrigger,
+} from "@/components/ui/sheet"
+
 
 const menuItems = [
   { name: 'Home', href: '/dashboard', icon: Home },
@@ -40,7 +48,7 @@ const marketingTools = [
   { name: 'Vouchers', href: '/dashboard/vouchers', icon: Ticket },
 ];
 
-export function DashboardSidebar() {
+const SidebarContent = ({ onLinkClick }: { onLinkClick?: () => void }) => {
   const pathname = usePathname();
   const router = useRouter();
 
@@ -52,58 +60,103 @@ export function DashboardSidebar() {
       console.error('Error signing out:', error);
     }
   };
+  
+  const handleLinkClick = (href: string) => {
+    router.push(href);
+    if (onLinkClick) {
+      onLinkClick();
+    }
+  }
 
   return (
-    <aside className="w-64 bg-sidebar text-sidebar-foreground p-4 flex-col border-r h-screen sticky top-0 flex">
-      <Link href="/" className="text-3xl font-bold mb-8 text-primary">
-        PINDVD
-      </Link>
-      <nav className="flex-1 space-y-2 overflow-y-auto">
+     <div className="flex-1 space-y-2 overflow-y-auto">
         <p className="text-xs text-muted-foreground px-4 mb-2">MENU</p>
         {menuItems.map((item) => (
-          <Link
+          <Button
             key={item.name}
-            href={item.href}
-            className={cn(
-              'flex items-center px-4 py-2 rounded-lg text-sm font-medium transition-transform ease-in-out duration-200',
-              pathname === item.href
-                ? 'bg-sidebar-active text-sidebar-active-foreground shadow-sm'
-                : 'hover:bg-sidebar-hover hover:text-sidebar-hover-foreground hover:translate-x-1'
-            )}
+            variant={pathname === item.href ? 'secondary' : 'ghost'}
+            className="w-full justify-start text-sm font-medium"
+            onClick={() => handleLinkClick(item.href)}
           >
             <item.icon className="h-5 w-5 mr-3" />
             <span className="flex-1">{item.name}</span>
             {item.badge !== undefined && (
               <Badge variant="destructive" className="h-5 w-5 flex items-center justify-center p-0">{item.badge}</Badge>
             )}
-          </Link>
+          </Button>
         ))}
-        <p className="text-xs text-muted-foreground px-4 mt-6 mb-2">
+        <p className="text-xs text-muted-foreground px-4 pt-4 mb-2">
           MARKETING TOOLS
         </p>
         {marketingTools.map((item) => (
-          <Link
+          <Button
             key={item.name}
-            href={item.href}
-            className={cn(
-              'flex items-center px-4 py-2 rounded-lg text-sm font-medium transition-transform ease-in-out duration-200',
-              pathname === item.href
-                ? 'bg-sidebar-active text-sidebar-active-foreground shadow-sm'
-                : 'hover:bg-sidebar-hover hover:text-sidebar-hover-foreground hover:translate-x-1'
-            )}
+            variant={pathname === item.href ? 'secondary' : 'ghost'}
+            className="w-full justify-start text-sm font-medium"
+            onClick={() => handleLinkClick(item.href)}
           >
             <item.icon className="h-5 w-5 mr-3" />
             <span className='flex-1'>{item.name}</span>
-            {item.beta && <Badge variant="secondary">Beta</Badge>}
-          </Link>
+          </Button>
         ))}
-      </nav>
-      <div className="mt-auto">
-        <Button variant="ghost" className="w-full justify-start" onClick={handleSignOut}>
-          <LogOut className="h-5 w-5 mr-3" />
-          Logout
-        </Button>
+        <div className="pt-4">
+            <Button variant="ghost" className="w-full justify-start" onClick={handleSignOut}>
+            <LogOut className="h-5 w-5 mr-3" />
+            Logout
+            </Button>
+        </div>
       </div>
+  )
+}
+
+export function DashboardSidebar() {
+  const [isMobile, setIsMobile] = useState(false);
+  const [isSheetOpen, setSheetOpen] = useState(false);
+
+  useEffect(() => {
+    const checkScreenSize = () => {
+      setIsMobile(window.innerWidth < 768);
+    };
+    checkScreenSize();
+    window.addEventListener('resize', checkScreenSize);
+    return () => window.removeEventListener('resize', checkScreenSize);
+  }, []);
+
+  if (isMobile) {
+    return (
+        <header className="sticky top-0 z-40 flex h-14 items-center gap-4 border-b bg-background px-4 sm:px-6">
+            <Sheet open={isSheetOpen} onOpenChange={setSheetOpen}>
+                <SheetTrigger asChild>
+                    <Button variant="outline" size="icon" className="shrink-0">
+                        <PanelLeft className="h-5 w-5" />
+                        <span className="sr-only">Toggle navigation menu</span>
+                    </Button>
+                </SheetTrigger>
+                <SheetContent side="left" className="flex flex-col">
+                    <Link href="/" className="text-2xl font-bold mb-4 text-primary">
+                        PINDVD
+                    </Link>
+                    <SidebarContent onLinkClick={() => setSheetOpen(false)} />
+                </SheetContent>
+            </Sheet>
+            <div className="flex-1">
+                 <Link href="/" className="text-2xl font-bold text-primary">
+                    PINDVD
+                </Link>
+            </div>
+        </header>
+    )
+  }
+
+
+  return (
+    <aside className="hidden md:flex w-64 bg-sidebar text-sidebar-foreground p-4 flex-col border-r h-screen sticky top-0">
+      <Link href="/" className="text-3xl font-bold mb-8 text-primary">
+        PINDVD
+      </Link>
+      <nav className="flex-1 space-y-2 overflow-y-auto">
+        <SidebarContent />
+      </nav>
     </aside>
   );
 }

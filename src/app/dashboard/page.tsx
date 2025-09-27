@@ -54,18 +54,12 @@ const chartData = [
   { date: '14 Sep', views: 0, clicks: 0 },
   { date: '15 Sep', views: 0, clicks: 0 },
   { date: '16 Sep', views: 0, clicks: 0 },
-  { date: '17 Sep', views: 0, clicks: 0 },
-  { date: '18 Sep', views: 0, clicks: 0 },
-  { date: '19 Sep', views: 0, clicks: 0 },
-  { date: '20 Sep', views: 0, clicks: 0 },
-  { date: '21 Sep', views: 0, clicks: 0 },
 ];
 
 export default function DashboardPage() {
   const [user, setUser] = useState<User | null>(null);
-  const [userData, setUserData] = useState<{ name: string; username: string } | null>(null);
+  const [userData, setUserData] = useState<any | null>(null);
   const [loading, setLoading] = useState(true);
-  const userImage = PlaceHolderImages.find((img) => img.id === 'creator-daffon');
 
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, async (currentUser) => {
@@ -75,174 +69,191 @@ export default function DashboardPage() {
           const userDocRef = doc(db, 'users', currentUser.uid);
           const userDoc = await getDoc(userDocRef);
           if (userDoc.exists()) {
-            const data = userDoc.data();
-            setUserData({ name: data.name, username: data.username });
+            setUserData(userDoc.data());
           }
         } catch (error) {
-          console.error("Error fetching user data: ", error);
+          console.error("Error fetching user data for dashboard: ", error);
+        } finally {
+          setLoading(false);
         }
+      } else {
+        setLoading(false);
       }
-      setLoading(false);
     });
 
     return () => unsubscribe();
   }, []);
 
+  const getImage = (id: string) => PlaceHolderImages.find((img) => img.id === id);
+  const creatorImage = getImage(userData?.photoId || 'creator-daffon');
+
+  if (loading) {
+    return (
+      <div className="space-y-6">
+        <div className="flex justify-between items-center">
+            <h1 className="text-3xl font-bold">Dashboard</h1>
+            <Button variant="ghost" size="icon">
+                <Bell className="h-6 w-6" />
+            </Button>
+        </div>
+        <div className="space-y-6 rounded-xl border p-6">
+            <div className="flex items-center space-x-4">
+                <Skeleton className="h-16 w-16 rounded-full" />
+                <div className="space-y-2">
+                    <Skeleton className="h-4 w-[250px]" />
+                    <Skeleton className="h-4 w-[200px]" />
+                </div>
+            </div>
+            <div className="flex flex-wrap gap-2">
+                <Skeleton className="h-9 w-24" />
+                <Skeleton className="h-9 w-32" />
+                <Skeleton className="h-9 w-28" />
+            </div>
+        </div>
+        <div className="space-y-6 rounded-xl border p-6">
+            <Skeleton className="h-6 w-1/2" />
+            <Skeleton className="h-[300px] w-full" />
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="space-y-6">
-      <div className="flex justify-between items-center">
-        <h1 className="text-3xl font-bold">Home</h1>
-        <Button variant="ghost" size="icon">
-          <Bell className="h-6 w-6" />
-        </Button>
+       <div className="flex justify-between items-center">
+            <h1 className="text-3xl font-bold">Dashboard</h1>
+            <Button variant="ghost" size="icon">
+                <Bell className="h-6 w-6" />
+            </Button>
+        </div>
+
+      <div className="space-y-6 rounded-xl border p-6">
+        <div className="flex items-center space-x-4">
+          {creatorImage && (
+            <div className="relative h-16 w-16">
+              <Image
+                src={creatorImage.imageUrl}
+                alt={creatorImage.description}
+                layout="fill"
+                className="rounded-full object-cover"
+                data-ai-hint={creatorImage.imageHint}
+              />
+            </div>
+          )}
+          <div>
+            <h2 className="text-xl font-bold">
+              Welcome back, {userData?.name || 'Creator'}!
+            </h2>
+            <p className="text-sm text-muted-foreground">
+              You have 0 new notifications
+            </p>
+          </div>
+        </div>
+        <div className="flex flex-wrap gap-2">
+          <Button variant="outline">
+            <Share className="mr-2 h-4 w-4" />
+            Share Your Page
+          </Button>
+          <Button>
+            <Plus className="mr-2 h-4 w-4" />
+            Add New Content
+          </Button>
+          <Button variant="secondary">Check New Features</Button>
+        </div>
       </div>
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        <div className="lg:col-span-2 space-y-6">
-          <Card>
-            <CardHeader className="flex flex-row items-center justify-between">
-              <CardTitle>Account</CardTitle>
-              <Button variant="ghost" size="sm">
-                Upgrade to PRO <ChevronRight className="h-4 w-4 ml-1" />
-              </Button>
-            </CardHeader>
-            <CardContent className="flex items-center space-x-4">
-              {userImage && (
-                <Image
-                  src={userImage.imageUrl}
-                  alt={userImage.description}
-                  width={64}
-                  height={64}
-                  className="rounded-full"
-                  data-ai-hint={userImage.imageHint}
+
+      <Card>
+        <CardHeader>
+          <CardTitle>What will you create today?</CardTitle>
+        </CardHeader>
+        <CardContent className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-4">
+          <Button variant="outline" className="h-auto justify-start p-4">
+            <Book className="mr-4 h-6 w-6 text-orange-500" />
+            <span className="font-semibold">Digital Product</span>
+          </Button>
+          <Button variant="outline" className="h-auto justify-start p-4">
+            <Film className="mr-4 h-6 w-6 text-blue-500" />
+            <span className="font-semibold">Course/Video</span>
+          </Button>
+          <Button variant="outline" className="h-auto justify-start p-4">
+            <Globe className="mr-4 h-6 w-6 text-green-500" />
+            <span className="font-semibold">Website</span>
+          </Button>
+          <Button variant="outline" className="h-auto justify-start p-4">
+            <ChevronRight className="mr-4 h-6 w-6 text-muted-foreground" />
+            <span className="font-semibold">See all</span>
+          </Button>
+        </CardContent>
+      </Card>
+
+      <Card>
+        <CardHeader>
+          <CardTitle>Page Views & Clicks</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <div className="flex items-center justify-between">
+            <Button variant="outline">
+              <CalendarIcon className="mr-2 h-4 w-4" />
+              This month
+            </Button>
+            <div className="flex items-center space-x-2">
+              <div className="flex items-center">
+                <span className="mr-2 h-2 w-2 rounded-full bg-blue-500"></span>
+                <span className="text-sm text-muted-foreground">Views</span>
+              </div>
+              <div className="flex items-center">
+                <span className="mr-2 h-2 w-2 rounded-full bg-green-500"></span>
+                <span className="text-sm text-muted-foreground">Clicks</span>
+              </div>
+            </div>
+          </div>
+          <div className="mt-4 h-64">
+            <ResponsiveContainer width="100%" height="100%">
+              <BarChart data={chartData}>
+                <XAxis dataKey="date" tickLine={false} axisLine={false} tick={{fontSize: 12}} />
+                <YAxis tickLine={false} axisLine={false} tick={{fontSize: 12}} />
+                <Tooltip
+                    contentStyle={{
+                        background: 'hsl(var(--background))',
+                        borderColor: 'hsl(var(--border))',
+                        borderRadius: 'var(--radius)',
+                    }}
                 />
-              )}
-              {loading ? (
-                <div className="space-y-2">
-                  <Skeleton className="h-6 w-24" />
-                  <Skeleton className="h-4 w-48" />
-                </div>
-              ) : userData ? (
-                 <div>
-                  <p className="font-semibold">{userData.name}</p>
-                  <p className="text-sm text-muted-foreground">
-                    https://pindvd.com/{userData.username}
-                  </p>
-                </div>
-              ) : (
-                <div>
-                    <p className="font-semibold">User</p>
-                    <p className="text-sm text-muted-foreground">
-                      https://pindvd.com/user
-                    </p>
-                </div>
-              )}
-              <Button variant="outline" size="sm" className="ml-auto">
-                <Share className="h-4 w-4 mr-2" /> Share
-              </Button>
-            </CardContent>
-            <CardContent>
-              <p className="text-sm font-medium mb-2">Start creating now!</p>
-              <div className="flex flex-wrap gap-2">
-                <Button variant="outline" size="sm">
-                  <Plus className="h-4 w-4 mr-2" /> Add Link
-                </Button>
-                <Button variant="outline" size="sm">
-                  <Globe className="h-4 w-4 mr-2" /> Digital Product
-                </Button>
-                <Button variant="outline" size="sm">
-                  <Book className="h-4 w-4 mr-2" /> Blog Content
-                </Button>
-                <Button variant="outline" size="sm">
-                  <Film className="h-4 w-4 mr-2" /> Course Video
-                </Button>
-                <Button variant="outline" size="sm">
-                  <Globe className="h-4 w-4 mr-2" /> Media Kit
-                </Button>
-              </div>
-            </CardContent>
-          </Card>
-          <Card>
-            <CardHeader>
-              <CardTitle>Total Views & Clicks</CardTitle>
-              <div className="flex items-center justify-between">
-                <div className="flex items-center space-x-4">
-                  <div className="flex items-center space-x-2">
-                    <div className="h-2 w-2 rounded-full bg-yellow-400"></div>
-                    <span className="text-sm">Views</span>
-                    <span className="font-bold">0</span>
-                  </div>
-                  <div className="flex items-center space-x-2">
-                    <div className="h-2 w-2 rounded-full bg-teal-400"></div>
-                    <span className="text-sm">Clicks</span>
-                    <span className="font-bold">0</span>
-                  </div>
-                </div>
-                <Button variant="outline">
-                  <CalendarIcon className="h-4 w-4 mr-2" />
-                  Select Date..
-                </Button>
-              </div>
-            </CardHeader>
-            <CardContent>
-              <ResponsiveContainer width="100%" height={300}>
-                <BarChart data={chartData}>
-                  <XAxis dataKey="date" tick={{ fontSize: 12 }} />
-                  <YAxis
-                    domain={[0, 1]}
-                    tick={{ fontSize: 12 }}
-                    ticks={[0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0]}
-                  />
-                  <Tooltip />
-                  <Bar dataKey="views" fill="#FBBF24" barSize={5} />
-                  <Bar dataKey="clicks" fill="#2DD4BF" barSize={5} />
-                </BarChart>
-              </ResponsiveContainer>
-            </CardContent>
-          </Card>
-        </div>
-        <div className="space-y-6">
-          <Card className="bg-gradient-to-br from-teal-400 to-green-500 text-white">
-            <CardHeader>
-              <CardTitle className="flex justify-between items-center">
-                <span>Earnings</span> <Eye className="h-5 w-5" />
-              </CardTitle>
-              <p className="text-2xl font-bold">IDR —.—,—</p>
-              <p className="text-xs">Payout Setting Page</p>
-            </CardHeader>
-            <CardContent>
-              <div className="bg-white/30 p-3 rounded-lg flex justify-between items-center">
-                <div>
-                  <p className="font-bold">PayMe link</p>
-                  <p className="text-xs">Verify your account to activate</p>
-                </div>
-                <Button variant="ghost" size="icon" className="text-white">
-                  <Send className="h-5 w-5" />
-                </Button>
-              </div>
-            </CardContent>
-          </Card>
-        </div>
-      </div>
-      <div className="fixed bottom-8 right-8">
-        <Button
-          size="icon"
-          className="rounded-full w-14 h-14 bg-black text-white hover:bg-gray-800"
-        >
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            width="24"
-            height="24"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            className="lucide lucide-message-circle"
-          >
-            <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" />
-          </svg>
-        </Button>
+                <Bar dataKey="views" fill="#3b82f6" radius={[4, 4, 0, 0]} />
+                <Bar dataKey="clicks" fill="#10b981" radius={[4, 4, 0, 0]} />
+              </BarChart>
+            </ResponsiveContainer>
+          </div>
+        </CardContent>
+      </Card>
+
+      <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+        <Card>
+          <CardHeader className="flex flex-row items-center justify-between">
+            <CardTitle>What's New</CardTitle>
+            <Button variant="ghost" size="icon">
+              <Eye className="h-5 w-5" />
+            </Button>
+          </CardHeader>
+          <CardContent>
+            <p className="text-sm text-muted-foreground">
+              Check out the latest features and updates from PINDVD.
+            </p>
+          </CardContent>
+        </Card>
+        <Card>
+          <CardHeader className="flex flex-row items-center justify-between">
+            <CardTitle>Get in Touch</CardTitle>
+             <Button variant="ghost" size="icon">
+              <Send className="h-5 w-5" />
+            </Button>
+          </CardHeader>
+          <CardContent>
+            <p className="text-sm text-muted-foreground">
+              Have questions? Our support team is here to help.
+            </p>
+          </CardContent>
+        </Card>
       </div>
     </div>
   );

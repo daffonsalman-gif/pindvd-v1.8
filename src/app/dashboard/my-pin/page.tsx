@@ -1,4 +1,3 @@
-
 'use client';
 
 import * as React from 'react';
@@ -381,8 +380,8 @@ export default function MyPinPage() {
           </div>
 
           <Card>
-            <CardContent className="p-4 flex items-center gap-2">
-              <div className="flex-grow flex items-center gap-2 bg-muted/50 rounded-lg p-2">
+            <CardContent className="p-4 flex flex-col sm:flex-row items-center gap-2">
+              <div className="flex-grow flex items-center gap-2 bg-muted/50 rounded-lg p-2 w-full">
                 <p className="text-muted-foreground text-sm font-medium pl-2">
                   My Pin:
                 </p>
@@ -392,14 +391,16 @@ export default function MyPinPage() {
                   readOnly
                 />
               </div>
-              <Button variant="outline" size="sm">
-                <Share2 className="mr-2 h-4 w-4" />
-                Share
-              </Button>
-              <Button size="sm">
-                <Wand2 className="mr-2 h-4 w-4" />
-                Customize URL
-              </Button>
+              <div className="flex gap-2 w-full sm:w-auto">
+                <Button variant="outline" size="sm" className="flex-1 sm:flex-none">
+                  <Share2 className="mr-2 h-4 w-4" />
+                  Share
+                </Button>
+                <Button size="sm" className="flex-1 sm:flex-none">
+                  <Wand2 className="mr-2 h-4 w-4" />
+                  Customize URL
+                </Button>
+              </div>
             </CardContent>
           </Card>
 
@@ -423,7 +424,8 @@ export default function MyPinPage() {
                   <Skeleton className="h-9 w-24" />
                 </div>
               ) : pages.length > 0 ? (
-                pages.map((page) => (
+                <div className="flex flex-wrap gap-2">
+                {pages.map((page) => (
                   <Button
                     key={page.id}
                     variant={selectedPage === page.id ? 'secondary' : 'ghost'}
@@ -432,7 +434,8 @@ export default function MyPinPage() {
                   >
                     {page.name}
                   </Button>
-                ))
+                ))}
+                </div>
               ) : (
                 <p className="text-sm text-muted-foreground">No pages created yet.</p>
               )}
@@ -633,7 +636,7 @@ export default function MyPinPage() {
 
         </div>
 
-        <div>
+        <div className="hidden lg:block">
           <PhonePreview username={userData?.username} blocks={blocks} loading={loading || loadingBlocks} />
           <div className="mt-8 flex justify-center items-center gap-4 text-sm text-muted-foreground">
             <a href="#" className="hover:underline">
@@ -695,9 +698,3 @@ export default function MyPinPage() {
     </>
   );
 }
-
-
-
-    
-
-    
