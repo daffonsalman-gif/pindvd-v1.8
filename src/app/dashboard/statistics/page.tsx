@@ -287,3 +287,11 @@ export default function StatisticsPage() {
               </Button>
             </div>
           </CardContent>
+        </Card>
+      </div>
+      <div className="hidden lg:block">
+        <PhonePreview />
+      </div>
+    </div>
+  );
+}
