@@ -1,3 +1,4 @@
+
 'use client';
 
 import * as React from 'react';
@@ -26,6 +27,7 @@ import {
   PlaySquare,
   ChevronDown,
   Image as ImageIcon,
+  Smartphone,
 } from 'lucide-react';
 import {
   DndContext,
@@ -65,6 +67,7 @@ import {
   CollapsibleTrigger,
 } from "@/components/ui/collapsible";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
 
 // Debounce function
 const debounce = <F extends (...args: any[]) => any>(func: F, delay: number) => {
@@ -115,6 +118,7 @@ export default function MyPinPage() {
   const [isCreatePageOpen, setCreatePageOpen] = useState(false);
   const [isAddBlockSheetOpen, setAddBlockSheetOpen] = useState(false);
   const [isManagePagesOpen, setManagePagesOpen] = useState(false);
+  const [isPreviewOpen, setIsPreviewOpen] = useState(false);
   const { toast } = useToast();
 
   const sensors = useSensors(
@@ -374,9 +378,21 @@ export default function MyPinPage() {
         <div className="lg:col-span-2 space-y-6">
           <div className="flex justify-between items-center">
             <h1 className="text-3xl font-bold">My Pin</h1>
-            <Button variant="ghost" size="icon">
-              <Bell className="h-6 w-6" />
-            </Button>
+            <div className="flex items-center gap-2">
+              <Sheet open={isPreviewOpen} onOpenChange={setIsPreviewOpen}>
+                <SheetTrigger asChild>
+                  <Button variant="ghost" size="icon" className="lg:hidden">
+                    <Smartphone className="h-6 w-6" />
+                  </Button>
+                </SheetTrigger>
+                <SheetContent className="w-full max-w-sm p-0">
+                  <PhonePreview username={userData?.username} blocks={blocks} loading={loading || loadingBlocks} />
+                </SheetContent>
+              </Sheet>
+              <Button variant="ghost" size="icon">
+                <Bell className="h-6 w-6" />
+              </Button>
+            </div>
           </div>
 
           <Card>
@@ -698,3 +714,5 @@ export default function MyPinPage() {
     </>
   );
 }
+
+    
