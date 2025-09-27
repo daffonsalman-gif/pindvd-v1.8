@@ -20,6 +20,12 @@ import {
 import { ScrollArea } from '@/components/ui/scroll-area';
 import Image from 'next/image';
 import { Sheet, SheetContent, SheetTrigger, SheetClose, SheetHeader, SheetTitle } from '@/components/ui/sheet';
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from '@/components/ui/accordion';
 
 const navItems = [
   { name: 'Pricing', href: '/pricing' },
@@ -30,9 +36,9 @@ const navItems = [
 ];
 
 const exploreTabs = [
-    { name: 'Browse', icon: Search },
-    { name: 'Link Apps', icon: AppWindow },
-    { name: 'Integration', icon: Puzzle },
+    { name: 'Browse', icon: Search, href: '/explore' },
+    { name: 'Link Apps', icon: AppWindow, href: '#' },
+    { name: 'Integration', icon: Puzzle, href: '#' },
 ];
 
 const browseItems = [
@@ -213,6 +219,28 @@ export function Header() {
                           </Link>
                     </SheetHeader>
                     <nav className="flex flex-col gap-y-4 p-4">
+                        <Accordion type="single" collapsible className="w-full">
+                            <AccordionItem value="explore" className="border-b-0">
+                                <AccordionTrigger className="text-lg font-medium hover:no-underline py-2">Explore</AccordionTrigger>
+                                <AccordionContent className="pl-4">
+                                    <ul className="flex flex-col gap-y-2 pt-2">
+                                        {exploreTabs.map((tab) => (
+                                            <li key={`mobile-explore-${tab.name}`}>
+                                                <SheetClose asChild>
+                                                    <Link
+                                                        href={tab.href}
+                                                        className="flex items-center gap-3 text-base font-normal text-muted-foreground"
+                                                    >
+                                                        <tab.icon className="h-5 w-5" />
+                                                        {tab.name}
+                                                    </Link>
+                                                </SheetClose>
+                                            </li>
+                                        ))}
+                                    </ul>
+                                </AccordionContent>
+                            </AccordionItem>
+                        </Accordion>
                         <ul className="flex flex-col gap-y-4">
                             {navItems.map((item) => (
                                 <li key={`mobile-${item.name}`}>
@@ -372,3 +400,5 @@ export function Header() {
     </header>
   );
 }
+
+    
