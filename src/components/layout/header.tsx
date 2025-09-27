@@ -14,17 +14,12 @@ import {
     ChevronDown, 
     Search, 
     AppWindow, 
-    Puzzle, 
-    MessageCircle,
-    HelpCircle,
-    Pin,
-    Camera,
-    Mail,
-    Ticket,
+    Puzzle,
     AlignJustify
 } from 'lucide-react';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import Image from 'next/image';
+import { Sheet, SheetContent, SheetTrigger, SheetClose } from '@/components/ui/sheet';
 
 const navItems = [
   { name: 'Pricing', href: '/pricing' },
@@ -228,28 +223,86 @@ export function Header() {
           </nav>
         </div>
         <div className="flex items-center space-x-4">
-          {user ? (
-            <>
-              <span className={welcomeTextClasses}>
-                Welcome, {username}
-              </span>
-              <Link href="/dashboard">
-                <Button>Go to Dashboard</Button>
-              </Link>
-              <Button variant="ghost" onClick={handleSignOut} className={cn('transition-colors', isScrolled ? 'text-white hover:bg-white/10' : 'text-black hover:bg-black/5')}>
-                Sign Out
-              </Button>
-            </>
-          ) : (
-            <>
-              <Link href="/authentication">
-                <Button variant="outline" className={outlineButtonClasses}>Log In</Button>
-              </Link>
-              <Link href="/authentication">
-                <Button className="btn-gradient">Start Free Trial</Button>
-              </Link>
-            </>
-          )}
+          <div className="hidden md:flex items-center space-x-4">
+            {user ? (
+              <>
+                <span className={welcomeTextClasses}>
+                  Welcome, {username}
+                </span>
+                <Link href="/dashboard">
+                  <Button>Go to Dashboard</Button>
+                </Link>
+                <Button variant="ghost" onClick={handleSignOut} className={cn('transition-colors', isScrolled ? 'text-white hover:bg-white/10' : 'text-black hover:bg-black/5')}>
+                  Sign Out
+                </Button>
+              </>
+            ) : (
+              <>
+                <Link href="/authentication">
+                  <Button variant="outline" className={outlineButtonClasses}>Log In</Button>
+                </Link>
+                <Link href="/authentication">
+                  <Button className="btn-gradient">Start Free Trial</Button>
+                </Link>
+              </>
+            )}
+          </div>
+           <Sheet>
+              <SheetTrigger asChild>
+                <Button variant="ghost" className={cn("md:hidden", isScrolled ? "text-white hover:bg-white/10" : "text-black hover:bg-black/5")}>
+                    <AlignJustify className="h-6 w-6" />
+                    <span className="sr-only">Toggle navigation menu</span>
+                </Button>
+              </SheetTrigger>
+              <SheetContent side="left" className={cn("flex flex-col", isScrolled ? "bg-black border-gray-800 text-white" : "bg-white border-gray-200 text-black")}>
+                <nav className="grid gap-y-8 pt-6">
+                   <Link href="/" className={brandClasses}>
+                        PINDVD
+                    </Link>
+                    <ul className="flex flex-col gap-y-4">
+                        {navItems.map((item) => (
+                            <li key={`mobile-${item.name}`}>
+                            <SheetClose asChild>
+                                <Link
+                                    href={item.href}
+                                    className="text-lg font-medium"
+                                >
+                                    {item.name}
+                                </Link>
+                            </SheetClose>
+                            </li>
+                        ))}
+                    </ul>
+                     <div className="flex flex-col gap-y-4">
+                        {user ? (
+                            <>
+                            <SheetClose asChild>
+                                <Link href="/dashboard">
+                                    <Button className="w-full">Go to Dashboard</Button>
+                                </Link>
+                            </SheetClose>
+                            <Button variant="ghost" onClick={handleSignOut} className="w-full">
+                                Sign Out
+                            </Button>
+                            </>
+                        ) : (
+                            <>
+                            <SheetClose asChild>
+                                <Link href="/authentication">
+                                    <Button variant="outline" className={cn("w-full", outlineButtonClasses)}>Log In</Button>
+                                </Link>
+                            </SheetClose>
+                            <SheetClose asChild>
+                                <Link href="/authentication">
+                                    <Button className="w-full btn-gradient">Start Free Trial</Button>
+                                </Link>
+                            </SheetClose>
+                            </>
+                        )}
+                    </div>
+                </nav>
+              </SheetContent>
+            </Sheet>
         </div>
       </div>
        <div className={cn(
@@ -318,4 +371,3 @@ export function Header() {
     </header>
   );
 }
-
