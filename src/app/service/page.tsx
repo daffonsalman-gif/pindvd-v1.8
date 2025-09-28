@@ -1,5 +1,6 @@
 import { Button } from '@/components/ui/button';
 import Image from 'next/image';
+import Link from 'next/link';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 export default function ServicePage() {
@@ -19,7 +20,13 @@ export default function ServicePage() {
             Connect your brand through billions of users in various effective
             internet marketing channels.
           </p>
-          <Button size="lg">Connect with us</Button>
+          <Link
+            href="https://docs.google.com/forms/d/e/1FAIpQLSfkeiPZUaFtSe3AFFK3N9vQBio1SrMsUNeHsa3sVJFzZ1s7Sw/viewform?usp=header"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <Button size="lg">Connect with us</Button>
+          </Link>
         </div>
         <div>
           {serviceImage && (
