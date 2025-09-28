@@ -68,6 +68,7 @@ import {
 } from "@/components/ui/collapsible";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
+import { FileUploader } from '@/components/dashboard/file-uploader';
 
 // Debounce function
 const debounce = <F extends (...args: any[]) => any>(func: F, delay: number) => {
@@ -603,21 +604,22 @@ export default function MyPinPage() {
                                                                 />
                                                                 </div>
                                                             )}
-                                                            {block.type === 'image' && (
-                                                            <div className="space-y-2">
-                                                                <Input
-                                                                    placeholder="Enter Image URL..."
-                                                                    className="bg-muted/50"
-                                                                    value={block.extraData?.imageUrl || ''}
-                                                                    onChange={(e) => handleBlockExtraDataChange(block.id, 'imageUrl', e.target.value)}
-                                                                />
-                                                                <Input
-                                                                    placeholder="Enter Alt Text"
-                                                                    className="bg-muted/50"
-                                                                    value={block.extraData?.altText || ''}
-                                                                    onChange={(e) => handleBlockExtraDataChange(block.id, 'altText', e.target.value)}
-                                                                />
-                                                            </div>
+                                                            {block.type === 'image' && user && (
+                                                              <div className="space-y-4">
+                                                                  <FileUploader
+                                                                      userId={user.uid}
+                                                                      initialUrl={block.extraData?.imageUrl}
+                                                                      onUpload={(url) => {
+                                                                          handleBlockExtraDataChange(block.id, 'imageUrl', url);
+                                                                      }}
+                                                                  />
+                                                                  <Input
+                                                                      placeholder="Enter Alt Text"
+                                                                      className="bg-muted/50"
+                                                                      value={block.extraData?.altText || ''}
+                                                                      onChange={(e) => handleBlockExtraDataChange(block.id, 'altText', e.target.value)}
+                                                                  />
+                                                              </div>
                                                             )}
                                                         </div>
                                                     </TabsContent>
@@ -714,5 +716,3 @@ export default function MyPinPage() {
     </>
   );
 }
-
-    
