@@ -1,3 +1,4 @@
+
 import Image from 'next/image';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { Button } from '@/components/ui/button';
@@ -26,7 +27,7 @@ export default function ResourcesPage() {
                 href="#"
                 className="group flex items-start gap-6 rounded-lg p-4 transition-colors hover:bg-muted/50"
               >
-                <div className="flex-shrink-0 rounded-lg bg-red-100 p-3">
+                <div className="flex-shrink-0 rounded-lg bg-red-100 p-3 shadow-custom">
                   <BookOpen className="h-6 w-6 text-red-600" />
                 </div>
                 <div className="flex-grow">
@@ -43,7 +44,7 @@ export default function ResourcesPage() {
                 href="#"
                 className="group flex items-start gap-6 rounded-lg p-4 transition-colors hover:bg-muted/50"
               >
-                <div className="flex-shrink-0 rounded-lg bg-red-100 p-3">
+                <div className="flex-shrink-0 rounded-lg bg-red-100 p-3 shadow-custom">
                   <Briefcase className="h-6 w-6 text-red-600" />
                 </div>
                 <div className="flex-grow">

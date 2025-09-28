@@ -1,3 +1,4 @@
+
 import type {Config} from 'tailwindcss';
 
 export default {
@@ -13,6 +14,9 @@ export default {
         body: ['Inter', 'sans-serif'],
         headline: ['Inter', 'sans-serif'],
         code: ['monospace'],
+      },
+      boxShadow: {
+        custom: 'rgba(0, 0, 0, 0.35) 0px 5px 15px',
       },
       colors: {
         background: 'hsl(var(--background))',
