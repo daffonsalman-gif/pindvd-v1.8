@@ -84,25 +84,19 @@ export function PhonePreview({ username = 'user', blocks = [], loading = false }
     <div className="lg:sticky top-6">
       <h2 className="font-semibold text-lg mb-4 text-center">Page Preview</h2>
       <div className="bg-gray-200 p-4 rounded-[40px]">
-        <div className="relative mx-auto h-[640px] w-[320px] bg-greenish-gray-800 rounded-[32px] border-[10px] border-greenish-gray-800 shadow-2xl">
+        <div className="relative mx-auto h-[640px] w-[320px] bg-zinc-900 rounded-[32px] border-8 border-zinc-900 shadow-2xl">
           {/* Physical buttons */}
-          <div className="absolute -left-[13px] top-[100px] h-[30px] w-[3px] rounded-l-lg bg-greenish-gray-800"></div>
-          <div className="absolute -left-[13px] top-[140px] h-[60px] w-[3px] rounded-l-lg bg-greenish-gray-800"></div>
-          <div className="absolute -right-[13px] top-[120px] h-[60px] w-[3px] rounded-r-lg bg-greenish-gray-800"></div>
+          <div className="absolute -left-[11px] top-[100px] h-[30px] w-[3px] rounded-l-lg bg-zinc-700"></div>
+          <div className="absolute -left-[11px] top-[140px] h-[60px] w-[3px] rounded-l-lg bg-zinc-700"></div>
+          <div className="absolute -right-[11px] top-[120px] h-[60px] w-[3px] rounded-r-lg bg-zinc-700"></div>
 
-          <div className="h-full w-full overflow-hidden rounded-[22px] bg-black">
+          <div className="h-full w-full overflow-hidden rounded-[24px] bg-black">
             <div className="relative h-full w-full bg-white">
-              {/* Notch */}
-              <div className="absolute top-0 left-1/2 -translate-x-1/2 w-40 h-7 bg-black rounded-b-xl z-20"></div>
-
-              {/* Header */}
-              <div className="absolute top-0 left-0 right-0 h-14 bg-gray-800 px-4 flex justify-between items-center text-white">
-                <p className="font-semibold">Home</p>
-                <Search className="h-5 w-5" />
-              </div>
-
+              {/* Dynamic Island */}
+              <div className="absolute top-3 left-1/2 -translate-x-1/2 w-28 h-6 bg-black rounded-full z-20"></div>
+              
               {/* Screen Content */}
-              <div className="pt-24 p-4 space-y-4 bg-white min-h-full overflow-y-auto">
+              <div className="p-4 space-y-4 bg-white min-h-full overflow-y-auto">
                 <div className="flex flex-col items-center text-center space-y-3 pt-8">
                   <div className="w-16 h-16 flex items-center justify-center">
                     <svg
@@ -141,6 +135,8 @@ export function PhonePreview({ username = 'user', blocks = [], loading = false }
                 </div>
 
               </div>
+               {/* Home Indicator */}
+              <div className="absolute bottom-2 left-1/2 -translate-x-1/2 w-32 h-1 bg-gray-400 rounded-full"></div>
             </div>
           </div>
         </div>
