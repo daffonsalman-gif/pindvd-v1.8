@@ -141,7 +141,7 @@ export function DashboardSidebar() {
                 <SheetContent side="left" className="flex flex-col p-0">
                     <SheetHeader className="p-4 border-b">
                         <SheetTitle className="sr-only">Dashboard Menu</SheetTitle>
-                         <Link href="/" className="text-2xl font-bold text-primary">
+                         <Link href="/" className="text-2xl font-bold text-foreground">
                             PINDVD
                           </Link>
                     </SheetHeader>
@@ -161,7 +161,7 @@ export function DashboardSidebar() {
   return (
     <aside className="hidden md:flex w-64 bg-sidebar text-sidebar-foreground p-4 flex-col border-r h-screen sticky top-0">
       <div className="p-2">
-        <Link href="/" className="text-3xl font-bold text-primary">
+        <Link href="/" className="text-3xl font-bold text-foreground">
           PINDVD
         </Link>
       </div>
