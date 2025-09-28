@@ -77,7 +77,7 @@ export function FileUploader({ userId, initialUrl, onUpload }: FileUploaderProps
   if (preview) {
     return (
         <div className="relative w-full aspect-video rounded-lg overflow-hidden border">
-            <Image src={preview} alt="Uploaded preview" fill objectFit="cover" />
+            <Image src={preview} alt="Uploaded preview" fill className="object-cover" />
             <div className="absolute top-2 right-2 flex gap-2">
                 <Button 
                     variant="destructive" 
