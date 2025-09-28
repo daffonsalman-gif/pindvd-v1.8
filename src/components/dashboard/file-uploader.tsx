@@ -74,7 +74,7 @@ export function FileUploader({ userId, initialUrl, onUpload }: FileUploaderProps
     // A more robust implementation might include file deletion logic.
   }
 
-  if (preview) {
+  if (preview && preview.startsWith('https://')) {
     return (
         <div className="relative w-full aspect-video rounded-lg overflow-hidden border">
             <Image src={preview} alt="Uploaded preview" fill className="object-cover" />
