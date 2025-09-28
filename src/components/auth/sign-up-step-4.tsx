@@ -13,6 +13,7 @@ import {
 import type { SignUpSchema } from '@/lib/validation/auth';
 import { db } from '@/lib/firebase';
 import { collection, getDocs } from 'firebase/firestore';
+import { ScrollArea } from '../ui/scroll-area';
 
 interface Interest {
   id: string;
@@ -60,20 +61,22 @@ export function SignUpStep4() {
         render={() => (
           <FormItem>
             <FormControl>
-                <div className="flex flex-wrap justify-center gap-2 mt-8">
-                {interests.map((interest) => (
-                    <Button
-                    key={interest.id}
-                    type="button"
-                    variant={selectedInterests.includes(interest.name) ? 'default' : 'outline'}
-                    onClick={() => toggleInterest(interest.name)}
-                    >
-                    {interest.name}
-                    </Button>
-                ))}
-                </div>
+                <ScrollArea className="h-72 mt-8">
+                    <div className="flex flex-wrap justify-start gap-2">
+                    {interests.map((interest) => (
+                        <Button
+                        key={interest.id}
+                        type="button"
+                        variant={selectedInterests.includes(interest.name) ? 'default' : 'outline'}
+                        onClick={() => toggleInterest(interest.name)}
+                        >
+                        {interest.name}
+                        </Button>
+                    ))}
+                    </div>
+                </ScrollArea>
             </FormControl>
-            <FormMessage />
+            <FormMessage className="text-center pt-2" />
           </FormItem>
         )}
       />
