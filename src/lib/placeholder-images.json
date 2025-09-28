@@ -3,247 +3,283 @@
     {
       "id": "creator-dearaya",
       "description": "Profile picture of dearaya",
-      "imageUrl": "https://images.unsplash.com/photo-1598625873873-52f9aefd7d9d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHx3b21hbiUyMHNtaWxpbmd8ZW58MHx8fHwxNzU4NTUwODkzfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1714415182234-0672970be61a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8d29tYW4lMjBzbWlsaW5nfGVufDB8fHx8MTc1ODk4MzY5N3ww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "woman smiling"
     },
     {
       "id": "creator-faranov",
       "description": "Profile picture of faranov",
-      "imageUrl": "https://images.unsplash.com/photo-1621873982312-1f83e89a2f21?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxtYW4lMjBnbGFzc2VzfGVufDB8fHx8MTc1ODU4NDkzN3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1568602471122-7832951cc4c5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxtYW4lMjBnbGFzc2VzfGVufDB8fHx8MTc1OTAzMDAyMHww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "man glasses"
     },
     {
       "id": "creator-wiraz",
       "description": "Profile picture of wiraz",
-      "imageUrl": "https://images.unsplash.com/photo-1464746133101-a2c3f88e0dd9?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxtYW4lMjBuYXR1cmV8ZW58MHx8fHwxNzU4NjM0MDc2fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1571782605941-8c8fd0d43df6?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxtYW4lMjBuYXR1cmV8ZW58MHx8fHwxNzU5MDA1NTM1fDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "man nature"
     },
     {
       "id": "creator-sinta",
       "description": "Profile picture of sinta",
-      "imageUrl": "https://images.unsplash.com/photo-1672249720268-095a577bab89?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHx3b21hbiUyMHRlY2hub2xvZ3l8ZW58MHx8fHwxNzU4NTkwMDQ0fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1667115308343-d0072e499a6a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8d29tYW4lMjB0ZWNobm9sb2d5fGVufDB8fHx8MTc1OTA1ODc4N3ww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "woman technology"
     },
     {
       "id": "auth-image",
       "description": "Woman smiling at a laptop",
-      "imageUrl": "https://images.unsplash.com/photo-1600275668999-f423597ec2a8?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHx3b21hbiUyMGxhcHRvcHxlbnwwfHx8fDE3NTg2MzQwNzd8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1499914485622-a88fac536970?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHx3b21hbiUyMGxhcHRvcHxlbnwwfHx8fDE3NTkwMzkyNjJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "woman laptop"
     },
     {
       "id": "auth-ui-screenshot",
       "description": "Screenshot of a user interface",
-      "imageUrl": "https://images.unsplash.com/photo-1587440871875-191322ee64b0?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHx1aSUyMGRlc2lnbnxlbnwwfHx8fDE3NTg2MDI2MjR8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1621111848501-8d3634f82336?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHx1aSUyMGRlc2lnbnxlbnwwfHx8fDE3NTg5NTExMDB8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "ui design"
+    },
+    {
+      "id": "influencer-animolife-profile",
+      "description": "Profile picture for animolife",
+      "imageUrl": "https://images.unsplash.com/photo-1655650876411-baf437280c44?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxjdXRlJTIwYXZhdGFyfGVufDB8fHx8MTc1OTA1ODc4N3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "cute avatar"
+    },
+    {
+      "id": "influencer-animolife-phone",
+      "description": "Phone screen for animolife",
+      "imageUrl": "https://images.unsplash.com/photo-1723609275983-9496fa96e8fd?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxwaG9uZSUyMHNjcmVlbnxlbnwwfHx8fDE3NTkwMDExMDR8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "phone screen"
+    },
+    {
+      "id": "influencer-dearaya-phone",
+      "description": "Phone screen for dearaya",
+      "imageUrl": "https://images.unsplash.com/photo-1698047575401-c51c09e6e9ab?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxtaW5pbWFsaXN0JTIwZGVzaWdufGVufDB8fHx8MTc1OTAyNTc4NHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "minimalist design"
+    },
+    {
+      "id": "influencer-faranov-phone",
+      "description": "Phone screen for faranov",
+      "imageUrl": "https://images.unsplash.com/photo-1513569771920-c9e1d31714af?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxkYXJrJTIwbW9kZXxlbnwwfHx8fDE3NTkwNTg3ODd8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "dark mode"
+    },
+    {
+      "id": "influencer-wiraz-phone",
+      "description": "Phone screen for wiraz",
+      "imageUrl": "https://images.unsplash.com/photo-1732917771633-fff965badabe?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxmaXRuZXNzJTIwYXBwfGVufDB8fHx8MTc1ODk4NTk1NXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "fitness app"
+    },
+    {
+      "id": "influencer-sinta-phone",
+      "description": "Phone screen for sinta",
+      "imageUrl": "https://images.unsplash.com/photo-1552109871-43ab604da2ba?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxmYXNoaW9uJTIwYmxvZ3xlbnwwfHx8fDE3NTkwNTg3ODd8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "fashion blog"
     },
     {
       "id": "influencer-clippers",
       "description": "LA Clippers logo",
-      "imageUrl": "https://images.unsplash.com/photo-1699901232384-f1646fb2a8da?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxiYXNrZXRiYWxsJTIwbG9nb3xlbnwwfHx8fDE3NTg2MzQwNzd8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1682084037329-45a11d86cce7?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxiYXNrZXRiYWxsJTIwbG9nb3xlbnwwfHx8fDE3NTkwNTg3ODd8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "basketball logo"
     },
     {
       "id": "influencer-selena",
       "description": "Portrait of Selena Gomez",
-      "imageUrl": "https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHx3b21hbiUyMHBvcnRyYWl0fGVufDB8fHx8MTc1ODU1NDA2MXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8d29tYW4lMjBwb3J0cmFpdHxlbnwwfHx8fDE3NTg5NzM0NjN8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "woman portrait"
     },
     {
       "id": "influencer-makeup",
       "description": "Woman with artistic blue makeup",
-      "imageUrl": "https://images.unsplash.com/photo-1522108098940-de49801b5b40?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHx3b21hbiUyMG1ha2V1cHxlbnwwfHx8fDE3NTg2MTY1Mjh8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1591726328133-b4e2b0031cb2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHx3b21hbiUyMG1ha2V1cHxlbnwwfHx8fDE3NTkwMjgxOTB8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "woman makeup"
     },
     {
       "id": "influencer-hbo",
       "description": "HBO logo",
-      "imageUrl": "https://images.unsplash.com/photo-1637489981573-e45e9297cb21?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxoYm8lMjBsb2dvfGVufDB8fHx8MTc1ODYzNDA3Nnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1704244377777-3f78360fdd50?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxoYm8lMjBsb2dvfGVufDB8fHx8MTc1ODk1OTMxNHww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "hbo logo"
     },
     {
       "id": "influencer-comedy-central",
       "description": "Comedy Central logo",
-      "imageUrl": "https://images.unsplash.com/photo-1668064908587-bf3298272c4b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxjb21lZHklMjBjZW50cmFsJTIwbG9nb3xlbnwwfHx8fDE3NTg2MzQwNzd8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1688287632750-077a343d85ba?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxjb21lZHklMjBjZW50cmFsJTIwbG9nb3xlbnwwfHx8fDE3NTkwNTg3ODd8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "comedy central logo"
     },
     {
       "id": "influencer-placeholder-1",
       "description": "Placeholder image 1",
-      "imageUrl": "https://images.unsplash.com/photo-1486551937199-baf066858de7?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxhYnN0cmFjdCUyMHRleHR1cmV8ZW58MHx8fHwxNzU4NTkwNDUyfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1679592098614-ae83589aa91a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8YWJzdHJhY3QlMjB0ZXh0dXJlfGVufDB8fHx8MTc1OTAwNTYxNHww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "abstract texture"
     },
     {
       "id": "influencer-placeholder-2",
       "description": "Placeholder image 2",
-      "imageUrl": "https://images.unsplash.com/photo-1532960401447-7dd05bef20b0?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxjaXR5JTIwc2NhcGV8ZW58MHx8fHwxNzU4NjM0MDc3fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1499092346589-b9b6be3e94b2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxjaXR5JTIwc2NhcGV8ZW58MHx8fHwxNzU4OTU0OTQ1fDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "city scape"
     },
     {
       "id": "influencer-placeholder-3",
       "description": "Placeholder image 3",
-      "imageUrl": "https://images.unsplash.com/photo-1580136607993-fd598cf5c4f5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxtb2Rlcm4lMjBhcnR8ZW58MHx8fHwxNzU4NTg0OTUxfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1558865869-c93f6f8482af?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxtb2Rlcm4lMjBhcnR8ZW58MHx8fHwxNzU5MDIyMTAzfDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "modern art"
     },
     {
       "id": "influencer-placeholder-4",
       "description": "Placeholder image 4",
-      "imageUrl": "https://images.unsplash.com/photo-1682946073445-2bf6fb67fe89?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHx2aWJyYW50JTIwY29sb3JzfGVufDB8fHx8MTc1ODU4Nzc1OXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1711675102902-792c676dc5ab?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHx2aWJyYW50JTIwY29sb3JzfGVufDB8fHx8MTc1ODk4NTg2MHww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "vibrant colors"
     },
     {
       "id": "influencer-placeholder-5",
       "description": "Placeholder image 5",
-      "imageUrl": "https://images.unsplash.com/photo-1642254435958-570298e614be?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxuYXR1cmUlMjBkZXRhaWx8ZW58MHx8fHwxNzU4NjM0MDc3fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1659946810695-5fd6a1712bf5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxuYXR1cmUlMjBkZXRhaWx8ZW58MHx8fHwxNzU5MDU4Nzg3fDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "nature detail"
     },
     {
       "id": "service-digital-marketing",
       "description": "Illustration of a person on a computer screen with a megaphone, representing digital marketing.",
-      "imageUrl": "https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxtYXJrZXRpbmd8ZW58MHx8fHwxNzU4Nzk0MDkyfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxkaWdpdGFsJTIwbWFya2V0aW5nfGVufDB8fHx8MTc1OTA0MzQ4MXww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "digital marketing"
     },
     {
       "id": "creator-daffon",
       "description": "Profile picture of Daffon",
-      "imageUrl": "https://images.unsplash.com/photo-1614023342667-6f060e9d1e04?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8bWFuJTIwc21pbGluZ3xlbnwwfHx8fDE3NTg1ODQwMjB8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1562124638-724e13052daf?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxtYW4lMjBzbWlsaW5nfGVufDB8fHx8MTc1OTA1NzYzMXww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "man smiling"
     },
     {
       "id": "contact-image",
       "description": "A modern building with a glass facade.",
-      "imageUrl": "https://images.unsplash.com/photo-1487958449943-2429e8be8625?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxtb2Rlcm4lMjBidWlsZGluZ3xlbnwwfHx8fDE3NTg2MDEwNzR8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1555238920-7a6bea18473b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxtb2Rlcm4lMjBidWlsZGluZ3xlbnwwfHx8fDE3NTkwMjY5MDV8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "modern building"
     },
     {
       "id": "resources-hero",
       "description": "Colorful illustration of a person surrounded by creative icons.",
-      "imageUrl": "https://images.unsplash.com/photo-1758613654800-26e7f2706fbf?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxjcmVhdGl2ZSUyMGNhcmVlcnxlbnwwfHx8fDE3NTg2NDI3NTF8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1758613654800-26e7f2706fbf?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxjcmVhdGl2ZSUyMGNhcmVlcnxlbnwwfHx8fDE3NTkwNTg3ODd8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "creative career"
     },
     {
       "id": "career-guide-price-work",
       "description": "Woman in a striped shirt sitting at a desk.",
-      "imageUrl": "https://images.unsplash.com/photo-1676906242973-739577556387?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHx3b21hbiUyMGRlc2t8ZW58MHx8fHwxNzU4NjQzMjE3fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1623679799634-841494762b38?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHx3b21hbiUyMGRlc2t8ZW58MHx8fHwxNzU5MDU4Nzg3fDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "woman desk"
     },
     {
       "id": "career-guide-sell-own",
       "description": "Woman with green hair in a green shirt.",
-      "imageUrl": "https://images.unsplash.com/photo-1643308973430-c895f1b5cd53?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHx3b21hbiUyMGdyZWVufGVufDB8fHx8MTc1ODY0MzIxN3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1646466089097-8cac2e832595?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHx3b21hbiUyMGdyZWVufGVufDB8fHx8MTc1OTA1ODc4N3ww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "woman green"
     },
     {
       "id": "career-guide-courage-create",
       "description": "Man with glasses and a black hat in a workshop.",
-      "imageUrl": "https://images.unsplash.com/photo-1624639944973-6c99dcddc98d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxtYW4lMjB3b3Jrc2hvcHxlbnwwfHx8fDE3NTg2NDMyMTd8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1624639947246-e23502705c6e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxtYW4lMjB3b3Jrc2hvcHxlbnwwfHx8fDE3NTkwNTg3ODd8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "man workshop"
     },
     {
       "id": "career-guide-present-work",
       "description": "Man in a black shirt in front of a white geometric wall.",
-      "imageUrl": "https://images.unsplash.com/photo-1542741939-ad19fc51c633?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxtYW4lMjBnZW9tZXRyaWN8ZW58MHx8fHwxNzU4NjQzMjE3fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1612991977455-7bf9e67d899c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxtYW4lMjBnZW9tZXRyaWN8ZW58MHx8fHwxNzU5MDU4Nzg3fDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "man geometric"
     },
     {
       "id": "live-event-vodcast",
       "description": "Adobe Live Community Vodcast cover art.",
-      "imageUrl": "https://images.unsplash.com/photo-1442504028989-ab58b5f29a4a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxjb21tdW5pdHklMjB2b2RjYXN0fGVufDB8fHx8MTc1ODY0MzQ4NHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1609519620102-5576c21fa65c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxjb21tdW5pdHklMjB2b2RjYXN0fGVufDB8fHx8MTc1OTA1ODc4N3ww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "community vodcast"
     },
     {
       "id": "live-event-summer-reset",
       "description": "Summer Reset office hours cover art.",
-      "imageUrl": "https://images.unsplash.com/photo-1565611198326-baf444175759?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxzdW1tZXIlMjByZXNldHxlbnwwfHx8fDE3NTg2NDM0ODR8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1746230198282-a24447eef12e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxzdW1tZXIlMjByZXNldHxlbnwwfHx8fDE3NTkwNTg3ODd8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "summer reset"
     },
     {
       "id": "live-event-review-portfolio",
       "description": "Let's review your portfolios cover art.",
-      "imageUrl": "https://images.unsplash.com/photo-1647529734753-c4748d7ee5f5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8cG9ydGZvbGlvJTIwcmV2aWV3fGVufDB8fHx8MTc1ODY0MzQ4M3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1644352739408-a191ed85e513?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxwb3J0Zm9saW8lMjByZXZpZXd8ZW58MHx8fHwxNzU5MDU4Nzg3fDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "portfolio review"
     },
     {
       "id": "live-event-brand-slam",
       "description": "Brand Slam office hours cover art.",
-      "imageUrl": "https://images.unsplash.com/photo-1593278639995-a133b7d13e0f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxicmFuZCUyMHNsYW18ZW58MHx8fHwxNzU4NjQzNDg0fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1727580674761-3aae55f53cad?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxicmFuZCUyMHNsYW18ZW58MHx8fHwxNzU5MDU4Nzg3fDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "brand slam"
     },
     {
       "id": "article-parkour",
       "description": "Article about Finn's creative parkour.",
-      "imageUrl": "https://images.unsplash.com/photo-1599420185806-5abe37bd2051?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8Y3JlYXRpdmUlMjBwYXJrb3VyfGVufDB8fHx8MTc1ODY0MzQ4M3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1620330400227-a051f6af31cb?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxjcmVhdGl2ZSUyMHBhcmtvdXJ8ZW58MHx8fHwxNzU5MDU4Nzg3fDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "creative parkour"
     },
     {
       "id": "article-agility",
       "description": "Article about creative agility in sports.",
-      "imageUrl": "https://images.unsplash.com/photo-1526631974657-8ba8d0e40008?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxjcmVhdGl2ZSUyMGFnaWxpdHl8ZW58MHx8fHwxNzU4NjQzNDg0fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1639784120039-11f859ea1612?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxjcmVhdGl2ZSUyMGFnaWxpdHl8ZW58MHx8fHwxNzU5MDU4Nzg3fDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "creative agility"
     },
     {
       "id": "article-creatives",
       "description": "Article about creatives on creatives.",
-      "imageUrl": "https://images.unsplash.com/photo-1501084817091-a4f3d1d19e07?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxjcmVhdGl2ZXN8ZW58MHx8fHwxNzU4NjQzNDgzfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1601933470096-0e34634ffcde?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxjcmVhdGl2ZXN8ZW58MHx8fHwxNzU5MDU4Nzg3fDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "creatives"
     },
     {
       "id": "article-passion",
       "description": "Article on turning passion into paid work.",
-      "imageUrl": "https://images.unsplash.com/photo-1526819285452-a1978b4bc8cf?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxwYXNzaW9uJTIwd29ya3xlbnwwfHx8fDE3NTg2NDM0ODR8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1628748146534-068ef3409fb1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxwYXNzaW9uJTIwd29ya3xlbnwwfHx8fDE3NTkwNTg3ODd8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "passion work"
     },
     {
       "id": "commissioned-projects-hero",
       "description": "Abstract 'A' with colorful flower-like shapes.",
-      "imageUrl": "https://images.unsplash.com/photo-1698241401311-21e3b6540d5e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxhYnN0cmFjdCUyMGFydCUyMGNvbG9yZnVsfGVufDB8fHx8MTc1ODY0NTA3MHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1541512416146-3cf58d6b27cc?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8YWJzdHJhY3QlMjBhcnR8ZW58MHx8fHwxNzU4OTUwMjA1fDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "abstract art"
     },
     {
       "id": "creative-apprenticeship-hero",
       "description": "Illustration of a woman at a laptop with colorful shapes.",
-      "imageUrl": "https://images.unsplash.com/photo-1629813254924-1a6e76839352?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyMHx8Y3JlYXRpdmUlMjB3b21hbnxlbnwwfHx8fDE3NTg2NDYyODR8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1711821652431-0ae660d98f64?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxjcmVhdGl2ZSUyMHdvbWFufGVufDB8fHx8MTc1ODk5NTA3Nnww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "creative woman"
     },
     {
       "id": "mentor-magdiel",
       "description": "Portrait of Magdiel Lopez",
-      "imageUrl": "https://images.unsplash.com/photo-1583195763986-0231686dcd43?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8bWFuJTIwcG9ydHJhaXR8ZW58MHx8fHwxNzU4NTgyODE2fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1583195763986-0231686dcd43?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxtYW4lMjBwb3J0cmFpdHxlbnwwfHx8fDE3NTg5NTE1NDl8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "man portrait"
     },
     {
       "id": "mentor-tara",
       "description": "Portrait of Tara McCormack",
-      "imageUrl": "https://images.unsplash.com/photo-1593351799227-75df2026356b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHx3b21hbiUyMHBvcnRyYWl0fGVufDB8fHx8MTc1ODY0MDczOHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1592621385612-4d7129426394?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHx3b21hbiUyMHBvcnRyYWl0fGVufDB8fHx8MTc1ODk3MzQ2M3ww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "woman portrait"
     },
     {
       "id": "mentor-tina",
       "description": "Portrait of Tina Roth Eisenberg",
-      "imageUrl": "https://images.unsplash.com/photo-1712298682916-fa04c18156b6?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8d29tYW4lMjBzbWlsaW5nfGVufDB8fHx8MTc1ODU1MDg5M3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1594744803329-e58b31de8bf5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHx3b21hbiUyMHNtaWxpbmd8ZW58MHx8fHwxNzU4OTgzNjk3fDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "woman smiling"
     },
     {
       "id": "mentor-brindha",
       "description": "Portrait of Brindha Kumar",
-      "imageUrl": "https://images.unsplash.com/photo-1579503841516-e0bd7fca5faa?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHx3b21hbiUyMGZhY2V8ZW58MHx8fHwxNzU4NTgzMTEzfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1579463148228-138296ac3b98?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHx3b21hbiUyMGZhY2V8ZW58MHx8fHwxNzU4OTg2MTY1fDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "woman face"
     },
     {
       "id": "mentor-temi",
       "description": "Portrait of Temi Coker",
-      "imageUrl": "https://images.unsplash.com/photo-1654097115079-5747760e96e0?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxtYW4lMjBjcmVhdGl2ZXxlbnwwfHx8fDE3NTg2MTAwNjl8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1632163511537-4dfa5b83ea35?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxtYW4lMjBjcmVhdGl2ZXxlbnwwfHx8fDE3NTg5OTYzNzh8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "man creative"
     },
     {
       "id": "mentor-mat",
       "description": "Portrait of Mat Voyce",
-      "imageUrl": "https://images.unsplash.com/photo-1650783756081-f235c2c76b6a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxtYW4lMjBhbmltYXRvcnxlbnwwfHx8fDE3NTg2NDQ5NTZ8MA&ixlibrb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1626766234244-8bfa605e0cb3?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxtYW4lMjBhbmltYXRvcnxlbnwwfHx8fDE3NTkwNTg3ODd8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "man animator"
     },
     {
       "id": "host-apprentice",
       "description": "Two people having a discussion at a desk.",
-      "imageUrl": "https://images.unsplash.com/photo-1543269865-cbf427effbad?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxjcmVhdGl2ZSUyMHRlYW18ZW58MHx8fHwxNzU4NjQ4NzExfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1521737711867-e3b97375f902?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8Y3JlYXRpdmUlMjB0ZWFtfGVufDB8fHx8MTc1ODk2MDYzNHww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "creative team"
     }
   ]
