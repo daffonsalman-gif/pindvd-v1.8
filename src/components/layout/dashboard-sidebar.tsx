@@ -149,7 +149,7 @@ export function DashboardSidebar() {
                 </SheetContent>
             </Sheet>
             <div className="flex-1">
-                 <Link href="/" className="text-2xl font-bold text-primary">
+                 <Link href="/" className="text-2xl font-bold text-foreground">
                     PINDVD
                 </Link>
             </div>
