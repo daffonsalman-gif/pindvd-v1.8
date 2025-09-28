@@ -186,7 +186,7 @@ export function Header() {
 
   const outlineButtonClasses = cn(
     "transition-colors",
-    isScrolled ? 'bg-transparent text-white border-white hover:bg-white hover:text-black' : 'bg-white text-black border-gray-300 hover:bg-gray-100'
+    isScrolled ? 'bg-transparent text-white border-white hover:bg-white hover:text-black' : 'bg-white text-black border-gray-300 hover:bg-black hover:text-white'
   )
   
   const welcomeTextClasses = cn(
@@ -476,4 +476,3 @@ export function Header() {
     </header>
   );
 }
-
