@@ -40,40 +40,63 @@ export function PhonePreview({ username = 'user', blocks = [], loading = false }
     switch (block.type) {
       case 'text':
         return (
-          <p style={style} className="text-sm w-full">
+          <p style={style} className="text-sm w-full text-center">
             {block.content}
           </p>
         );
       case 'link':
         return (
-          <a href={block.extraData?.url || '#'} target="_blank" rel="noopener noreferrer" style={style}>
+          <a 
+            href={block.extraData?.url || '#'} 
+            target="_blank" 
+            rel="noopener noreferrer" 
+            style={style}
+            className="w-full p-3 bg-gray-200 text-gray-800 text-center rounded-lg font-semibold text-sm hover:bg-gray-300 transition-colors"
+          >
             {block.content || 'Link'}
           </a>
         );
       case 'socialConnect':
         return (
-           <a href={block.extraData?.url || '#'} target="_blank" rel="noopener noreferrer" style={style}>
+           <a 
+             href={block.extraData?.url || '#'} 
+             target="_blank" 
+             rel="noopener noreferrer" 
+             style={style}
+             className="w-full p-3 bg-gray-200 text-gray-800 text-center rounded-lg font-semibold text-sm hover:bg-gray-300 transition-colors"
+            >
             {`Follow on ${block.extraData?.platform || 'Social Media'}`}
           </a>
         )
       case 'video': {
         const embedUrl = getYouTubeEmbedUrl(block.extraData?.videoUrl);
         return embedUrl ? (
-            <div className="w-full aspect-video">
-                <p className="font-semibold mb-2">{block.content}</p>
-                <iframe
-                    width="100%"
-                    height="100%"
-                    src={embedUrl}
-                    title={block.content || "YouTube video player"}
-                    frameBorder="0"
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                    allowFullScreen
-                ></iframe>
+            <div className="w-full space-y-2">
+                <p className="font-semibold text-sm text-center">{block.content}</p>
+                <div className="aspect-video">
+                  <iframe
+                      width="100%"
+                      height="100%"
+                      src={embedUrl}
+                      title={block.content || "YouTube video player"}
+                      frameBorder="0"
+                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                      allowFullScreen
+                      className="rounded-lg"
+                  ></iframe>
+                </div>
             </div>
         ) : (
             <p className="text-sm text-red-500">Invalid YouTube URL</p>
         );
+      }
+      case 'image': {
+          return block.extraData?.imageUrl ? (
+              <div className="w-full flex flex-col items-center space-y-2">
+                  <img src={block.extraData.imageUrl} alt={block.extraData.altText || 'User image'} className="rounded-lg w-full object-cover" />
+                  {block.extraData.altText && <p className="text-xs text-gray-500">{block.extraData.altText}</p>}
+              </div>
+          ) : null;
       }
       default:
         return null;
@@ -83,7 +106,7 @@ export function PhonePreview({ username = 'user', blocks = [], loading = false }
   return (
     <div className="lg:sticky top-6">
       <h2 className="font-semibold text-lg mb-4 text-center">Page Preview</h2>
-      <div className="bg-gray-200 p-4 rounded-[40px]">
+      <div className="bg-gray-200 p-4 rounded-[40px] shadow-lg">
         <div className="relative mx-auto h-[640px] w-[320px] bg-zinc-900 rounded-[32px] border-8 border-zinc-900 shadow-2xl">
           {/* Physical buttons */}
           <div className="absolute -left-[11px] top-[100px] h-[30px] w-[3px] rounded-l-lg bg-zinc-700"></div>
@@ -121,13 +144,13 @@ export function PhonePreview({ username = 'user', blocks = [], loading = false }
                 <div className="space-y-3 flex flex-col items-center">
                   {loading ? (
                     <>
-                      <Skeleton className="h-10 w-full" />
-                      <Skeleton className="h-20 w-full" />
-                      <Skeleton className="h-10 w-full" />
+                      <Skeleton className="h-12 w-full rounded-lg" />
+                      <Skeleton className="h-20 w-full rounded-lg" />
+                      <Skeleton className="h-12 w-full rounded-lg" />
                     </>
                   ) : (
                     blocks.filter(block => block.isActive).map(block => (
-                      <div key={block.id} className="w-full">
+                      <div key={block.id} className="w-full flex justify-center">
                         {renderBlock(block)}
                       </div>
                     ))
