@@ -302,12 +302,14 @@ export default function AuthenticationPage() {
 
                 <div className="mt-auto">
                   {renderActionButton()}
-                  <div className="mt-4 text-center text-sm">
-                    Already have an account?{' '}
-                    <button onClick={handleSignInClick} className="underline" type="button">
-                      Sign In
-                    </button>
-                  </div>
+                  {signUpStep < 2 && (
+                    <div className="mt-4 text-center text-sm">
+                      Already have an account?{' '}
+                      <button onClick={handleSignInClick} className="underline" type="button">
+                        Sign In
+                      </button>
+                    </div>
+                  )}
                 </div>
               </form>
             </FormProvider>
@@ -348,5 +350,3 @@ export default function AuthenticationPage() {
     </div>
   );
 }
-
-    
