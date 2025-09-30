@@ -5,6 +5,7 @@ import { Search } from 'lucide-react';
 import { Skeleton } from '@/components/ui/skeleton';
 import type { DocumentData } from 'firebase/firestore';
 import Image from 'next/image';
+import { ScrollArea } from '@/components/ui/scroll-area';
 
 interface PhonePreviewProps {
     username?: string | null;
@@ -119,47 +120,49 @@ export function PhonePreview({ username = 'user', blocks = [], loading = false }
               <div className="absolute top-3 left-1/2 -translate-x-1/2 w-28 h-6 bg-black rounded-full z-20"></div>
               
               {/* Screen Content */}
-              <div className="p-4 space-y-4 bg-white min-h-full overflow-y-auto">
-                <div className="flex flex-col items-center text-center space-y-3 pt-8">
-                  <div className="w-16 h-16 flex items-center justify-center">
-                    <svg
-                      viewBox="0 0 100 100"
-                      className="w-full h-full"
-                      fill="#10B981"
-                      xmlns="http://www.w3.org/2000/svg"
-                    >
-                      <circle cx="50" cy="30" r="20" />
-                      <path d="M 20 85 C 20 60, 80 60, 80 85" />
-                    </svg>
+              <ScrollArea className="h-full">
+                <div className="p-4 space-y-4 bg-white min-h-full">
+                  <div className="flex flex-col items-center text-center space-y-3 pt-8">
+                    <div className="w-16 h-16 flex items-center justify-center">
+                      <svg
+                        viewBox="0 0 100 100"
+                        className="w-full h-full"
+                        fill="#10B981"
+                        xmlns="http://www.w3.org/2000/svg"
+                      >
+                        <circle cx="50" cy="30" r="20" />
+                        <path d="M 20 85 C 20 60, 80 60, 80 85" />
+                      </svg>
+                    </div>
+                    {loading ? (
+                      <Skeleton className="h-7 w-32" />
+                    ) : (
+                      <p className="font-bold text-lg text-black">
+                        @{username}
+                      </p>
+                    )}
                   </div>
-                  {loading ? (
-                    <Skeleton className="h-7 w-32" />
-                  ) : (
-                    <p className="font-bold text-lg text-black">
-                      @{username}
-                    </p>
-                  )}
-                </div>
-                
-                <div className="space-y-3 flex flex-col items-center">
-                  {loading ? (
-                    <>
-                      <Skeleton className="h-12 w-full rounded-lg" />
-                      <Skeleton className="h-20 w-full rounded-lg" />
-                      <Skeleton className="h-12 w-full rounded-lg" />
-                    </>
-                  ) : (
-                    blocks.filter(block => block.isActive).map(block => (
-                      <div key={block.id} className="w-full flex justify-center">
-                        {renderBlock(block)}
-                      </div>
-                    ))
-                  )}
-                </div>
+                  
+                  <div className="space-y-3 flex flex-col items-center pb-8">
+                    {loading ? (
+                      <>
+                        <Skeleton className="h-12 w-full rounded-lg" />
+                        <Skeleton className="h-20 w-full rounded-lg" />
+                        <Skeleton className="h-12 w-full rounded-lg" />
+                      </>
+                    ) : (
+                      blocks.filter(block => block.isActive).map(block => (
+                        <div key={block.id} className="w-full flex justify-center">
+                          {renderBlock(block)}
+                        </div>
+                      ))
+                    )}
+                  </div>
 
-              </div>
+                </div>
+              </ScrollArea>
                {/* Home Indicator */}
-              <div className="absolute bottom-2 left-1/2 -translate-x-1/2 w-32 h-1 bg-gray-400 rounded-full"></div>
+              <div className="absolute bottom-2 left-1/2 -translate-x-1/2 w-32 h-1 bg-gray-400 rounded-full z-20"></div>
             </div>
           </div>
         </div>
