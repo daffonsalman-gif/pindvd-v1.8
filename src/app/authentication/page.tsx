@@ -8,7 +8,7 @@ import { ArrowLeft } from 'lucide-react';
 import { useForm, FormProvider } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { type User, onAuthStateChanged, createUserWithEmailAndPassword } from 'firebase/auth';
-import { doc, setDoc, serverTimestamp, getDoc } from 'firebase/firestore';
+import { doc, setDoc, getDoc } from 'firebase/firestore';
 
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { SignInForm } from '@/components/auth/sign-in-form';
@@ -22,6 +22,7 @@ import { Button } from '@/components/ui/button';
 import { type SignUpSchema, signUpSchema } from '@/lib/validation/auth';
 import { auth, db } from '@/lib/firebase';
 import { useToast } from '@/hooks/use-toast';
+import { createNewUser } from '@/lib/models/user';
 
 export default function AuthenticationPage() {
   const [isSignUp, setIsSignUp] = useState(false);
@@ -186,17 +187,15 @@ export default function AuthenticationPage() {
 
     try {
       const userDocRef = doc(db, 'users', user.uid);
-      await setDoc(userDocRef, {
-        email: user.email,
-        username: data.username,
-        name: data.name,
-        phone: data.phone,
-        interests: data.interests,
-        photoURL: user.photoURL,
-        createdAt: serverTimestamp(),
-        lastLogin: serverTimestamp(),
-        darkMode: false,
-      });
+      const newUser = createNewUser(
+        user.email,
+        data.username,
+        data.name,
+        data.phone,
+        data.interests,
+        user.photoURL
+      );
+      await setDoc(userDocRef, newUser);
       toast({
         title: "Welcome!",
         description: "Your account has been successfully created.",
