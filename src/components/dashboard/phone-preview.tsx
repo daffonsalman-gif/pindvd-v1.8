@@ -100,7 +100,7 @@ export function PhonePreview({ username = 'user', blocks = [], loading = false }
               <div className="w-full flex flex-col items-center space-y-2">
                   <div className="w-full aspect-square relative">
                       <Image 
-                        src={imageUrl || placeholderUrl} 
+                        src={imageUrl ? imageUrl : placeholderUrl} 
                         alt={altText} 
                         fill
                         className="rounded-lg object-cover"
