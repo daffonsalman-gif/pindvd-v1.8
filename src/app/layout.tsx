@@ -4,6 +4,7 @@ import { Toaster } from '@/components/ui/toaster';
 import { LayoutProvider } from '@/components/layout/layout-provider';
 import { Inter } from 'next/font/google';
 import './globals.css';
+import { ThemeManager } from '@/components/layout/theme-manager';
 
 const inter = Inter({
   subsets: ['latin'],
@@ -24,7 +25,9 @@ export default function RootLayout({
   return (
     <html lang="en" className={inter.variable}>
       <body className="font-body antialiased">
-        <LayoutProvider>{children}</LayoutProvider>
+        <ThemeManager>
+          <LayoutProvider>{children}</LayoutProvider>
+        </ThemeManager>
         <Toaster />
       </body>
     </html>
