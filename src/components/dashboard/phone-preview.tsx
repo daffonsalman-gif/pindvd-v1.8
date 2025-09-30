@@ -93,17 +93,20 @@ export function PhonePreview({ username = 'user', blocks = [], loading = false }
       }
       case 'image': {
           const imageUrl = block.extraData?.imageUrl;
+          const altText = block.extraData?.altText || 'User uploaded image';
+          const placeholderUrl = 'https://picsum.photos/seed/placeholder/400/400';
+          
           return (
               <div className="w-full flex flex-col items-center space-y-2">
                   <div className="w-full aspect-square relative">
                       <Image 
-                        src={imageUrl || '/img/placeholderImg.webp'} 
-                        alt={block.extraData.altText || 'User image'} 
+                        src={imageUrl || placeholderUrl} 
+                        alt={altText} 
                         fill
                         className="rounded-lg object-cover"
                       />
                   </div>
-                  {block.extraData.altText && <p className="text-xs text-gray-500">{block.extraData.altText}</p>}
+                  {block.extraData?.altText && <p className="text-xs text-gray-500">{block.extraData.altText}</p>}
               </div>
           );
       }
@@ -176,4 +179,3 @@ export function PhonePreview({ username = 'user', blocks = [], loading = false }
     </div>
   );
 }
-
