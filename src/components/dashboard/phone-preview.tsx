@@ -106,7 +106,7 @@ export function PhonePreview({ username = 'user', blocks = [], loading = false }
                         className="rounded-lg object-cover"
                       />
                   </div>
-                  {block.extraData?.altText && <p className="text-xs text-gray-500">{block.extraData.altText}</p>}
+                  {altText && altText !== 'User uploaded image' && <p className="text-xs text-gray-500">{altText}</p>}
               </div>
           );
       }
