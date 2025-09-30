@@ -1,5 +1,4 @@
 
-
 'use client';
 
 import { Search } from 'lucide-react';
@@ -17,26 +16,6 @@ export function PhonePreview({ username = 'user', blocks = [], loading = false }
 
   const renderBlock = (block: DocumentData) => {
     const style = block.style || {};
-
-    const getYouTubeEmbedUrl = (url: string) => {
-        if (!url) return null;
-        let videoId;
-        try {
-            const urlObj = new URL(url);
-            if (urlObj.hostname === 'youtu.be') {
-                videoId = urlObj.pathname.slice(1);
-            } else if (urlObj.hostname === 'www.youtube.com' || urlObj.hostname === 'youtube.com') {
-                videoId = urlObj.searchParams.get('v');
-            }
-        } catch (e) {
-            // Invalid URL, try regex for cases where new URL() fails (e.g. no protocol)
-            const regex = /(?:https?:\/\/)?(?:www\.)?(?:youtube\.com\/(?:[^\/\n\s]+\/\S+\/|(?:v|e(?:mbed)?)\/|\S*?[?&]v=)|youtu\.be\/)([a-zA-Z0-9_-]{11})/;
-            const match = url.match(regex);
-            if (match) videoId = match[1];
-        }
-
-        return videoId ? `https://www.youtube.com/embed/${videoId}` : null;
-    };
 
     switch (block.type) {
       case 'text':
@@ -70,26 +49,21 @@ export function PhonePreview({ username = 'user', blocks = [], loading = false }
           </a>
         )
       case 'video': {
-        const embedUrl = getYouTubeEmbedUrl(block.extraData?.videoUrl);
-        return embedUrl ? (
+        const videoUrl = block.extraData?.videoUrl;
+        return videoUrl ? (
             <div className="w-full space-y-2">
                 <p className="font-semibold text-sm text-center">{block.content}</p>
-                <div className="aspect-video">
-                  <iframe
-                      width="100%"
-                      height="100%"
-                      src={embedUrl}
-                      title={block.content || "YouTube video player"}
-                      frameBorder="0"
-                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                      allowFullScreen
-                      className="rounded-lg"
-                  ></iframe>
+                <div className="aspect-video w-full">
+                  <video
+                      src={videoUrl}
+                      controls
+                      className="rounded-lg w-full h-full object-cover"
+                  />
                 </div>
             </div>
         ) : (
             <div className="w-full space-y-2 p-4 text-center bg-gray-100 rounded-lg">
-                <p className="text-sm text-gray-500">Enter a valid YouTube URL to see a preview.</p>
+                <p className="text-sm text-gray-500">Upload a video to see a preview.</p>
             </div>
         );
       }

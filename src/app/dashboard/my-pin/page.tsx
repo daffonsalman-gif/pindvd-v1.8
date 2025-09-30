@@ -588,21 +588,23 @@ export default function MyPinPage() {
                                                                 />
                                                                 </div>
                                                             )}
-                                                            {block.type === 'video' && (
-                                                                <div className="space-y-2">
-                                                                <Input
-                                                                    placeholder="Enter Video Title..."
-                                                                    className="bg-muted/50"
-                                                                    value={block.content || ''}
-                                                                    onChange={(e) => handleBlockContentChange(block.id, e.target.value)}
-                                                                />
-                                                                <Input
-                                                                    placeholder="Enter video URL (e.g., YouTube)"
-                                                                    className="bg-muted/50"
-                                                                    value={block.extraData?.videoUrl || ''}
-                                                                    onChange={(e) => handleBlockExtraDataChange(block.id, 'videoUrl', e.target.value)}
-                                                                />
-                                                                </div>
+                                                            {block.type === 'video' && user && (
+                                                              <div className="space-y-4">
+                                                                  <FileUploader
+                                                                      userId={user.uid}
+                                                                      initialUrl={block.extraData?.videoUrl}
+                                                                      onUpload={(url) => {
+                                                                          handleBlockExtraDataChange(block.id, 'videoUrl', url);
+                                                                      }}
+                                                                      fileType="video"
+                                                                  />
+                                                                  <Input
+                                                                      placeholder="Enter Video Title"
+                                                                      className="bg-muted/50"
+                                                                      value={block.content || ''}
+                                                                      onChange={(e) => handleBlockContentChange(block.id, e.target.value)}
+                                                                  />
+                                                              </div>
                                                             )}
                                                             {block.type === 'image' && user && (
                                                               <div className="space-y-4">
