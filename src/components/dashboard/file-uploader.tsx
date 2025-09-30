@@ -92,7 +92,7 @@ export function FileUploader({ userId, initialUrl, onUpload }: FileUploaderProps
 
   if (preview) {
     return (
-        <div className="relative w-full aspect-video rounded-lg overflow-hidden border">
+        <div className="relative w-full aspect-square rounded-lg overflow-hidden border">
             <Image src={preview} alt="Uploaded preview" fill className="object-cover" />
             <div className="absolute top-2 right-2 flex gap-2">
                 <Button 
@@ -113,7 +113,7 @@ export function FileUploader({ userId, initialUrl, onUpload }: FileUploaderProps
     <div
       {...getRootProps()}
       className={cn(
-        'flex flex-col items-center justify-center w-full h-48 border-2 border-dashed rounded-lg cursor-pointer bg-muted/50 hover:bg-muted/75 transition-colors',
+        'flex flex-col items-center justify-center w-full aspect-square border-2 border-dashed rounded-lg cursor-pointer bg-muted/50 hover:bg-muted/75 transition-colors',
         isDragActive && 'border-primary bg-primary/10'
       )}
     >
