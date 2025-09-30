@@ -92,15 +92,27 @@ export function PhonePreview({ username = 'user', blocks = [], loading = false }
         );
       }
       case 'image': {
-          const imageUrl = block.extraData?.imageUrl;
+          const imageUrlRaw = block.extraData?.imageUrl;
           const altText = block.extraData?.altText || 'User uploaded image';
           const placeholderUrl = 'https://picsum.photos/seed/placeholder/400/400';
+          
+          let isValidUrl = false;
+          if (imageUrlRaw) {
+            try {
+              new URL(imageUrlRaw);
+              isValidUrl = true;
+            } catch (e) {
+              isValidUrl = false;
+            }
+          }
+          
+          const finalImageUrl = isValidUrl ? imageUrlRaw : placeholderUrl;
           
           return (
               <div className="w-full flex flex-col items-center space-y-2">
                   <div className="w-full aspect-square relative">
                       <Image 
-                        src={imageUrl ? imageUrl : placeholderUrl} 
+                        src={finalImageUrl}
                         alt={altText} 
                         fill
                         className="rounded-lg object-cover"
