@@ -29,7 +29,7 @@ export function PhonePreview({ username = 'user', blocks = [], loading = false }
                 videoId = urlObj.searchParams.get('v');
             }
         } catch (e) {
-            // Invalid URL, try regex
+            // Invalid URL, try regex for cases where new URL() fails (e.g. no protocol)
             const regex = /(?:https?:\/\/)?(?:www\.)?(?:youtube\.com\/(?:[^\/\n\s]+\/\S+\/|(?:v|e(?:mbed)?)\/|\S*?[?&]v=)|youtu\.be\/)([a-zA-Z0-9_-]{11})/;
             const match = url.match(regex);
             if (match) videoId = match[1];
@@ -88,7 +88,9 @@ export function PhonePreview({ username = 'user', blocks = [], loading = false }
                 </div>
             </div>
         ) : (
-            <p className="text-sm text-red-500">Invalid YouTube URL</p>
+            <div className="w-full space-y-2 p-4 text-center bg-gray-100 rounded-lg">
+                <p className="text-sm text-gray-500">Enter a valid YouTube URL to see a preview.</p>
+            </div>
         );
       }
       case 'image': {
