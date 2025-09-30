@@ -5,6 +5,7 @@
 import { Search } from 'lucide-react';
 import { Skeleton } from '@/components/ui/skeleton';
 import type { DocumentData } from 'firebase/firestore';
+import Image from 'next/image';
 
 interface PhonePreviewProps {
     username?: string | null;
@@ -91,12 +92,20 @@ export function PhonePreview({ username = 'user', blocks = [], loading = false }
         );
       }
       case 'image': {
-          return block.extraData?.imageUrl ? (
+          const imageUrl = block.extraData?.imageUrl;
+          return (
               <div className="w-full flex flex-col items-center space-y-2">
-                  <img src={block.extraData.imageUrl} alt={block.extraData.altText || 'User image'} className="rounded-lg w-full object-cover" />
+                  <div className="w-full aspect-square relative">
+                      <Image 
+                        src={imageUrl || '/img/placeholderImg.webp'} 
+                        alt={block.extraData.altText || 'User image'} 
+                        fill
+                        className="rounded-lg object-cover"
+                      />
+                  </div>
                   {block.extraData.altText && <p className="text-xs text-gray-500">{block.extraData.altText}</p>}
               </div>
-          ) : null;
+          );
       }
       default:
         return null;
@@ -167,3 +176,4 @@ export function PhonePreview({ username = 'user', blocks = [], loading = false }
     </div>
   );
 }
+
