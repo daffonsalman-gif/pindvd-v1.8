@@ -52,8 +52,7 @@ export function PhonePreview({ username = 'user', blocks = [], loading = false }
       case 'video': {
         const videoUrl = block.extraData?.videoUrl;
         return videoUrl ? (
-            <div className="w-full space-y-2">
-                <p className="font-semibold text-sm text-center">{block.content}</p>
+            <div className="w-full flex flex-col items-center space-y-2">
                 <div className="aspect-video w-full">
                   <video
                       src={videoUrl}
@@ -61,6 +60,7 @@ export function PhonePreview({ username = 'user', blocks = [], loading = false }
                       className="rounded-lg w-full h-full object-cover"
                   />
                 </div>
+                {block.content && <p className="text-sm text-center font-semibold">{block.content}</p>}
             </div>
         ) : (
             <div className="w-full space-y-2 p-4 text-center bg-gray-100 rounded-lg">
@@ -74,13 +74,13 @@ export function PhonePreview({ username = 'user', blocks = [], loading = false }
           const placeholderUrl = 'https://picsum.photos/seed/placeholder/400/400';
           
           let isValidUrl = false;
-          if (imageUrlRaw) {
-            try {
+          try {
+            if (imageUrlRaw) {
               new URL(imageUrlRaw);
               isValidUrl = true;
-            } catch (e) {
-              isValidUrl = false;
             }
+          } catch(e) {
+            isValidUrl = false;
           }
           
           const finalImageUrl = isValidUrl ? imageUrlRaw : placeholderUrl;
