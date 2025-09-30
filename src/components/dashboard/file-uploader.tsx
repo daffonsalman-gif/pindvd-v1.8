@@ -34,6 +34,11 @@ export function FileUploader({ userId, initialUrl, onUpload }: FileUploaderProps
         });
         return;
     }
+    
+    // Create a local URL for instant preview
+    const localUrl = URL.createObjectURL(file);
+    setPreview(localUrl);
+    onUpload(localUrl);
 
     setIsLoading(true);
     try {
@@ -41,12 +46,17 @@ export function FileUploader({ userId, initialUrl, onUpload }: FileUploaderProps
       const snapshot = await uploadBytes(storageRef, file);
       const downloadURL = await getDownloadURL(snapshot.ref);
       
+      // Revoke the local URL after the upload is complete to free up memory
+      if (localUrl.startsWith('blob:')) {
+        URL.revokeObjectURL(localUrl);
+      }
+      
       setPreview(downloadURL);
       onUpload(downloadURL);
       
       toast({
         title: 'Success!',
-        description: 'Image uploaded successfully.',
+        description: 'Image uploaded and saved.',
       });
 
     } catch (error) {
@@ -56,10 +66,13 @@ export function FileUploader({ userId, initialUrl, onUpload }: FileUploaderProps
         description: 'Something went wrong while uploading your image.',
         variant: 'destructive',
       });
+      // If upload fails, revert to the initial state
+      setPreview(initialUrl || null);
+      onUpload(initialUrl || '');
     } finally {
       setIsLoading(false);
     }
-  }, [userId, onUpload, toast]);
+  }, [userId, onUpload, toast, initialUrl]);
 
   const { getRootProps, getInputProps, isDragActive } = useDropzone({
     onDrop,
@@ -68,13 +81,16 @@ export function FileUploader({ userId, initialUrl, onUpload }: FileUploaderProps
   });
   
   const handleRemoveImage = () => {
+    if (preview && preview.startsWith('blob:')) {
+        URL.revokeObjectURL(preview);
+    }
     setPreview(null);
     onUpload('');
     // Note: This does not delete the file from Firebase Storage.
     // A more robust implementation might include file deletion logic.
   }
 
-  if (preview && preview.startsWith('https://')) {
+  if (preview) {
     return (
         <div className="relative w-full aspect-video rounded-lg overflow-hidden border">
             <Image src={preview} alt="Uploaded preview" fill className="object-cover" />
@@ -84,8 +100,9 @@ export function FileUploader({ userId, initialUrl, onUpload }: FileUploaderProps
                     size="icon" 
                     className="h-8 w-8"
                     onClick={handleRemoveImage}
+                    disabled={isLoading}
                 >
-                    <X className="h-4 w-4" />
+                    {isLoading ? <Loader2 className="h-4 w-4 animate-spin" /> : <X className="h-4 w-4" />}
                 </Button>
             </div>
         </div>
