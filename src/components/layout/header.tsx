@@ -271,10 +271,10 @@ export function Header() {
             <Sheet onOpenChange={(open) => !open && setMobileSubView(null)}>
                 <SheetTrigger asChild>
                     <Button variant="outline" size="icon" className={cn(
-                        "shrink-0 md:hidden",
+                        "shrink-0 md:hidden bg-transparent",
                         isScrolled 
                             ? "border-gray-700 text-white hover:bg-white hover:text-black" 
-                            : "text-black border-gray-300 hover:bg-black hover:text-white"
+                            : "border-gray-300 text-black hover:bg-black hover:text-white"
                     )}>
                         <Menu className="h-5 w-5" />
                         <span className="sr-only">Toggle navigation menu</span>
@@ -481,3 +481,5 @@ export function Header() {
     </header>
   );
 }
+
+    
