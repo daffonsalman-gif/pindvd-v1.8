@@ -270,7 +270,12 @@ export function Header() {
         <div className="flex items-center gap-4">
             <Sheet onOpenChange={(open) => !open && setMobileSubView(null)}>
                 <SheetTrigger asChild>
-                    <Button variant="outline" size="icon" className={cn("shrink-0 md:hidden", isScrolled ? "border-gray-700 text-white hover:bg-white/10 hover:text-white" : "text-foreground hover:bg-accent/50")}>
+                    <Button variant="outline" size="icon" className={cn(
+                        "shrink-0 md:hidden",
+                        isScrolled 
+                            ? "border-gray-700 text-white hover:bg-white hover:text-black" 
+                            : "text-black border-gray-300 hover:bg-black hover:text-white"
+                    )}>
                         <Menu className="h-5 w-5" />
                         <span className="sr-only">Toggle navigation menu</span>
                     </Button>
